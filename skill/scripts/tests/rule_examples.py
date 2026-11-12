@@ -111,6 +111,7 @@ EXAMPLES = {
     # --- detector checks, detect.py -------------------------------------------
     "quantifier-tail": ("The branches reopened Monday, each with shorter hours.", "Each branch reopened Monday with shorter hours."),
     "italic-subtitle": ("# Spring fair\n\n_What went right and what did not_\n\nStalls sold out.", "# Spring fair\n\nStalls sold out by _ten_ in the morning."),
+    "tagline-subtitle": ("# Camera flow\n\nHow we ship it at 40% of the size and keep every number inside a stated accuracy\n\nThe flow is smaller.", "# Camera flow\n\nThe flow now takes 40% of its old size. Every value stays inside the stated error."),
     "hedge-stack": ("Perhaps the new timetable might arguably suit most teachers.", "The new timetable suits most teachers, I think."),
     "every-habit": ("Every lane is cleaned every night. Every locker is checked every week. Every swimmer signs in at every visit.", "The lanes are cleaned at night and the lockers checked weekly. Swimmers sign in when they arrive."),
     "mirror-pair": ("The early bus fills fast on weekdays. The late one runs mostly empty.", "The early bus fills fast on weekdays, so leave ten minutes before it."),
