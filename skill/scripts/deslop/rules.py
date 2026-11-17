@@ -230,6 +230,13 @@ PHRASES = [
     ("on the one hand", "cut the frame; state the position"),
     ("each has its merits", "say which one you picked and why"),
     ("ultimately, the choice", "make the choice; say what you chose"),
+    # mannered phrasing where a literal phrase exists
+    ("earns its keep", "say what it does, or that it still matters"),
+    ("earn its keep", "say what it does, or that it still matters"),
+    ("worth turning", "name the setting: worth changing, worth varying"),
+    ("pulls its weight", "say what it does"),
+    ("punches above its weight", "say what it does and how well"),
+    ("does the heavy lifting", "say which part does the work"),
     # fake-deep sayings
     ("that changes everything", "say what it changes"),
     ("simple as that", "cut it"),
@@ -337,6 +344,10 @@ PATTERNS = [
     # a colon that sets up a reveal instead of introducing a list or example
     ("colon-reveal", "structural", 2, "colon joining two clauses for a reveal", "a colon introduces a list or an example; make the clauses one sentence or two",
      SS + r"[A-Z][^.:;!?\n]{3,40}: (it|this|that|they|we|you|there|nobody|nothing|no one) [a-z']+", 0, "block"),
+    # an invented name for a concept ("the acceleration trap"), coined so
+    # an ordinary observation sounds like a finding
+    ("concept-label", "lexical", 2, "invented concept label", "say what happens in plain words; drop the coined name",
+     r"\bthe [a-z]+(-[a-z]+)? (trap|paradox|treadmill|spiral|flywheel|moat|dividend|illusion|fallacy|cliff)\b", I, "block"),
     ("model-residue", "lexical", 3, "model residue string", "delete it; this is a citation artifact, not content", r"contentReference|oaicite|turn[0-9]+(search|news|view)[0-9]+|attributableIndex|\[cite: ?[0-9]+\]|grok_render|utm_source=chatgpt", 0, "block"),
     # clause coordination. see tells.md 8e, 8h
     ("hitched-comma", "grammatical", 2, "second fact hitched on by a comma", "split it: the clause after the comma becomes its own sentence", r", (the same [a-z]+ (that|the|it|we|as)|much like|one that|something that|which (means|makes|puts|keeps|leaves|explains|is why|is what|is how)) ", I, "block"),

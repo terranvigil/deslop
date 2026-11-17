@@ -109,6 +109,8 @@ EXAMPLES = {
     "bare-and-clause": ("Parents book online and they get a text the day before.", "Parents who book online get a text the day before."),
     "throat-clearing": ("I just wanted to let everyone know the pool is closed Monday.", "The pool is closed Monday."),
     "vague-quantity": ("Most of the complaints were resolved in many of the cases.", "Staff resolved most of the complaints within a week."),
+    "concept-label": ("Parents fall into the reminder trap and stop reading the texts.", "Parents stop reading the texts after the third reminder."),
+    "phrase:earns its keep": ("The second oven earns its keep in December.", "The second oven still matters in December."),
     "corrective-frame": ("The survey doesn't prove that parents want later pickup.", "The survey asked parents about pickup times."),
     "heading-contrast": ("## Bread is cheap; delivery isn't", "## What labeled video costs"),
     "template-heading": ("## Why it matters", "## Late pickups since March"),

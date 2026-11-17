@@ -401,6 +401,16 @@ back. When technical writers reach for a figure of speech, it's a worn one
    - Before: "The waitlist works like a coat check: you hand over your name and trust that someone will call it."
    - After: "You give your name to the waitlist and wait for someone to call it."
 
+27r2. **Mannered phrasing and coined labels.** [lexical] A figure of
+speech where a literal phrase exists ("a dial worth turning" for a
+setting worth changing, "earns its keep" for still matters), and a coined
+name for an ordinary observation ("the acceleration trap"). Anthropic's
+guide to prompting its newest models gives the same rule: use the literal
+phrase when one is available. The checker flags a few stock phrases and
+`concept-label`. The rest need a reader.
+   - Before: "Teams fall into the reminder trap: each new text gets read less."
+   - After: "Each reminder text gets read less than the one before."
+
 27s. **Numbers that cross-check perfectly.** [discourse] Every figure agrees
 with every other. Parts sum exactly to the total and every percentage
 matches its count to the decimal. The before and after differ by a round

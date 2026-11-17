@@ -98,6 +98,12 @@ something and the rhythm follows the thought.
 12. **American spelling.** Color, labeled, behavior, center, organize. British
    spellings in US-English prose read as generated.
 
+13. **Literal over mannered.** When a literal phrase is available, use
+   it. A figure of speech makes the reader translate it back, and a
+   coined name ("the reminder trap") makes an observation sound like a
+   finding. Say "a setting worth changing", not "a dial worth turning",
+   and "still matters" where "earns its keep" was reaching for color.
+
 ## Numbers
 
 Generated technical prose inlines figures far more often than authored prose
