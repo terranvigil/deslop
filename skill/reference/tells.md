@@ -77,9 +77,18 @@ natural. Slack is the register the tell hides in, so it gets no exception.
    - The same habit shows up as ", which has/is/includes", ", with the X and Y", ", while ..." and a past participle such as ", checked against". Each tacks a second fact onto the first. The detector catches the common forms as hitched-which, hitched-with, hitched-while and hitched-participle.
    - Before: "The three numbers the ticket asks for, checked against current code and data on 22 October, with the poster text and figure for Godeffroy."
    - After: "The ticket asks for three numbers. All three are current as of 22 October. The poster text and figure follow."
-   - A test for your own drafts: if a sentence has two or more commas and they don't separate items in a list, it's carrying more than one fact. Split it.
-8h. **Second clause joined by ", and", ", but", ", so", or by a bare "and".** [grammatical] Two facts in one sentence, joined by
-a comma and a conjunction. It's the written form of the "X, Y" habit. Split them. ", so" counts too: a comma and "so" hitch a consequence on loosely. When the relation matters, name it with a subordinating word instead ("because", "until"), per SKILL.md item 10.
+   - A test for your own drafts: if a sentence has three or more clauses, it's carrying more than one fact. Split the one that doesn't depend on the others.
+8h. **A join on every sentence.** [grammatical] A comma plus "and", "but"
+or "so", or a bare "and" between two clauses, is ordinary English when
+both clauses are short and the second turns on the first. The tell is
+the density, with most sentences in a paragraph built as "X, and Y", or one
+sentence chaining three clauses. The detector fires `comma-and-clause`
+and `hitched-while` only when a paragraph has two or more joins and more
+than one per three sentences. Fix the paragraph as a whole. Keep the
+one where the relation matters, name it with "because" or "until" if
+that's the relation, and let the other facts stand alone. ", so" is the
+loosest of the three, since it hitches a consequence on without saying
+why.
    - Before: "Returns go through the front desk, and the drop box is emptied only on Mondays."
    - After: "Returns go through the front desk. The drop box is emptied only on Mondays."
    - Before: "Each allotment plot has its own water meter and we read them on the last Sunday of the month."

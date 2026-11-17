@@ -31,7 +31,7 @@ def registry() -> set[str]:
     """every fixed rule id the detector can emit, read from the rule table
     and from detect.py's own add() calls, so a new rule can't dodge the
     check by not being listed anywhere."""
-    ids = {p[0] for p in R.PATTERNS} | {"quantifier-tail"}
+    ids = {p[0] for p in R.PATTERNS + R.DENSITY_PATTERNS} | {"quantifier-tail"}
     src = open(os.path.join(SCRIPTS, "deslop", "detect.py"), encoding="utf-8").read()
     ids |= set(re.findall(r'self\.add\("([a-z0-9-]+)"', src))
     ids |= {"contrast:" + name for name, _ in C.COMPILED}
@@ -124,6 +124,18 @@ class RuleExamples(unittest.TestCase):
                     self.assertNotIn(rid, fired(ex[rid][0]), f"{rid} still fires with its regex broken")
         finally:
             R.PATTERNS[:] = original
+
+    def test_mutation_density(self):
+        ex = all_examples()
+        original = list(R.DENSITY_PATTERNS)
+        try:
+            for p in original:
+                rid = p[0]
+                R.DENSITY_PATTERNS[:] = [(q[0], *q[1:5], "(?!)", *q[6:]) if q[0] == rid else q for q in original]
+                with self.subTest(rule=rid):
+                    self.assertNotIn(rid, fired(ex[rid][0]), f"{rid} still fires with its regex broken")
+        finally:
+            R.DENSITY_PATTERNS[:] = original
 
 
 if __name__ == "__main__":

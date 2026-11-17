@@ -68,7 +68,6 @@ line 53: false-suspense transition -> cut the tease; say the thing
 line 54: self-posed question -> state the answer as a sentence
 line 54: fake-candid opener -> cut it; performed candor is its own tell
 line 56: pedagogical hand-holding -> explain the mechanism instead of announcing that you will
-line 56: second clause joined by ", and", ", but" or ", so" -> two facts in one sentence: split at the comma
 line 56: second clause joined by a bare "and" -> two facts in one sentence: split at the and, or make one the reason for the other
 line 56: pedagogical hand-holding -> explain the mechanism instead of announcing that you will
 line 59: invented persona -> use a real case from the source material, or cut the example
@@ -76,7 +75,6 @@ line 59: banned word 'fights' -> fine for people; for tech say is a bad match fo
 line 59: scene-setting opener -> cut the opener; start with the point
 line 62: 'quietly' insight claim -> say who did what, with evidence
 line 63: unquantified intensifier -> give the number, or drop the adverb
-line 65: second clause joined by ", and", ", but" or ", so" -> two facts in one sentence: split at the comma
 line 65: second clause joined by a bare "and" -> two facts in one sentence: split at the and, or make one the reason for the other
 line 65: banned word 'landed' -> fine only for things that physically land (aircraft, a plane, a probe); when work lands (a change, a migration, a PR, a fix) that is the tell: say shipped, is live, is in place, went out
 line 66: trailing participial clause -> end the sentence at the fact; say the consequence in its own sentence
@@ -105,7 +103,6 @@ line 94: manufactured foil ('as opposed to Y') -> state the positive claim; cut 
 line 94: manufactured foil ('X rather than Y') -> keep only if Y was genuinely on the table; otherwise state X alone
 line 98: second fact hitched on by a comma -> split it: the clause after the comma becomes its own sentence
 line 98: manufactured foil ('X rather than Y') -> keep only if Y was genuinely on the table; otherwise state X alone
-line 100: second clause joined by ", and", ", but" or ", so" -> two facts in one sentence: split at the comma
 line 102: second clause joined by a bare "and" -> two facts in one sentence: split at the and, or make one the reason for the other
 line 104: contrast frame (np-be-not-sep-they-be) -> state the positive claim; drop the negated half
 line 108: banned phrase 'according to some' -> name the source, or cut it
@@ -127,7 +124,6 @@ line 120: banned phrase '[your name]' -> fill in the real value or delete the pl
 line 121: banned phrase '[insert' -> fill in the real value or delete the placeholder
 line 121: banned phrase 'i hope this helps' -> cut it
 line 125: pseudo-cleft reveal ('is what X') -> just say what it does
-line 125: second clause joined by ", and", ", but" or ", so" -> two facts in one sentence: split at the comma
 line 126: banned phrase 'acts as' -> is
 line 126: banned phrase 'represents a' -> is a
 line 131: banned phrase 'on the one hand' -> cut the frame; state the position
@@ -135,12 +131,10 @@ line 132: banned word 'honestly' -> honesty is assumed in tech docs; state the l
 line 132: banned phrase 'it depends' -> say what it depends on, or commit
 line 132: banned phrase 'both approaches have' -> say which one you picked and why
 line 133: banned phrase 'there are trade-offs' -> name the actual trade-off, or commit
-line 133: second clause joined by ", and", ", but" or ", so" -> two facts in one sentence: split at the comma
 line 133: banned phrase 'each has its merits' -> say which one you picked and why
 line 133: formulaic transition -> cut it, or use a plain link
 line 133: banned phrase 'ultimately, the choice' -> make the choice; say what you chose
 line 138: overused word 'substrate' (2 times) -> keep it where it's the established term; name the concrete thing elsewhere
-line 138: second clause joined by ", and", ", but" or ", so" -> two facts in one sentence: split at the comma
 line 139: overused word 'rides' (2 times) -> keep it where it's the established term; name the concrete thing elsewhere
 line 140: overused word 'wedge' (2 times) -> keep it where it's the established term; name the concrete thing elsewhere
 line 140: banned word 'lands' -> fine only for things that physically land (aircraft, a plane, a probe); when work lands (a change, a migration, a PR, a fix) that is the tell: say shipped, is live, is in place, went out
@@ -153,5 +147,5 @@ line 158: throat-clearing preamble -> cut it; say the thing
 line 159: vague quantity filler -> name them, give the count, or cut the phrase
 line 160: throat-clearing preamble -> cut it; say the thing
 line 161: hedge stack (4 hedges in one sentence) -> keep the one hedge the uncertainty needs, or commit
-clusters: line 5 (5 findings), line 7 (3 findings), line 9 (41 findings), line 36 (5 findings), line 42 (4 findings), line 45 (3 findings), line 53 (3 findings), line 56 (4 findings), line 59 (3 findings), line 65 (6 findings), line 69 (12 findings), line 93 (4 findings), line 108 (7 findings), line 114 (4 findings), line 118 (7 findings), line 125 (4 findings), line 131 (9 findings), line 138 (5 findings), line 158 (5 findings)
-exit 155
+clusters: line 5 (5 findings), line 7 (3 findings), line 9 (41 findings), line 36 (5 findings), line 42 (4 findings), line 45 (3 findings), line 53 (3 findings), line 56 (3 findings), line 59 (3 findings), line 65 (5 findings), line 69 (12 findings), line 93 (4 findings), line 108 (7 findings), line 114 (4 findings), line 118 (7 findings), line 125 (3 findings), line 131 (8 findings), line 138 (4 findings), line 158 (5 findings)
+exit 149

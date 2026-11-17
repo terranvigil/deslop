@@ -87,6 +87,14 @@ class Detector:
         for rid, layer, sev, label, fix, pat, scope in self._compiled:
             blocks = headings if scope == "heading" else (d.prose_blocks if scope == "prose" else d.blocks)
             self.scan(blocks, pat, rid, layer, sev, label, fix)
+        need, per = R.JOIN_DENSITY
+        for rid, layer, sev, label, fix, pat, flags, _ in R.DENSITY_PATTERNS:
+            rx = re.compile(pat, flags)
+            for b in d.blocks:
+                ms = list(rx.finditer(b.text))
+                if len(ms) >= need and len(ms) * per > len(sentences(b.text)):
+                    for m in ms:
+                        self.add(rid, layer, sev, label, fix, b.start + m.start(), b.start + m.end(), m.group(0))
         ours = [(f.start, f.end) for f in self.findings if f.rule in C.OUR_CONTRAST_RULES]
         for name, pat in C.COMPILED:
             for b in d.blocks:

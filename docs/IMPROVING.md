@@ -56,7 +56,8 @@ scripts/gate.sh               # every eval gate
    scale, "in order to" is common in human prose and isn't a rule. A
    rejected rule is a result too, so say why in the PR.
 4. Where it goes depends on the kind of rule. A regex rule goes in
-   `PATTERNS` in `rules.py`. A word or phrase goes in `WORDS` or `PHRASES`.
+   `PATTERNS` in `rules.py`, or in `DENSITY_PATTERNS` if one match is
+   ordinary and only a paragraph full of them is the tell. A word or phrase goes in `WORDS` or `PHRASES`.
    A rule that needs counts across the document goes in `detect.py`. Give it a `FIX_SCOPE`
    entry: `sentence` if a one-sentence rewrite can clear it, `paragraph`
    or `document` if it can't. The tests fail if it has none.

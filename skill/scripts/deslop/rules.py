@@ -315,7 +315,6 @@ PATTERNS = [
     ("model-residue", "lexical", 3, "model residue string", "delete it; this is a citation artifact, not content", r"contentReference|oaicite|turn[0-9]+(search|news|view)[0-9]+|attributableIndex|\[cite: ?[0-9]+\]|grok_render|utm_source=chatgpt", 0, "block"),
     # clause coordination. see tells.md 8e, 8h
     ("hitched-comma", "grammatical", 2, "second fact hitched on by a comma", "split it: the clause after the comma becomes its own sentence", r", (the same [a-z]+ (that|the|it|we|as)|much like|one that|something that|which (means|makes|puts|keeps|leaves|explains|is why|is what|is how)) ", I, "block"),
-    ("comma-and-clause", "grammatical", 2, 'second clause joined by ", and", ", but" or ", so"', "two facts in one sentence: split at the comma", r", (and|but|so) (the|a|an|it|it's|its|that|this|these|those|they|we|our|he|she|i|you|there|no|nobody|nothing|none|every|each|only|one|both|most|some|all|what|where|how|why|ours) ", I, "block"),
     # ", and ping me with questions": a second sentence, an imperative, hitched on
     ("comma-and-imperative", "grammatical", 2, 'imperative hitched on with ", and"', "two sentences in one: end the first at the comma and give the request its own sentence", r", and (ping|let|send|check|reach|ask|try|grab|join|tell|drop|reply|message|dm|feel free|take|keep|come|find|look|make sure|give|shout|hit|holler|head|go|share|post|read|see) (me|us|them|him|her|out|in|over|free|the|a|an|your|our|it|this|that|that's|those|these|by|to|on|at|up|sure)\b", I, "block"),
     ("hitched-purpose", "grammatical", 2, 'purpose clause hitched on with ", to <verb>"', "split it: say what it's for in its own sentence, or lead with the purpose", r", (in order )?to (see|check|find out|determine|decide|judge|learn|tell|confirm|test|work out|figure out|understand) (whether|if|how|what|which|why|where) ", I, "block"),
@@ -324,7 +323,6 @@ PATTERNS = [
     ("hitched-with", "grammatical", 2, 'second fact hitched on with ", with"', 'split it: the clause after ", with" becomes its own sentence', r", with (a|an|the|its|their|our) [a-z-]+( [a-z-]+)? (and|for|of) ", I, "block"),
     ("hitched-which", "grammatical", 2, 'second fact hitched on with ", which"', "split it: the which-clause becomes its own sentence", r", which (is|are|was|were|has|have|had|includes?|included|costs?|cost|gives?|gave|holds?|held|runs?|ran|uses?|used|takes?|took|needs?|needed|adds?|added|covers?|covered|sits?|sat|carries|carried|lets|shows?|showed|predates?|matches|matched|every|each|all|most) ", I, "block"),
     ("hitched-participle", "grammatical", 2, "second fact hitched on with a past participle", "split it: give the participle a subject and its own sentence", r", (checked|measured|tested|taken|built|captured|recorded|delivered|computed|summed|logged|written|stored|encoded|sent|made|shown|listed|found|kept|based|fixed|merged) (against|on|at|in|from|by|with|for|over|across|into|through|since|before|after) ", I, "block"),
-    ("hitched-while", "grammatical", 2, 'second clause joined by ", while" or ", whereas"', "two facts in one sentence: split at the comma", r", (while|whereas) [a-z0-9]|, since (the|it|we|they|there|this|that|i|you|our|no|nobody|nothing) ", I, "block"),
     # padding: what a rewrite does when it drops a banned word without
     # saying the thing. single hedging downtoners stay legal; these are
     # throat-clearing and filler, both rare in human technical prose.
@@ -332,6 +330,16 @@ PATTERNS = [
     ("vague-quantity", "discourse", 1, "vague quantity filler", "name them, give the count, or cut the phrase", r"\bin a number of (ways|places|cases|areas|respects)\b|\bin (most|many|some) of the cases\b", I, "block"),
     ("bare-and-clause", "grammatical", 2, 'second clause joined by a bare "and"', "two facts in one sentence: split at the and, or make one the reason for the other", r" and (you|we|they|it|he|she|there|that|this) (need|needs|have|has|is|are|was|were|will|would|can|could|do|does|did|get|gets|got|read|reads|run|runs|print|prints|pay|pays|take|takes|make|makes|say|says|see|sees|start|starts|stop|stops|come|comes|go|goes|keep|keeps|know|knows|want|wants|use|uses|move|moves|cost|costs|win|wins|lose|loses|hold|holds|stay|stays|end|ends|carry|carries|report|reports|score|scores|finish|finishes|show|shows|mean|means|look|looks|work|works|give|gives|fall|falls|sit|sits|land|lands|open|opens|close|closes|matter|matters|change|changes|explain|explains) ", I, "block"),
 ]
+
+# joins that are fine alone and a tell in bulk: a comma plus and/but/so,
+# or ", while", on most sentences of a paragraph. detect.py fires them only
+# past JOIN_DENSITY in one paragraph. same tuple shape as PATTERNS.
+DENSITY_PATTERNS = [
+    ("comma-and-clause", "grammatical", 2, 'second clause joined by ", and", ", but" or ", so"', "joins on most sentences here: keep the one where the second clause turns on the first, split the rest", r", (and|but|so) (the|a|an|it|it's|its|that|this|these|those|they|we|our|he|she|i|you|there|no|nobody|nothing|none|every|each|only|one|both|most|some|all|what|where|how|why|ours) ", I, "block"),
+    ("hitched-while", "grammatical", 2, 'second clause joined by ", while" or ", whereas"', "joins on most sentences here: keep the one that carries a relation, split the rest", r", (while|whereas) [a-z0-9]|, since (the|it|we|they|there|this|that|i|you|our|no|nobody|nothing) ", I, "block"),
+]
+# fire when a paragraph has 2+ joins and more than 1 per 3 sentences
+JOIN_DENSITY = (2, 3)
 
 # quantifier appositive tail is a match with an exclusion, handled specially
 QUANT_TAIL = re.compile(r", (both|each|all|neither|either) [a-z]", I)
@@ -417,7 +425,7 @@ FACT_DENSE_PER_100W = 25
 CODE_PATH = re.compile(r"`[\w.-]*/[\w./-]*\.[A-Za-z]{1,5}`")
 
 FIX_SCOPE = {
-    "paragraph": {"monotone-rhythm", "fresh-subjects", "number-dense-sentence", "number-dense-paragraph",
+    "paragraph": {"monotone-rhythm", "fresh-subjects", "comma-and-clause", "hitched-while", "number-dense-sentence", "number-dense-paragraph",
                   "fact-dense-paragraph",
                   "symmetric-bullets", "italic-subtitle", "tagline-subtitle", "pr-results-table", "pr-untracked-open-item"},
     "document": {"colon-splice", "semicolon-chain", "authorless", "no-hedges", "flat-rhythm", "dash-budget",

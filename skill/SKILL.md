@@ -33,6 +33,14 @@ checking only the prose a branch changed, allowing a repo's jargon
 
 ## Voice recipe
 
+**Target voice.** Write the way a colleague explains a decision across a
+desk. Most sentences are short and plain. One runs long when an example or
+a reason needs the room. Clauses share a sentence when the second one
+depends on the first, and sentences open from something the last one
+said. Paragraphs start with their point and end on a fact or a decision.
+That's the voice a skilled reader trusts, because every sentence adds
+something and the rhythm follows the thought.
+
 1. **Plain verbs.** "X is Y". Use, help, show, improve, make.
    - Before: "The waitlist acts as a buffer between signups and open class seats."
    - After: "The waitlist holds signups until a class seat opens."
@@ -69,18 +77,19 @@ checking only the prose a branch changed, allowing a repo's jargon
    says. A postmortem runs in time order. A design doc can build from
    the problem to the choice. Don't put a summary paragraph on top of
    every document by habit.
-10. **Join clauses with a subordinating word.** Don't hitch a second
-   fact on with a comma: ", which ...", ", with the ...", ", while ...",
-   ", so ...", ", and ..." or a participle like ", checked against". If a
-   sentence has two commas that aren't separating list items, split the
-   chain. Two clauses can share a sentence when a subordinating word says
-   how they relate: because, although, until, once, when. A comma with
-   "and", "but" or "so" doesn't count. Use the join where the relation
-   matters to the reader. A reason on every fact is its own tell, as
-   tells.md 27m says. So is a paragraph of short one-fact sentences.
-   Don't split everything.
+10. **Join clauses where the relation is real.** These joins are fine:
+   a comma plus "and" or "but" when both clauses are short and the second
+   turns on the first ("The gate opens at eight, but the office opens at
+   nine"), and "because", "until", "although" or "when" when the reader
+   needs the relation. The tell is the habit. It shows as a chain of
+   three or more clauses in one sentence, or a join on every sentence of a
+   paragraph. A second fact hitched on with ", which ...", ", with the
+   ...", ", while ..." or a participle like ", checked against" usually
+   wants its own sentence. A reason on every fact is its own tell, as
+   tells.md 27m says. A paragraph of short one-fact sentences is a
+   worse one. Don't split everything.
    - Before: "Late books go to the returns cart, which is emptied by the morning shift, sorted by branch."
-   - After: "Late books wait on the returns cart until the morning shift empties it. They're sorted by branch."
+   - After: "Late books wait on the returns cart until the morning shift empties it and sorts them by branch."
 11. **Thread sentences with the known-new contract.** Open a sentence from
    something the previous one established, then add the new thing. A run of
    "X1 does Y1. X2 does Y2." rows, each opening a fresh subject, is a list
@@ -286,7 +295,7 @@ headed Details is left out of the budget, the density and the code count. For th
         transition tic, or the manufactured contrast around it.
       - `grammatical`: end the sentence at the fact. If there's a
         consequence, say it in its own sentence. Where the relation
-        matters, item 10's subordinating word ("because", "until") can
+        matters, one of item 10's joins ("but", "because", "until") can
         carry it in one sentence.
       - `discourse`: commit to the claim or cut the sentence. If it's
         vague because the source is vague, say so or ask. Never invent
@@ -350,7 +359,7 @@ asks for it. The report stays one or two lines.
 - [ ] Nothing is defined by what it isn't ("it's X, not Y", "isn't X, it's Y", negated headings), and there's no manufactured foil in the affirmative forms either ("X rather than Y", "as opposed to Y"). A foil stays only when Y was a real option, a rejected decision, or a live misconception. When the source's own claim is a contrast, keep it once and state it plainly
 - [ ] No correction residue: after a revision, nothing denies a claim that only an earlier draft or the conversation made ("X doesn't use Y" left over from a draft that said it did). State the current fact
 - [ ] No sentence paraphrases itself, and no stubby echo sentence ("That takes preferences.") restates the claim before it
-- [ ] No sentence has a second fact hitched on by a comma (an appositive, ", which", ", with", ", while", ", so", a participle like ", checked against"). No sentence has two non-list commas. Clauses joined by a subordinating word (because, until, although) are fine. Some sentences run long
+- [ ] No sentence chains three or more clauses, and joins don't land on every sentence. A short ", and" or ", but" where the second clause turns on the first is fine, and so is "because" where the reason matters. A second fact hitched on with an appositive, ", which", ", with" or a participle gets its own sentence. Some sentences run long
 - [ ] At most one semicolon in the document
 - [ ] One example per point at most. No code strings or ids a reader doesn't need to type. Every link shows a name, never a path or URL
 - [ ] Figures obey the number rules: three per sentence, a dozen digits per paragraph, rounded only where the genre allows it, not restated from a table
@@ -385,9 +394,9 @@ asks for it. The report stays one or two lines.
   overcorrection even when it touches every sentence.
 - Don't compress prose into clipped slogans. Staccato is the
   overcorrected tell.
-- When unsplicing semicolon or colon chains, re-link the clauses (because,
-  so, which) or reshape the paragraph. A row of disconnected declaratives
-  is the same tell with different punctuation.
+- When unsplicing semicolon or colon chains, re-link the clauses (and,
+  but, because, until) or reshape the paragraph. A row of disconnected
+  declaratives is the same tell with different punctuation.
 - Replacements come from the source or from asking, never from invention.
   That includes the replacement for a sentence you cut for being
   unsupported. Don't swap one unverified claim for another.

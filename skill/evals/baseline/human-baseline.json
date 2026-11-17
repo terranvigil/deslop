@@ -7,15 +7,15 @@
   "rates": {
     "blog": {
       "files": 38,
-      "words": 74191,
-      "findings": 596,
-      "rate_per_1k": 8.03
+      "words": 77884,
+      "findings": 568,
+      "rate_per_1k": 7.29
     },
     "paper": {
       "files": 1,
       "words": 12996,
-      "findings": 111,
-      "rate_per_1k": 8.54
+      "findings": 107,
+      "rate_per_1k": 8.23
     }
   }
 }
