@@ -317,7 +317,8 @@ PATTERNS = [
     ("hand-holding", "structural", 2, "pedagogical hand-holding", "explain the mechanism instead of announcing that you will", r"\b(let.s (break|dive|unpack|explore|walk through|take a (look|closer)))|\bthink of (it|this) as\b", I, "block"),
     ("scene-setting", "structural", 2, "scene-setting opener", "cut the opener; start with the point", SS + r"(In an era|Imagine a world|Picture this|In a world)", 0, "block"),
     ("invented-persona", "structural", 2, "invented persona", "use a real case from the source material, or cut the example", SS + r"(Imagine|Consider|Meet) [A-Z][a-z]+, an? ", 0, "block"),
-    ("quietly", "lexical", 1, "'quietly' insight claim", "say who did what, with evidence", r"\bquietly (becoming|reshaping|transforming|building|running|winning|doing)", I, "block"),
+    # "quietly" as a magic adverb: an unremarkable fact made to sound like an insight
+    ("quietly", "lexical", 1, "'quietly' as a magic adverb", "say who did what, with evidence; cut the adverb", r"\bquietly\b", I, "block"),
     ("unquantified-intensifier", "discourse", 2, "unquantified intensifier", "give the number, or drop the adverb", r"\b(significantly|dramatically|substantially|greatly|considerably) (improv|reduc|increas|enhanc|boost|speed|slow|lower)", I, "block"),
     # same tell, adverb after the verb instead of before ("dropped
     # significantly"), which the pattern above misses.
@@ -348,6 +349,9 @@ PATTERNS = [
     # an ordinary observation sounds like a finding
     ("concept-label", "lexical", 2, "invented concept label", "say what happens in plain words; drop the coined name",
      r"\bthe [a-z]+(-[a-z]+)? (trap|paradox|treadmill|spiral|flywheel|moat|dividend|illusion|fallacy|cliff)\b", I, "block"),
+    # the model's own deliberation leaking into the text
+    ("reasoning-leak", "discourse", 2, "reasoning leak", "cut it; say the thing",
+     r"\bI (want|need) to be (exact|precise|careful|clear|honest|transparent|upfront)( about)?\b|\blet me be (clear|precise|exact|careful)\b|\bI should (note|flag|be clear)\b", I, "block"),
     ("model-residue", "lexical", 3, "model residue string", "delete it; this is a citation artifact, not content", r"contentReference|oaicite|turn[0-9]+(search|news|view)[0-9]+|attributableIndex|\[cite: ?[0-9]+\]|grok_render|utm_source=chatgpt", 0, "block"),
     # clause coordination. see tells.md 8e, 8h
     ("hitched-comma", "grammatical", 2, "second fact hitched on by a comma", "split it: the clause after the comma becomes its own sentence", r", (the same [a-z]+ (that|the|it|we|as)|much like|one that|something that|which (means|makes|puts|keeps|leaves|explains|is why|is what|is how)) ", I, "block"),
@@ -433,7 +437,21 @@ LLM_ADVERBS = ("notably", "particularly", "additionally")  # 2+
 # instance of a concept. "gate" and "vector" from the catalog's own examples
 # are left off: both collide with ordinary engineering usage (release
 # gates, feature vectors).
-OVERUSED_WORDS = ("canonical", "rides", "wedge", "substrate")  # 2+
+OVERUSED_WORDS = ("canonical", "rides", "wedge", "substrate", "steady", "matters")  # 2+
+# Claude's fingerprint (arXiv 2502.12150): "according to", "based on" and
+# "here" well above other models. human writers use all three, Terran more
+# than most, so each fires only past the highest per-document rate in the
+# human corpus and his own writing: (minimum count, rate per 1k words).
+FINGERPRINT = {"according to": (3, 3.0), "based on": (4, 6.0), "here": (4, 9.0)}
+# 66% of excess LLM words are verbs (Kobak et al. 2025), so a banned verb
+# weighs more than a banned noun or adjective.
+VERB_WORDS = frozenset("""delve delves delving delved leverage leverages leveraging leveraged harness harnesses
+harnessing facilitate facilitates facilitating bolster bolstered foster fosters fostering garner garnered showcase
+showcases showcasing underscore underscores underscoring utilize utilizes utilizing elucidate encapsulates unveil
+unveils unveiled spearhead spearheads spearheading spearheaded embark embarks embarking unlock unlocks unlocking
+unlocked empower empowers empowering empowered streamline streamlines streamlining streamlined cultivate cultivates
+cultivating navigate navigates navigating necessitate necessitates necessitating revolutionize revolutionizes
+enhance enhances enhancing enhanced emphasizing highlighting resonate resonates""".split())
 HEDGES = ("may", "might", "could", "probably", "likely", "roughly", "seems", "suggests", "generally", "ideally", "usually", "often", "I think", "I suspect")
 # hedge-stack: 3+ of these in one sentence is manufactured doubt, not an
 # honest hedge. 2 is common in careful human prose ("this could

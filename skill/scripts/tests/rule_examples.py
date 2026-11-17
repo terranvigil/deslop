@@ -91,7 +91,8 @@ EXAMPLES = {
     "hand-holding": ("Think of it as a library card for tools.", "It works like a library card for tools."),
     "scene-setting": ("Picture this: a Saturday market with no queue at the cash stall.", "The cash stall had no queue on Saturday."),
     "invented-persona": ("Imagine Tom, a parent juggling three pickups.", "Parents often juggle three pickups."),
-    "quietly": ("The tool library is quietly building a waitlist.", "The tool library has a waitlist now."),
+    "quietly": ("The tool library quietly has the longest waitlist in town.", "The tool library has the longest waitlist in town."),
+    "reasoning-leak": ("I want to be exact about my own role here: I only counted the stalls.", "I counted the stalls. The office assigned them."),
     "unquantified-intensifier": ("Queue times dropped dramatically after the change.", "Queue times dropped from twenty minutes to five."),
     "trailing-participial": ("The council approved the budget, signaling support for the pool.", "The council approved the pool budget."),
     "formulaic-transition-2": ("Consequently, the draw moved to Wednesday.", "The draw moved to Wednesday."),
@@ -150,6 +151,8 @@ EXAMPLES = {
     "phrase:the path forward": ("For the pool, the path forward is a bond vote.", "The pool needs a bond vote."),
     "overused:simply": ("You simply scan the card, simply pick a slot, and simply pay.", "Scan the card, pick a slot, and pay."),
     "overused:canonical": ("The canonical timetable hangs in the office; the canonical copy is the printed one.", "The printed timetable in the office is the canonical one."),
+    "overused:matters": ("Timing matters. The order of the draw matters too.", "The order of the draw changes who gets a corner."),
+    "overused:according to": ("According to the office, stalls sell out. According to vendors, they don't. According to the map, there are forty.", "The office says stalls sell out."),
     "llm-adverb:notably": ("The fair was notably busy, notably at the pie stand.", "The fair was busy, mostly at the pie stand."),
     # contrast frames from slop-score (contrast.py); the clean side of each
     # is the plain positive claim

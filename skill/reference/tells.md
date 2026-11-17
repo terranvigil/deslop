@@ -508,6 +508,23 @@ emphasizing) is the current one. Keeping stale words banned is harmless,
 because they cost nothing in a document that wasn't going to use them. Just
 don't expect the word list to do the real work.
 
+The current wave, the one Claude-era text shows, adds leverage,
+multifaceted, steady, matters and "quietly" as a magic adverb that makes
+an ordinary fact sound like an insight ("the team quietly shipped").
+Excess model vocabulary is mostly verbs, about two thirds of it by Kobak
+et al.'s count ([Science Advances,
+2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12219543/)), so the checker
+weighs a banned verb above a banned noun. Claude has its own fingerprint
+too. A study of model idiosyncrasies
+([arXiv 2502.12150](https://arxiv.org/html/2502.12150v2)) found it leans
+on "according to", "based on" and "here", and its drafts leak their
+reasoning ("I want to be exact about my own role here"). The em dash is
+still a live Claude tell: Wikipedia's [Signs of AI
+writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+cites a 2026 study in which Claude was the only model that used em dashes
+more often than professional writers. One dash proves nothing, so the
+checker judges dashes by their rate across the document.
+
 The structural tells hold up better. They include trailing participial
 clauses, negative parallelism, copula avoidance, even section weight, flat
 sentence rhythm, no hedging and no author. Reinhart et al. (2025) measured

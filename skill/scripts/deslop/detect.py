@@ -84,7 +84,7 @@ class Detector:
         d = self.doc
         headings = [b for b in d.blocks if b.kind == "heading"]
         for w, fix, pat in self._words:
-            self.scan(d.blocks, pat, "word:" + w, "lexical", 1, f"banned word '{w}'", fix)
+            self.scan(d.blocks, pat, "word:" + w, "lexical", 2 if w.lower() in R.VERB_WORDS else 1, f"banned word '{w}'", fix)
         for p, fix, pat in self._phrases:
             self.scan(d.blocks, pat, "phrase:" + p, "lexical", 1, f"banned phrase '{p}'", fix)
         for rid, layer, sev, label, fix, pat, scope in self._compiled:
@@ -192,6 +192,12 @@ class Detector:
             if n >= 2:
                 s, e, t = first(re.compile(r"\b" + w + r"\b", re.I))
                 self.add("overused:" + w, "lexical", 3, f"overused word '{w}' ({n} times)", "keep it where it's the established term; name the concrete thing elsewhere", s, e, t)
+
+        for w, (need, per_1k) in R.FINGERPRINT.items():
+            n = count_word(w, prose)
+            if n >= need and n * 1000 > per_1k * max(1, words_prose):
+                s, e, t = first(re.compile(r"\b" + w + r"\b", re.I))
+                self.add("overused:" + w, "lexical", 3, f"overused '{w}' ({n} times)", "keep the ones a reader needs; say the source or the place directly", s, e, t)
 
         # colon-splice cadence: 5+ and denser than 1 per 240 words. the script
         # said 1 per 20 non-blank lines, which depends on wrap width; 240 words

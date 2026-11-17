@@ -76,7 +76,7 @@ line 56: pedagogical hand-holding -> explain the mechanism instead of announcing
 line 59: invented persona -> use a real case from the source material, or cut the example
 line 59: banned word 'fights' -> fine for people; for tech say is a bad match for, works against
 line 59: scene-setting opener -> cut the opener; start with the point
-line 62: 'quietly' insight claim -> say who did what, with evidence
+line 62: 'quietly' as a magic adverb -> say who did what, with evidence; cut the adverb
 line 63: unquantified intensifier -> give the number, or drop the adverb
 line 65: second clause joined by a bare "and" -> two facts in one sentence: split at the and, or make one the reason for the other
 line 65: banned word 'landed' -> fine only for things that physically land (aircraft, a plane, a probe); when work lands (a change, a migration, a PR, a fix) that is the tell: say shipped, is live, is in place, went out
