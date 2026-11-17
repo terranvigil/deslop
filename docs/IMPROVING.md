@@ -122,11 +122,14 @@ Change the Workflow text the way you'd change code:
 2. Have a fresh agent run the workflow cold on
    `skill/scripts/testdata/dirty.md` and on each eval fixture, per
    `skill/evals/EXPECTATIONS.md`.
-3. Compare with `check_tells.sh --diff <original> <revised>`. It shows
+3. Run `scripts/eval_output.py` on each output. It checks for clusters,
+   P0 findings, a finding rate above the human corpus and a sentence-length
+   spread outside the author's range.
+4. Compare with `check_tells.sh --diff <original> <revised>`. It shows
    the findings the revision added, the facts it dropped and how much it
    grew. A change that lowers the score by padding or dropping facts is a
    regression.
-4. Read the output yourself. The score is a floor. The goal is prose a
+5. Read the output yourself. The score is a floor. The goal is prose a
    skilled reader doesn't wince at.
 
 Two things never go into `SKILL.md`: the rule lists, and examples taken
