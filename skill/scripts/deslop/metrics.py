@@ -211,7 +211,7 @@ def compute(blocks: list[Block], prose_text: str) -> dict:
         "section_count": len(sections),
         "section_weight_cv": section_cv,
         "clipped_opener_paragraphs": nparas_all,
-        "clipped_opener_share": round(nclipped / nparas_all, 3) if nparas_all >= 5 else None,
+        "clipped_opener_share": round(nclipped / nparas_all, 3) if nparas_all >= 6 else None,
         "_participial_spans": spans,
         "_bullet_lists": blists,
     }

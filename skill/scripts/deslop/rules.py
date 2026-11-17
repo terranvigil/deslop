@@ -366,6 +366,13 @@ FRESH_SUBJECT_BREAK = frozenset(
     "nonetheless nevertheless hence accordingly there here".split()
 )
 
+# staccato-run: this many sentences in a row, each this many words or
+# fewer. no human document in the baseline corpus has one outside a
+# reference list.
+STACCATO_RUN = 4
+STACCATO_WORDS = 7
+CITATION = re.compile(r"^\s*\[[0-9]+\]|\b(?:Proc|Trans|Conf|Tech|Memo|Vol|pp)\.", re.M)
+
 # document-level thresholds, copied from the script
 OVERUSED_QUALIFIERS = ("deliberately", "plainly", "simply", "relatively")  # 3+
 LLM_ADVERBS = ("notably", "particularly", "additionally")  # 2+
@@ -425,11 +432,11 @@ FACT_DENSE_PER_100W = 25
 CODE_PATH = re.compile(r"`[\w.-]*/[\w./-]*\.[A-Za-z]{1,5}`")
 
 FIX_SCOPE = {
-    "paragraph": {"monotone-rhythm", "fresh-subjects", "comma-and-clause", "hitched-while", "number-dense-sentence", "number-dense-paragraph",
+    "paragraph": {"staccato-run", "monotone-rhythm", "fresh-subjects", "comma-and-clause", "hitched-while", "number-dense-sentence", "number-dense-paragraph",
                   "fact-dense-paragraph",
                   "symmetric-bullets", "italic-subtitle", "tagline-subtitle", "pr-results-table", "pr-untracked-open-item"},
     "document": {"colon-splice", "semicolon-chain", "authorless", "no-hedges", "flat-rhythm", "dash-budget",
-                 "participial-rate", "even-section-weight", "thematic-breaks", "rule-of-three",
+                 "participial-rate", "even-section-weight", "clipped-openers", "thematic-breaks", "rule-of-three",
                  "contrast-habit", "name-drift", "overused", "llm-adverb", "pr-length", "pr-number-dense"},
 }
 
@@ -451,4 +458,8 @@ THRESHOLDS = {
     # than this (p10 around 0.55); 0.3 leaves margin below the most even
     # human document while still catching generated same-length sections.
     "section_weight_cv": 0.3,
+    # share of paragraphs (6 or more of 5+ words) that open with a sentence
+    # of 7 words or fewer. the most clipped human document runs 0.42 and
+    # the most clipped of Terran's own 0.44.
+    "clipped_opener_share": 0.5,
 }

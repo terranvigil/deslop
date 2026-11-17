@@ -118,6 +118,8 @@ EXAMPLES = {
     "number-dense-paragraph": ("Membership was 1402 in 2023 and 1876 in 2024.", "Membership grew by about a third over two years."),
     "monotone-rhythm": ("The pool opens for lap swim at six each morning. Families get the shallow end from ten until noon. The swim team books every lane after school ends. Evening classes fill the deep end on weekday nights.",
                         "Lap swim starts at six. Families get the shallow end from ten until noon, then the swim team takes every lane once school lets out and keeps it until the evening classes arrive. After that it's quiet."),
+    "staccato-run": ("The van left at six. It reached the depot. The driver unloaded fast. Nobody signed for it. The office called.",
+                     "The van left at six and reached the depot before the office opened, so nobody was there to sign for the load. The office called the driver at nine."),
     "fresh-subjects": ("A volunteer opens the shed at eight. The first borrower usually shows up by quarter past. An inventory sheet hangs by the door. The drill set goes out most weekends.",
                        "A volunteer opens the shed at eight. Borrowers start arriving soon after. Most weekends the drill set goes out first."),
     "table-restated": ("| branch | loans |\n| --- | --- |\n| east | 4,210 |\n\nThe east branch lent 4,210 books.", "| branch | loans |\n| --- | --- |\n| east | 4,210 |\n\nThe east branch lent the most books."),
@@ -164,7 +166,9 @@ def doc_examples():
     contrast = " ".join(["Tickets sell at the door, not online.", "Kids ride free instead of half price.",
                          "We chose paper maps rather than an app.", "The fee covers cleanup as opposed to security."])
     part = "The stalls filled by nine, leaving the late vendors on the grass. The draw ran twice, doubling the complaints. " + filler(300)
+    clipped = "\n\n".join(f"{t} is handled. When a stall changes hands mid-season, the office reassigns the {t.lower()} slot and posts the change by the door." for t in ("Parking", "Power", "Water", "Signage", "Seating", "Storage"))
     return {
+        "clipped-openers": (clipped, filler(400)),
         "authorless": (authorless, plain),
         "no-hedges": (no_hedge, plain),
         "flat-rhythm": (flat, varied),

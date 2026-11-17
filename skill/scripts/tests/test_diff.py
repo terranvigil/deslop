@@ -24,6 +24,11 @@ class Diff(unittest.TestCase):
         self.assertEqual(r["dropped_facts"], [])
         self.assertGreater(r["resolved"], 0)
 
+    def test_split_into_staccato_counts_as_added(self):
+        joined = "We kept the old format for VR, and the PC build moved to the new one last week. Most testers never noticed.\n"
+        split = "We kept the old format. VR stays on it. The PC build moved. That was last week. Most testers never noticed.\n"
+        self.assertIn("staccato-run", {f.rule for f in compare(joined, split)["added"]})
+
     def test_unchanged_text_adds_nothing(self):
         r = compare(ORIGINAL, ORIGINAL)
         self.assertEqual((r["added"], r["resolved"]), ([], 0))

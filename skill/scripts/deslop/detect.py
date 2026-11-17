@@ -204,6 +204,27 @@ class Detector:
                     self.add("monotone-rhythm", "structural", 3, "monotone sentence rhythm (4 similar-length sentences)", "vary the lengths: fold two together, or cut one short", b.start, b.end, "")
                     break
 
+        # staccato: 4+ consecutive sentences of 7 words or fewer in one
+        # paragraph, fragments included. the overcorrected tell (tells 28a).
+        # reference lists split into fake short sentences, so they're skipped.
+        for b in d.prose_blocks:
+            if b.kind != "paragraph" or R.CITATION.search(b.text):
+                continue
+            ss = sentences(b.text)
+            run = []
+            for s in ss + [""]:
+                if s and len(s.split()) <= R.STACCATO_WORDS:
+                    run.append(s)
+                    continue
+                if len(run) >= R.STACCATO_RUN:
+                    i = max(0, b.text.find(run[0]))
+                    j = b.text.find(run[-1], i)
+                    j = len(b.text) if j < 0 else j + len(run[-1])
+                    self.add("staccato-run", "structural", 2, f"staccato run ({len(run)} short sentences in a row)",
+                             "join the sentences that belong together; let one run long with its reason or example",
+                             b.start + i, b.start + j, " ".join(x.strip() for x in run))
+                run = []
+
         # fresh bare subjects: 4+ consecutive sentences each opening "The
         # X"/"A X"/"An X", none threaded back by a pronoun or connective
         for b in d.prose_blocks:
@@ -340,6 +361,11 @@ class Detector:
             self.add("even-section-weight", "structural", 3,
                      f"even section weight ({m['section_count']} sections, word-count cv {sec_cv:.2f}; human docs run above {sec_t:.1f})",
                      "let the hard part take more room; sections don't need to match", 0, 0, "")
+        share = m["clipped_opener_share"]
+        if share is not None and share > R.THRESHOLDS["clipped_opener_share"]:
+            self.add("clipped-openers", "structural", 3,
+                     f"clipped paragraph openers ({share:.0%} of paragraphs open with a short declaration)",
+                     "open with a full sentence that says the actual thing; keep the short opener where it lands", 0, 0, "")
         t = R.THRESHOLDS["participial_post_comma_per_1k"]
         rate = m["participial_post_comma_per_1k"]
         if t and rate > t and d.words() >= 300:

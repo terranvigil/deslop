@@ -393,7 +393,8 @@ asks for it. The report stays one or two lines.
   back off. Fixing every mechanical finding in a dense document isn't
   overcorrection even when it touches every sentence.
 - Don't compress prose into clipped slogans. Staccato is the
-  overcorrected tell.
+  overcorrected tell, and the script flags it as `staccato-run`. A clean
+  run that got there by splitting sentences isn't clean.
 - When unsplicing semicolon or colon chains, re-link the clauses (and,
   but, because, until) or reshape the paragraph. A row of disconnected
   declaratives is the same tell with different punctuation.

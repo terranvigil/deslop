@@ -250,7 +250,7 @@ why.
    - Before: "Three gates recur. The tasting gate is... The allergen-label gate is..."
    - After: "Three checks recur. The tasting panel is... Allergen labels match the recipe card for N batches in a row..."
 
-27d. **Clipped-declaration paragraph openers.** [structural] Every paragraph opens with a short assertive declaration, then the elaboration: "Late orders get a phone call. When a cake..." / "Holidays are handled. A closed day..." One is fine. A section of them reads generated. Open with a full sentence that says the actual thing.
+27d. **Clipped-declaration paragraph openers.** [structural] Every paragraph opens with a short assertive declaration, then the elaboration: "Late orders get a phone call. When a cake..." / "Holidays are handled. A closed day..." One is fine. A section of them reads generated. Open with a full sentence that says the actual thing. The detector fires `clipped-openers` when more than half of six or more paragraphs open this way. No human document in the baseline corpus goes past 0.44.
    - Before: "Late orders get a phone call. When a cake order comes in less than 48 hours before pickup, someone rings the customer to confirm."
    - After: "Someone rings the customer to confirm any cake order placed less than 48 hours before pickup."
 
@@ -396,8 +396,12 @@ prompts actually produce.
 28a. **The staccato stack.** [structural] "The menu changed. Orders fell. Panic
 followed." It's sermon rhythm with no thought behind it. Human rhythm
 bounces between a fragment, a long subordinated sentence and a flat
-declarative. The repair for monotone medium sentences is variation, not
-shortness.
+declarative. The repair for monotone medium sentences is variation, and
+shortness alone isn't variation. The detector fires `staccato-run` on four
+or more sentences of seven words or fewer in a row, fragments included,
+and `--diff` reports one that a revision created. Wikipedia's Signs of AI
+writing and the avoid-ai-writing skill now list this over-correction,
+sometimes called humanizer voice, as a tell of its own.
    - Before: "The menu changed. Orders fell. Panic followed."
    - After: "When the menu changed, weekday orders dropped by a third. The panic was predictable."
 
