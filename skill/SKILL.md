@@ -333,9 +333,32 @@ headed Details is left out of the budget, the density and the code count. For th
    of one per instance. The log goes to `logs/triples.jsonl` in the
    skill's repo (gitignored). It's local training data for a rewrite
    judge.
-7. Walk the self-audit checklist.
-8. Report what changed in one or two lines. Show the document and skip
+7. **Fresh-reader pass**, required for pages, proposals, design docs and
+   anything over about 300 words. See the section below.
+8. Walk the self-audit checklist.
+9. Report what changed in one or two lines. Show the document and skip
    the lecture about it.
+
+## Fresh-reader pass
+
+The script and your own read both know what the draft meant to say. A
+reader who doesn't will catch what neither of you can, so hand the text to
+one.
+
+1. Save the text exactly as a reader sees it: the rendered page, the
+   Markdown, or the message. Leave out the source notes, the conversation
+   and the findings.
+2. Give only that file to a subagent with a fresh context and this
+   prompt: "Mark every line you'd bet a model wrote, and say why." Add
+   nothing else, so the reader isn't primed with the rules or with your
+   intent.
+3. Read the text aloud yourself, start to finish, and mark each place you
+   stumble, run out of breath, or hear a slogan.
+4. Fix the lines both of you marked first, then the rest that hold up.
+   A mark is a reason to look again. Rewrite only where the line
+   reads worse than it should, and take every replacement from the source.
+5. Run the script again on the result, with `--diff` against the version
+   before this pass.
 
 ## Self-audit checklist
 
@@ -403,9 +426,9 @@ asks for it. The report stays one or two lines.
   unsupported. Don't swap one unverified claim for another.
 - The checker is a floor, not the verdict. Never report a document as
   clean or "plain otherwise" while findings are still open and unread, and
-  never skip the read-through below because the script went quiet. It
-  misses slogans, taglines and pitch-style lists that a person spots in a
-  second.
+  never skip the fresh-reader pass because the script went quiet. The
+  script misses slogans, taglines and pitch-style lists that a person
+  spots in a second.
 - Break any of these rules sooner than write something barbarous.
 
 ## Improving this skill
