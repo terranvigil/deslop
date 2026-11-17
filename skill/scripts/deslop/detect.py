@@ -33,9 +33,12 @@ class Finding:
     end: int
     text: str
     scope: str = "sentence"
+    tier: str = "standard"
+    counted: bool = True  # weak findings outside a cluster and advisories don't count
 
     def as_text(self) -> str:
-        return f"line {self.line}: {self.label} -> {self.fix}"
+        tail = "" if self.counted else f" ({'advisory' if self.tier == 'advisory' else 'weak alone'})"
+        return f"line {self.line}: {self.label} -> {self.fix}{tail}"
 
 
 class Detector:
@@ -67,7 +70,7 @@ class Detector:
 
     # ----------------------------------------------------------------- helpers
     def add(self, rule, layer, sev, label, fix, start, end, text=""):
-        self.findings.append(Finding(rule, layer, sev, label, fix, self.doc.line_of(start), start, end, text, R.fix_scope(rule)))
+        self.findings.append(Finding(rule, layer, sev, label, fix, self.doc.line_of(start), start, end, text, R.fix_scope(rule), R.tier(rule)))
 
     def scan(self, blocks: list[Block], pat: re.Pattern, rule, layer, sev, label, fix, exclude: re.Pattern | None = None):
         for b in blocks:
@@ -421,16 +424,26 @@ class Detector:
                              "end the sentence at the fact", s0, e0, w)
 
     def clusters(self) -> list[dict]:
-        """paragraphs with several findings: the signal."""
+        """paragraphs with several findings: the signal. weak findings in a
+        cluster count; outside one they don't."""
         out = []
         need = R.THRESHOLDS["cluster_min_findings"]
+        for f in self.findings:
+            f.counted = f.tier not in ("weak", "advisory")
         for b in self.doc.blocks:
             if b.kind not in ("paragraph", "item"):
                 continue
-            hits = [f for f in self.findings if b.start <= f.start < b.end and f.rule not in ("authorless", "no-hedges", "flat-rhythm", "dash-budget", "participial-rate", "pr-length", "pr-number-dense")]
-            if len(hits) >= need:
+            hits = [f for f in self.findings if b.start <= f.start < b.end and f.tier != "advisory" and f.rule not in ("flat-rhythm", "dash-budget", "participial-rate", "pr-length", "pr-number-dense")]
+            # weak findings alone (four curly quotes) aren't a cluster
+            if len(hits) >= need and any(f.tier != "weak" for f in hits):
                 out.append({"line": b.line, "findings": len(hits), "rules": sorted({f.rule.split(":")[0] for f in hits})})
+                for f in hits:
+                    f.counted = True
         return out
+
+    @property
+    def counted(self) -> list[Finding]:
+        return [f for f in self.findings if f.counted]
 
     # ------------------------------------------------------------------- driver
     def run(self):
@@ -444,16 +457,20 @@ class Detector:
         if self.config:
             self.findings = [f for f in self.findings if not P.suppressed(f.rule, self.config)]
         self.findings.sort(key=lambda f: (f.line, f.start, f.rule))
+        clusters = self.clusters()
+        counted = self.counted
         w = max(1, self.metrics["words"])
         by_layer = {}
-        for f in self.findings:
+        for f in counted:
             by_layer[f.layer] = by_layer.get(f.layer, 0) + 1
         self.metrics.update(
-            findings=len(self.findings),
-            findings_per_1k=round(len(self.findings) * 1000 / w, 2),
+            findings=len(counted),
+            uncounted=len(self.findings) - len(counted),
+            p0=sum(f.tier == "p0" for f in counted),
+            findings_per_1k=round(len(counted) * 1000 / w, 2),
             by_layer=by_layer,
-            score=round(sum(f.severity for f in self.findings) * 1000 / w, 2),
-            clusters=self.clusters(),
+            score=round(sum(f.severity for f in counted) * 1000 / w, 2),
+            clusters=clusters,
         )
         return self
 
@@ -461,9 +478,10 @@ class Detector:
         return json.dumps({"metrics": self.metrics, "findings": [asdict(f) for f in self.findings]}, indent=2)
 
     def as_text(self) -> str:
-        if not self.findings:
-            return "clean: no mechanical tells found\n"
-        out = "".join(f.as_text() + "\n" for f in self.findings)
+        if not self.counted:
+            out = "clean: no mechanical tells found\n"
+            return out + "".join(f.as_text() + "\n" for f in self.findings if f.tier == "advisory")
+        out = "".join(f.as_text() + "\n" for f in self.findings if f.counted or f.tier == "advisory")
         cl = self.metrics.get("clusters") or []
         if cl:
             out += "clusters: " + ", ".join(f"line {c['line']} ({c['findings']} findings)" for c in cl) + "\n"
@@ -498,4 +516,4 @@ def main(argv=None):
         return 255
     det = Detector(src, P.load_config(P.find_config(args[0])), pr=as_pr).run()
     sys.stdout.write(det.as_json() + "\n" if as_json else det.as_text())
-    return min(255, len(det.findings))
+    return min(255, len(det.counted))

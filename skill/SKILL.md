@@ -271,8 +271,16 @@ headed Details is left out of the budget, the density and the code count. For th
    script, so don't prefix it with `python3`:
    `~/.claude/skills/humanize-writing/scripts/check_tells.sh --json <file>`
 4. If it reports findings, fix in this order, for up to 3 passes total,
-   re-running the script after each pass:
-   1. **Clusters first.** `metrics.clusters` names paragraphs with 3 or
+   re-running the script after each pass. Each finding has a `tier`. A
+   `p0` finding is fixed on sight, alone or not: a contrast frame, a
+   slogan or closing kicker, a staged run-up ("Here's the catch:", "The
+   result?") or a correction aimed at nobody. A `weak` finding (a dash,
+   a curly quote, a stacked hedge) is a habit careful writers share, so
+   it counts only inside a cluster and `counted` says whether it does.
+   An `advisory` finding (`authorless`, `no-hedges`) is a prompt to look,
+   never a defect on its own, and it doesn't count toward the score.
+   0. **P0 findings first**, wherever they are.
+   1. **Clusters next.** `metrics.clusters` names paragraphs with 3 or
       more findings. Those are the real signal (see Guardrails). Rewrite
       the whole paragraph from its point instead of word by word. The
       `line` a cluster reports is only the paragraph's first line. A
@@ -409,10 +417,25 @@ asks for it. The report stays one or two lines.
   specific findings this run of the script produced. Priming a rewrite
   with a list of words not to use has limited effect and can backfire.
   Fix what's actually on the page instead of generating defensively.
-- Clusters count, single instances don't. One stiff verb isn't proof of
-  anything, so don't gut legitimate prose. Look for three or four tells
-  converging before you rewrite a passage. Detectors flag careful human
-  prose all the time for the same reason.
+- Clusters count, single instances don't, P0 findings aside. One stiff
+  verb isn't proof of anything, so don't gut legitimate prose. Look for
+  three or four tells converging before you rewrite a passage. Detectors
+  flag careful human prose all the time for the same reason.
+- Detection alone never authorizes a rewrite. A finding says where to
+  look. Rewrite only when the sentence reads worse than a plain version
+  would.
+- Every edit's information comes from the source. A rewrite may cut,
+  reorder and rephrase. It never adds a fact, a feeling or an experience
+  the source doesn't have.
+- Never inject these while revising: an invented experience ("When I
+  first ran it..."), manufactured stakes ("now more than ever"),
+  performed candor ("Let's be honest"), or dramatic fragments ("Then it
+  broke."). Each is a tell the rewrite created.
+- Quoted examples of bad writing are exempt. A document about writing
+  quotes the tells it discusses, so leave those quotes alone.
+- Don't flag a passive just for being passive. It's the right choice when
+  the actor is unknown or beside the point, or when it keeps the topic in
+  subject position. The script has no passive rule on purpose.
 - The overcorrection catalog is in `reference/tells.md` under
   Overcorrection. Read it if a revision pass is running long. Word salad,
   broetry and performed candor are worse than the tells they replaced.

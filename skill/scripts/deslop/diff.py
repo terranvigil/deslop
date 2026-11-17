@@ -27,15 +27,15 @@ def _key(f):
 def compare(original: str, revised: str, config: dict | None = None) -> dict:
     before = Detector(original, config).run()
     after = Detector(revised, config).run()
-    nb = collections.Counter(_key(f) for f in before.findings)
+    nb = collections.Counter(_key(f) for f in before.counted)
     seen = collections.Counter()
     added = []
-    for f in after.findings:
+    for f in after.counted:
         k = _key(f)
         seen[k] += 1
         if seen[k] > nb[k]:
             added.append(f)
-    na = collections.Counter(_key(f) for f in after.findings)
+    na = collections.Counter(_key(f) for f in after.counted)
     resolved = sum(max(0, n - na[k]) for k, n in nb.items())
     facts = fact_lock.check(original, revised)
     dropped = [(k.replace("missing_", "")[:-1], v) for k in ("missing_numbers", "missing_dates", "missing_urls", "missing_quotes") for v in facts[k]]

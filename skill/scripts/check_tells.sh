@@ -14,7 +14,8 @@
 #         since the merge-base with base (default main), untracked files
 #         included. a .deslop.json in the repo configures both; see
 #         deslop/project.py and reference/other-projects.md.
-# exit:   number of findings (capped at 255); 0 = clean; usage error or no
+# exit:   number of counted findings (capped at 255): weak ones only
+#         inside a cluster, advisories never; 0 = clean; usage error or no
 #         python 3.10+ = 255 (see find_python.sh).
 #         --diff: added findings + dropped facts; 0 = the revision made
 #         nothing worse. --changed: 0, advisory, unless --strict and a new

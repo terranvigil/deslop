@@ -515,6 +515,16 @@ GPT-4o at 5.3x the human rate for participial clauses and 2.1x for
 nominalizations. Those were the two largest gaps they found. Both survive
 lexical editing, so they matter more than the word list.
 
+The checker sorts its rules into tiers. P0 rules (contrast frames,
+slogans and kickers, staged run-ups, corrections aimed at nobody) are
+worth fixing on sight. Weak rules (dashes, curly quotes, stacked hedges)
+count only inside a cluster, since careful human writers use each of them.
+`authorless` and `no-hedges` are advisory. Passives aren't flagged at all:
+Geoffrey Pullum's [Fifty years of stupid grammar
+advice](https://pullum.ppls.ed.ac.uk/50years.pdf) shows how often the
+passive is the better choice, and how often the people who ban it can't
+recognize one.
+
 One caution the sources agree on: no single instance convicts. Every item here
 has a legitimate use. Detectors flagged Paul Graham's 2013 essay at 90% AI
 because polished low-surprise prose looks generated. Look for three or four

@@ -65,7 +65,9 @@ $CT --pr pr.md                 # adds PR checks: length, history, figures, open 
 skill/scripts/diff_comments.py main > c.md && $CT c.md   # comments a branch adds
 ```
 
-The exit code is the number of findings. `--strict` makes `--changed` exit
+The exit code is the number of counted findings. A weak finding, such
+as a lone dash or curly quote, counts only inside a cluster of three or
+more findings, and an advisory one never counts. `--strict` makes `--changed` exit
 1 on a severity-3 finding. `skill/reference/other-projects.md` has the
 rest, including a pre-commit hook and a GitHub Actions template.
 

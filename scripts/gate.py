@@ -60,7 +60,7 @@ CLEAN_FIXTURE = "skill/scripts/testdata/clean.md"
 def scan(path: str):
     text = open(path, encoding="utf-8", errors="replace").read()
     det = Detector(text).run()
-    return det.metrics["words"], det.findings
+    return det.metrics["words"], det.counted
 
 
 def human_baseline_rates():

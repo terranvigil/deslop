@@ -110,6 +110,32 @@ class Stage2VerbStream(unittest.TestCase):
         self.assertEqual(list(C.stage2("The crew listens to the radio and acts on the call.", self.tag)), [])
 
 
+class Tiers(unittest.TestCase):
+    def test_weak_alone_doesnt_count(self):
+        det = Detector("Pickup moves to the side door — the front steps are being redone.").run()
+        self.assertEqual([(f.rule, f.counted) for f in det.findings], [("em-dash", False)])
+        self.assertEqual(det.metrics["findings"], 0)
+
+    def test_weak_in_a_cluster_counts(self):
+        det = Detector("We leverage a robust — and seamless — kiosk.").run()
+        self.assertTrue(det.metrics["clusters"])
+        self.assertTrue(all(f.counted for f in det.findings if f.rule == "em-dash"))
+
+    def test_weak_findings_alone_are_no_cluster(self):
+        det = Detector("The sign says “back soon” and the other says “closed” on Mondays.").run()
+        self.assertEqual((det.metrics["clusters"], det.metrics["findings"]), ([], 0))
+
+    def test_advisory_never_counts(self):
+        dirty, _ = doc_examples()["no-hedges"]
+        det = Detector(dirty).run()
+        self.assertEqual({f.rule for f in det.findings if not f.counted}, {"no-hedges"})
+
+    def test_p0_counts_alone(self):
+        det = Detector("Not a bake sale. A fundraiser.").run()
+        self.assertTrue(all(f.counted and f.tier == "p0" for f in det.findings))
+        self.assertEqual(det.metrics["p0"], len(det.findings))
+
+
 class RuleExamples(unittest.TestCase):
     def test_every_rule_has_an_example(self):
         have = {k.split(":caption")[0] for k in all_examples()}

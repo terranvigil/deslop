@@ -494,6 +494,27 @@ FIX_SCOPE = {
 }
 
 
+# how much one finding counts. p0: fix on sight, alone or not. weak: a
+# habit careful human writers share, so it counts only inside a cluster
+# (approach from blader/humanizer). advisory: listed, never counted.
+# everything else is standard.
+TIERS = {
+    "p0": {"contrast", "negative-parallelism", "scaffold-isnt", "scaffold-semicolon", "not-so-much", "no-longer-but",
+           "closing-kicker", "aphoristic-echo", "slogan-triple", "not-x-y", "less-more", "the-more", "tie-back-closer",
+           "false-suspense", "self-posed-question", "colon-reveal", "corrective-frame", "heading-contrast",
+           "phrase:that changes everything", "phrase:simple as that", "pseudo-cleft"},
+    "weak": {"em-dash", "en-dash", "spaced-hyphen", "double-hyphen", "curly-quote", "hedge-stack"},
+    "advisory": {"authorless", "no-hedges"},
+}
+
+
+def tier(rule: str) -> str:
+    for name, ids in TIERS.items():
+        if rule in ids or rule.split(":")[0] in ids:
+            return name
+    return "standard"
+
+
 def fix_scope(rule: str) -> str:
     for scope, ids in FIX_SCOPE.items():
         if rule in ids or rule.split(":")[0] in ids:
