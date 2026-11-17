@@ -119,6 +119,39 @@ why.
    - After: "The sign-up form asks for two fields."
    - Marked forms ("in other words", "put another way", "which is to say") are scanned by check_tells. The unmarked form is the common one and needs a human eye. Read the second clause and ask what fact it adds. If the answer is none, keep whichever half is more concrete and delete the other. This is 8b's aphoristic echo compressed into a single sentence.
 
+8i. **Heading as a slogan.** [structural] A heading built as a contrast or
+an antithesis: "Bread is cheap; delivery isn't", "Mornings sell loaves;
+evenings sell cake", "Flour got cheap and butter didn't".
+A heading names what the section covers. If the contrast is the point,
+the section's first sentence can make it. Stock heads do the same work
+without a contrast: "Why it matters", "What this means for members", "At
+a glance", "Bottom line", "In short", "TL;DR", "Why now". So does a set of
+headings that all open the same way. The checker flags all three
+(`heading-contrast`, `template-heading`, `heading-template`).
+   - Before: "## Bread is cheap; delivery isn't"
+   - After: "## What delivery costs the bakery"
+
+8j. **Slogans.** [structural] Lines written to be quoted instead of read:
+a triple of verbless fragments ("Shorter queues. Fresh bread. No
+waiting."), "Less X, more Y", "Not X. Y.", "The more we bake, the more we
+sell", "The X? A Y.", "That changes everything", and a tie-back closer
+that starts "In short," and restates the paragraph. The fix is the
+sentence the slogan was standing in for, with a subject, a verb and the
+fact. The checker flags each shape.
+   - Before: "Shorter queues. Fresh bread. No waiting."
+   - After: "Bread now comes out at seven, so the queue is gone by half past."
+
+8k. **Colon reveal.** [structural] A colon introduces a list or an
+example. A colon that joins two clauses to stage a reveal ("Here's the
+catch: nobody reads it", "The fix is simple: we cache it") is a drum roll.
+Say the second clause as the sentence.
+
+8l. **Arguing with no one.** [structural] A correction aimed at a claim
+nobody made: "This does not prove that members prefer delivery", "should not be
+confused with a benchmark". It's 33's correction residue written fresh.
+Keep it only when a reader is likely to hold the wrong belief. The
+checker flags the common forms as `corrective-frame`.
+
 14c. **Self-posed question with an instant answer.** [structural] "The upshot? Fewer refunds."
     Manufactured drama, mid-paragraph. State the answer as a sentence.
     - Before: "We moved the appointment reminder to the evening before. The catch? Half the patients mute their phones after nine."
@@ -354,7 +387,9 @@ isn't service." "If it's close, we hold it back." It's a
 columnist's kicker. End on the last fact, or on what was decided. A short
 closing sentence alone isn't the tell, since people end paragraphs on
 short sentences all the time. The tell is a line that generalizes and
-adds no fact the paragraph didn't already give. That's why it isn't scanned.
+adds no fact the paragraph didn't already give. The checker's
+`closing-kicker` catches the stock shapes ("simple and free", "That's the
+whole point", "is the part they can bake"). The rest need a reader.
    - Before: "We tried same-day delivery for a month. Half the orders came in after the van had left, and drivers spent the afternoon on single drops. Speed isn't the same as service."
    - After: "We tried same-day delivery for a month. Half the orders came in after the van had left. Drivers spent the afternoon on single drops."
 

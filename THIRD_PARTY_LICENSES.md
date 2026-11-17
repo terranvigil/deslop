@@ -8,7 +8,8 @@ preserved for that portion, so it lives here, separate from the top-level
 ## `skill/scripts/deslop/contrast.py`
 
 Ten surface "not X, but Y" regex patterns ported from
-[slop-score](https://github.com/sam-paech/slop-score)'s `regexes-stage1.js`.
+[slop-score](https://github.com/sam-paech/slop-score)'s `regexes-stage1.js`,
+and 34 part-of-speech patterns ported from its `regexes-stage2.js`.
 
 ```
 MIT License

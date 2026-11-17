@@ -230,6 +230,11 @@ PHRASES = [
     ("on the one hand", "cut the frame; state the position"),
     ("each has its merits", "say which one you picked and why"),
     ("ultimately, the choice", "make the choice; say what you chose"),
+    # fake-deep sayings
+    ("that changes everything", "say what it changes"),
+    ("simple as that", "cut it"),
+    ("and that's the point", "cut it; end on the fact"),
+    ("that's the whole point", "cut it; end on the fact"),
 ]
 # "the fact that", "not only" and "state-of-the-art" are left off: all three
 # are ordinary formal English that human technical prose uses often, not an
@@ -298,7 +303,7 @@ PATTERNS = [
     ("over-precise-pct", "discourse", 2, "over-precise percentage", "round it unless it's a measured value in a spec, results doc or postmortem; decimals on a percentage need a denominator over 100", r"[0-9]\.[0-9]{2,} ?(%|percent)", 0, "block"),
     # rhetorical moves
     ("pseudo-cleft", "structural", 2, "pseudo-cleft reveal ('is what X')", "just say what it does", r"\bis what (closes|makes|does|drives|lets|keeps|gives)\b", I, "block"),
-    ("self-posed-question", "structural", 2, "self-posed question", "state the answer as a sentence", r"\bthe (result|answer|catch|problem|takeaway|verdict|upshot|payoff|reason)\? ", I, "block"),
+    ("self-posed-question", "structural", 2, "self-posed question", "state the answer as a sentence", r"\b(the|our|its|their) [a-z]+\? [A-Z]", I, "block"),
     ("false-suspense", "structural", 2, "false-suspense transition", "cut the tease; say the thing", r"here.s (the (thing|kicker|catch|part|rub)|where it gets|why)", I, "block"),
     ("fake-candid", "structural", 2, "fake-candid opener", "cut it; performed candor is its own tell", r"let.s be (real|honest)|to be (honest|real) with you", I, "block"),
     ("reminder-close", "structural", 2, "reminder close", "cut it; the document already said this", SS + r"Remember, ", 0, "block"),
@@ -312,6 +317,26 @@ PATTERNS = [
     ("unquantified-intensifier", "discourse", 2, "unquantified intensifier", "give the number, or drop the adverb", r"\b(improv\w*|reduc\w*|increas\w*|enhanc\w*|boost\w*|speed\w*|sped|slow\w*|lower\w*|dropp?\w*|ris(?:e|es|ing|en)|rose|grew|grow\w*|fell|fall\w*|climb\w*|surg\w*|jump\w*|plummet\w*|spik\w*|shrink\w*|shrank|shrunk) (significantly|dramatically|substantially|greatly|considerably)\b", I, "block"),
     ("trailing-participial", "grammatical", 2, "trailing participial clause", "end the sentence at the fact; say the consequence in its own sentence", r", (ensuring|highlighting|underscoring|emphasizing|showcasing|reflecting|demonstrating|signaling|signalling|marking|paving|cementing|solidifying|positioning|reinforcing|illustrating|making it (clear|possible|easier)) ", I, "block"),
     ("formulaic-transition-2", "structural", 2, "formulaic transition", "cut it, or use a plain link", SS + r"(Ultimately|Consequently|Overall|Importantly|Crucially|Remarkably|Interestingly|Notably),", 0, "block"),
+    # arguing with no one: a correction aimed at a claim nobody made
+    ("corrective-frame", "structural", 2, "corrective framing", "state what it shows; drop the correction unless a reader holds the wrong belief",
+     r"\b(does not|doesn't|did not|didn't|do not|don't) (establish|prove|imply|guarantee) (that|a|an|the)\b|\bshould(n't| not) be (confused with|mistaken for|read as|taken as)\b|\b(this|that) is not to say\b", I, "block"),
+    # headings: a contrast or a semicolon turns a label into a slogan
+    ("heading-contrast", "structural", 2, "contrast or semicolon in a heading", "name what the section covers; put the contrast in the prose if it's real",
+     r"^#{1,6} [^\n]*(;|\b(and|but)\b[^\n]*\b(\w+n't|not|no longer)\b|, not \w)", I, "heading"),
+    ("template-heading", "structural", 2, "templated heading", "name what the section says, or fold it into the opening",
+     r"^#{1,6} +([^\n]* at a glance|TL;? ?DR|at a glance|(the )?bottom line|in short|in brief|the short version|the big picture|why (it|this|that) matters|why now|what (this|it|that) means( for [^\n]*)?|what's next|where (we|this) go(es)? from here|where (this|that) leaves us)[\s:.?!]*$", I, "heading"),
+    # slogans
+    ("less-more", "structural", 2, "slogan ('Less X, more Y')", "say what changes and by how much", SS + r"(Less|Fewer) [\w-]+( [\w-]+)?, (more|better|faster) [\w-]+", 0, "block"),
+    ("not-x-y", "structural", 2, "slogan ('Not X. Y.')", "state the claim as a sentence", SS + r"Not [^.!?]{1,30}[.!?] [A-Z][^.!?]{1,30}[.!?]", 0, "block"),
+    ("the-more", "structural", 2, "slogan ('the more ..., the more ...')", "state the relation with the numbers, or cut it",
+     r"\bthe (more|less|fewer|better|faster|bigger|longer|harder|sooner)\b[^.;!?]{1,60}, the (more|less|fewer|better|faster|bigger|longer|harder|sooner)\b", I, "block"),
+    ("tie-back-closer", "structural", 2, "tie-back closer", "cut it; the paragraph already made the point",
+     SS + r"(In short|In sum|All in all|Put simply|Simply put|Long story short|In a nutshell|Net net|The upshot is|Bottom line)[,:]", 0, "block"),
+    ("antithesis", "structural", 2, "antithesis ('X does A; Y does B')", "say each fact plainly in its own sentence, or say what the difference means",
+     SS + r"[A-Z][\w-]*( [\w-]+)? ([a-z]+) [^;.!?]{1,40}; [A-Za-z][\w-]*( [\w-]+)? \2 ", 0, "block"),
+    # a colon that sets up a reveal instead of introducing a list or example
+    ("colon-reveal", "structural", 2, "colon joining two clauses for a reveal", "a colon introduces a list or an example; make the clauses one sentence or two",
+     SS + r"[A-Z][^.:;!?\n]{3,40}: (it|this|that|they|we|you|there|nobody|nothing|no one) [a-z']+", 0, "block"),
     ("model-residue", "lexical", 3, "model residue string", "delete it; this is a citation artifact, not content", r"contentReference|oaicite|turn[0-9]+(search|news|view)[0-9]+|attributableIndex|\[cite: ?[0-9]+\]|grok_render|utm_source=chatgpt", 0, "block"),
     # clause coordination. see tells.md 8e, 8h
     ("hitched-comma", "grammatical", 2, "second fact hitched on by a comma", "split it: the clause after the comma becomes its own sentence", r", (the same [a-z]+ (that|the|it|we|as)|much like|one that|something that|which (means|makes|puts|keeps|leaves|explains|is why|is what|is how)) ", I, "block"),
@@ -373,6 +398,23 @@ STACCATO_RUN = 4
 STACCATO_WORDS = 7
 CITATION = re.compile(r"^\s*\[[0-9]+\]|\b(?:Proc|Trans|Conf|Tech|Memo|Vol|pp)\.", re.M)
 
+# slogan-triple: three sentences in a row of 4 words or fewer with no
+# auxiliary verb or pronoun ("Shorter queues. Fresh bread. No waiting.")
+FRAGMENT_WORDS = 4
+FRAGMENT_VERBISH = re.compile(r"\b(i|we|you|they|he|she|it|is|are|was|were|be|been|has|have|had|do|does|did|can|could|will|would|should|may|might|must|\w+'(s|re|ll|ve|d)|\w+n't|\w{3,}ed)\b|[0-9/]", I)
+# closing-kicker: the last sentence of a paragraph that turns it into a
+# saying, 10 words or fewer and in one of these shapes
+KICKER_WORDS = 10
+_ADJ = (r"(exact|free|simple|cheap|fast|clean|safe|small|easy|real|clear|honest|reliable|predictable|boring|quiet|"
+        r"cheaper|faster|better|smaller|simpler|safer|cleaner|lighter|accurate|precise|instant|automatic|repeatable)")
+KICKER = re.compile(r"\b" + _ADJ + r" and " + _ADJ + r"$"
+                    r"|^(that|this)('s| is) (the (whole |real )?(point|plan|trick|catch|key|idea|difference|story|goal)|all|it|why|what matters)$"
+                    r"|\bis the (part|point|piece|bit|trick|catch|key) (they|we|you|that|nobody|no one)\b"
+                    r"|^simple as that$|^(and )?that's (it|all)$|^nothing more, nothing less$", I)
+# heading-template: this many H2/H3 headings, this share opening the same way
+HEADING_TEMPLATE_MIN = 4
+HEADING_TEMPLATE_SHARE = 0.75
+
 # document-level thresholds, copied from the script
 OVERUSED_QUALIFIERS = ("deliberately", "plainly", "simply", "relatively")  # 3+
 LLM_ADVERBS = ("notably", "particularly", "additionally")  # 2+
@@ -432,11 +474,11 @@ FACT_DENSE_PER_100W = 25
 CODE_PATH = re.compile(r"`[\w.-]*/[\w./-]*\.[A-Za-z]{1,5}`")
 
 FIX_SCOPE = {
-    "paragraph": {"staccato-run", "monotone-rhythm", "fresh-subjects", "comma-and-clause", "hitched-while", "number-dense-sentence", "number-dense-paragraph",
+    "paragraph": {"staccato-run", "slogan-triple", "monotone-rhythm", "fresh-subjects", "comma-and-clause", "hitched-while", "number-dense-sentence", "number-dense-paragraph",
                   "fact-dense-paragraph",
                   "symmetric-bullets", "italic-subtitle", "tagline-subtitle", "pr-results-table", "pr-untracked-open-item"},
     "document": {"colon-splice", "semicolon-chain", "authorless", "no-hedges", "flat-rhythm", "dash-budget",
-                 "participial-rate", "even-section-weight", "clipped-openers", "thematic-breaks", "rule-of-three",
+                 "participial-rate", "even-section-weight", "clipped-openers", "heading-template", "thematic-breaks", "rule-of-three",
                  "contrast-habit", "name-drift", "overused", "llm-adverb", "pr-length", "pr-number-dense"},
 }
 

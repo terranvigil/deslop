@@ -48,8 +48,10 @@ line 25: colon-splice cadence (9 instances) -> restructure most into plain sente
 line 25: labeled-intro sentence ('The x: ...') -> fold the label into the sentence
 line 25: staccato run (4 short sentences in a row) -> join the sentences that belong together; let one run long with its reason or example
 line 26: labeled-intro sentence ('The x: ...') -> fold the label into the sentence
+line 26: slogan: 3 verbless fragments in a row -> say it as a sentence with a subject and a verb
 line 26: labeled-intro sentence ('The x: ...') -> fold the label into the sentence
 line 26: labeled-intro sentence ('The x: ...') -> fold the label into the sentence
+line 29: headings cut from one template (8 of 9 open with 'coverage') -> name each section by what it says; let the shapes differ
 line 29: how-we header -> name the actual content; specific title or no header
 line 34: run of fresh bare subjects (4+ sentences, none threaded to the last) -> thread it (subordinate, connect, lead with the point) or make it a real list
 line 34: monotone sentence rhythm (4 similar-length sentences) -> vary the lengths: fold two together, or cut one short
@@ -127,6 +129,7 @@ line 121: banned phrase 'i hope this helps' -> cut it
 line 125: pseudo-cleft reveal ('is what X') -> just say what it does
 line 126: banned phrase 'acts as' -> is
 line 126: banned phrase 'represents a' -> is a
+line 131: antithesis ('X does A; Y does B') -> say each fact plainly in its own sentence, or say what the difference means
 line 131: banned phrase 'on the one hand' -> cut the frame; state the position
 line 132: banned word 'honestly' -> honesty is assumed in tech docs; state the limit or cost plainly
 line 132: banned phrase 'it depends' -> say what it depends on, or commit
@@ -148,5 +151,5 @@ line 158: throat-clearing preamble -> cut it; say the thing
 line 159: vague quantity filler -> name them, give the count, or cut the phrase
 line 160: throat-clearing preamble -> cut it; say the thing
 line 161: hedge stack (4 hedges in one sentence) -> keep the one hedge the uncertainty needs, or commit
-clusters: line 5 (5 findings), line 7 (3 findings), line 9 (42 findings), line 36 (5 findings), line 42 (4 findings), line 45 (3 findings), line 53 (3 findings), line 56 (3 findings), line 59 (3 findings), line 65 (5 findings), line 69 (12 findings), line 93 (4 findings), line 108 (7 findings), line 114 (4 findings), line 118 (7 findings), line 125 (3 findings), line 131 (8 findings), line 138 (4 findings), line 158 (5 findings)
-exit 150
+clusters: line 5 (5 findings), line 7 (3 findings), line 9 (43 findings), line 36 (5 findings), line 42 (4 findings), line 45 (3 findings), line 53 (3 findings), line 56 (3 findings), line 59 (3 findings), line 65 (5 findings), line 69 (12 findings), line 93 (4 findings), line 108 (7 findings), line 114 (4 findings), line 118 (7 findings), line 125 (3 findings), line 131 (9 findings), line 138 (4 findings), line 158 (5 findings)
+exit 153

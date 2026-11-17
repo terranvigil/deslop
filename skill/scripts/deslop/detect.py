@@ -104,6 +104,13 @@ class Detector:
                         continue
                     ours.append((s0, e0))
                     self.add("contrast:" + name, "structural", 2, f"contrast frame ({name})", "state the positive claim; drop the negated half", s0, e0, m.group(0)[:80])
+        for b in d.blocks:
+            for name, a, z in C.stage2(b.text):
+                s0, e0 = b.start + a, b.start + z
+                if any(s0 < e and s < e0 for s, e in ours):
+                    continue
+                ours.append((s0, e0))
+                self.add("contrast:" + name, "structural", 2, f"contrast frame ({name})", "state the positive claim; drop the negated half", s0, e0, b.text[a:z][:80])
         self.scan(d.blocks, R.QUANT_TAIL, "quantifier-tail", "structural", 2, "quantifier appositive tail",
                   "give it a verb or its own clause, not a tacked-on ', both/each/all X'", exclude=R.QUANT_TAIL_EXCLUDE)
         # file paths shown as code in running prose, outside fenced blocks
@@ -225,6 +232,30 @@ class Detector:
                              b.start + i, b.start + j, " ".join(x.strip() for x in run))
                 run = []
 
+        # slogans: a verbless fragment triple, and a short closing kicker
+        for b in d.prose_blocks:
+            if b.kind not in ("paragraph", "item") or R.CITATION.search(b.text):
+                continue
+            ss = sentences(b.text)
+            run = []
+            for s in ss + [""]:
+                if s and len(s.split()) <= R.FRAGMENT_WORDS and not R.FRAGMENT_VERBISH.search(s):
+                    run.append(s)
+                    continue
+                if len(run) >= 3:
+                    i = max(0, b.text.find(run[0]))
+                    j = b.text.find(run[-1], i)
+                    j = len(b.text) if j < 0 else j + len(run[-1])
+                    self.add("slogan-triple", "structural", 2, f"slogan: {len(run)} verbless fragments in a row",
+                             "say it as a sentence with a subject and a verb", b.start + i, b.start + j, " ".join(x.strip() for x in run))
+                run = []
+            if len(ss) >= 2:
+                last = ss[-1].strip().rstrip(".!")
+                if len(last.split()) <= R.KICKER_WORDS and R.KICKER.search(last):
+                    i = max(0, b.text.rfind(last))
+                    self.add("closing-kicker", "structural", 2, "closing kicker", "end on the last fact; cut the line that sums it up",
+                             b.start + i, b.start + i + len(last), last)
+
         # fresh bare subjects: 4+ consecutive sentences each opening "The
         # X"/"A X"/"An X", none threaded back by a pronoun or connective
         for b in d.prose_blocks:
@@ -295,6 +326,16 @@ class Detector:
                 i = noid.find(num)
                 if i >= 0:
                     self.add("table-restated", "discourse", 2, f"table value restated in prose ('{num}')", "name the takeaway in prose; let the table hold the value", i, i + len(num), num)
+
+        # every heading cut from one template: the same opening word on most
+        # H2/H3 headings
+        heads = [b for b in d.blocks if b.kind == "heading" and re.match(r"#{2,3} ", b.text)]
+        firsts = [re.sub(r"^#+\s*", "", b.text).split()[0].lower() for b in heads if b.text.split()[1:]]
+        if len(firsts) >= R.HEADING_TEMPLATE_MIN:
+            top = max(set(firsts), key=firsts.count)
+            if firsts.count(top) >= R.HEADING_TEMPLATE_SHARE * len(firsts):
+                self.add("heading-template", "structural", 3, f"headings cut from one template ({firsts.count(top)} of {len(firsts)} open with '{top}')",
+                         "name each section by what it says; let the shapes differ", heads[0].start, heads[0].end, "")
 
         # thematic breaks
         hrs = [b for b in d.blocks if b.kind == "hr"]

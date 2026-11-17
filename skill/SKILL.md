@@ -377,7 +377,8 @@ asks for it. The report stays one or two lines.
 - [ ] No more than two "X, Y, and Z" triples in the document
 - [ ] Attribution is specific or absent
 - [ ] No significance inflation
-- [ ] Headers are specific, or there's no header
+- [ ] Headers are specific, or there's no header. No heading holds a semicolon or a contrast, no stock head ("Why it matters", "Bottom line", "TL;DR"), and the headings don't all share one shape
+- [ ] No slogans: no verbless fragment triples, "Less X, more Y", "Not X. Y.", "the more ..., the more ...", tie-back closers or closing kickers. A colon introduces a list or an example, never a reveal
 - [ ] No appositive labels. Every heading, figure title and caption names its subject with words that could be spoken aloud, never two noun phrases joined by a comma ("One timetable, three campuses")
 - [ ] Nothing is defined by what it isn't ("it's X, not Y", "isn't X, it's Y", negated headings), and there's no manufactured foil in the affirmative forms either ("X rather than Y", "as opposed to Y"). A foil stays only when Y was a real option, a rejected decision, or a live misconception. When the source's own claim is a contrast, keep it once and state it plainly
 - [ ] No correction residue: after a revision, nothing denies a claim that only an earlier draft or the conversation made ("X doesn't use Y" left over from a draft that said it did). State the current fact

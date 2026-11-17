@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 from deslop import contrast as C  # noqa: E402
 from deslop import rules as R  # noqa: E402
 from deslop.detect import Detector  # noqa: E402
-from rule_examples import DERIVED, EXAMPLES, FILE_EXAMPLES, PR_CLEAN, doc_examples, pr_examples  # noqa: E402
+from rule_examples import DERIVED, EXAMPLES, STAGE2_EXAMPLES, FILE_EXAMPLES, PR_CLEAN, doc_examples, pr_examples  # noqa: E402
 from deslop import pr as PR  # noqa: E402
 
 TESTDATA = os.path.join(SCRIPTS, "testdata")
@@ -79,6 +79,35 @@ class PrRuleExamples(unittest.TestCase):
         for rule, (dirty, _) in pr_examples().items():
             with self.subTest(rule=rule):
                 self.assertNotIn(rule, fired(dirty))
+
+
+class Stage2VerbStream(unittest.TestCase):
+    """stage 2 contrast frames that need verb tags, run with a stub tagger
+    so the test doesn't need spaCy."""
+
+    VERBS = {"listen", "act", "react", "warns"}
+
+    def tag(self, text):
+        return [(m.start(), m.end(), m.group(0).lower() in self.VERBS) for m in re.finditer(r"[\w']+", text)]
+
+    def test_verb_frame_maps_back_to_the_raw_span(self):
+        text = 'He paused. "They don\'t just listen - they act." Then he left.'
+        hits = {name: text[a:z] for name, a, z in C.stage2(text, self.tag)}
+        self.assertIn("pos-dont-just-verb", hits)
+        self.assertTrue(hits["pos-dont-just-verb"].startswith('"They don\'t just listen'))
+        self.assertTrue(hits["pos-dont-just-verb"].endswith("act"))
+
+    def test_untagged_frames(self):
+        untagged = {name for name, _, needs_verb in C.COMPILED2 if not needs_verb}
+        self.assertEqual(sorted(untagged - set(STAGE2_EXAMPLES)), [], "stage 2 frames with no example")
+        for name, (dirty, clean) in STAGE2_EXAMPLES.items():
+            with self.subTest(rule=name):
+                self.assertIn(name, {n for n, _, _ in C.stage2(dirty)})
+                self.assertTrue(any(r.startswith("contrast:") for r in fired(dirty)))
+                self.assertEqual(sorted(fired(clean)), [])
+
+    def test_plain_claim_has_no_frame(self):
+        self.assertEqual(list(C.stage2("The crew listens to the radio and acts on the call.", self.tag)), [])
 
 
 class RuleExamples(unittest.TestCase):

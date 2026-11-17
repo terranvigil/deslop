@@ -109,7 +109,18 @@ EXAMPLES = {
     "bare-and-clause": ("Parents book online and they get a text the day before.", "Parents who book online get a text the day before."),
     "throat-clearing": ("I just wanted to let everyone know the pool is closed Monday.", "The pool is closed Monday."),
     "vague-quantity": ("Most of the complaints were resolved in many of the cases.", "Staff resolved most of the complaints within a week."),
+    "corrective-frame": ("The survey doesn't prove that parents want later pickup.", "The survey asked parents about pickup times."),
+    "heading-contrast": ("## Bread is cheap; delivery isn't", "## What labeled video costs"),
+    "template-heading": ("## Why it matters", "## Late pickups since March"),
+    "less-more": ("Less paperwork, more coaching.", "Coaches now spend Friday afternoons on drills."),
+    "not-x-y": ("Not a bake sale. A fundraiser.", "The bake sale raised money for the roof."),
+    "the-more": ("The more stalls we add, the more the queue grows.", "Each stall we added made the queue longer."),
+    "tie-back-closer": ("In short, the new form saves parents a trip.", "Parents can renew the pass online now."),
+    "antithesis": ("The day crew restocks shelves; the night crew restocks the cooler.", "The day crew restocks shelves, and the night crew handles the cooler."),
+    "colon-reveal": ("Here's the catch: nobody reads the notice.", "Few parents read the notice by the door."),
     # --- detector checks, detect.py -------------------------------------------
+    "slogan-triple": ("Shorter queues. Fresh bread. No waiting.", "The queue is shorter now that bread comes out at seven."),
+    "closing-kicker": ("We bake at five and sell out by ten. Pickup is simple and free.", "We bake at five and sell out by ten. Rolls go first."),
     "quantifier-tail": ("The branches reopened Monday, each with shorter hours.", "Each branch reopened Monday with shorter hours."),
     "italic-subtitle": ("# Spring fair\n\n_What went right and what did not_\n\nStalls sold out.", "# Spring fair\n\nStalls sold out by _ten_ in the morning."),
     "tagline-subtitle": ("# Camera flow\n\nHow we ship it at 40% of the size and keep every number inside a stated accuracy\n\nThe flow is smaller.", "# Camera flow\n\nThe flow now takes 40% of its old size. Every value stays inside the stated error."),
@@ -149,6 +160,7 @@ EXAMPLES = {
     "contrast:not-period-sameverb": ("The club didn't cancel practice. It canceled the match instead.", "The club canceled the match and kept practice."),
     "contrast:simple-be-not-it-be": ("The gym isn't closed on Sunday. It's open until two.", "The gym is open until two on Sunday."),
     "contrast:embedded-not-just-sep": ("For most parents it's not just a bake sale. It's the year's biggest fundraiser.", "For most parents the bake sale is the year's biggest fundraiser."),
+    "phrase:that changes everything": ("Online renewal is live. That changes everything for parents who work late.", "Online renewal is live, so parents who work late can renew from home."),
     "contrast:dialogue-not-just": ('"It\'s not just a raffle." The organizer added a sign. "It\'s the roof fund."', '"It\'s the roof fund," the organizer said.'),
 }
 
@@ -167,7 +179,10 @@ def doc_examples():
                          "We chose paper maps rather than an app.", "The fee covers cleanup as opposed to security."])
     part = "The stalls filled by nine, leaving the late vendors on the grass. The draw ran twice, doubling the complaints. " + filler(300)
     clipped = "\n\n".join(f"{t} is handled. When a stall changes hands mid-season, the office reassigns the {t.lower()} slot and posts the change by the door." for t in ("Parking", "Power", "Water", "Signage", "Seating", "Storage"))
+    templated = "\n\n".join(f"## What the {t} covers\n\n{FILL[i % len(FILL)]}" for i, t in enumerate(("fee", "draw", "map", "rota")))
+    lumpy = "\n\n".join(f"## {t}\n\n{FILL[i % len(FILL)]}" for i, t in enumerate(("The stall fee", "How the draw runs", "Map", "Who covers the rota")))
     return {
+        "heading-template": (templated, lumpy),
         "clipped-openers": (clipped, filler(400)),
         "authorless": (authorless, plain),
         "no-hedges": (no_hedge, plain),
@@ -177,6 +192,24 @@ def doc_examples():
         "contrast-habit": (contrast, "Tickets sell at the door. " + filler(40)),
         "participial-rate": (part, filler(300)),
     }
+
+
+# slop-score's stage 2 frames that need no verb tags, checked against
+# contrast.stage2 directly: several also match a stage 1 frame, which the
+# detector reports instead.
+STAGE2_EXAMPLES = {
+    "pos-not-adj": ("The delays were not random. They were scheduled maintenance windows.", "The delays came from scheduled maintenance windows."),
+    "pos-not-noun": ('"That\'s not a warning. It\'s a schedule."', '"The sign is a schedule," she said.'),
+    "pos-not-because": ("It's not because the queue is slow. It's because the form times out.", "The form times out after two minutes."),
+    "pos-dash-noun-swap": ("The fair is not just a market - it is *everything*.", "The fair is the town's biggest market."),
+    "pos-thats-not-noun": ('"That\'s not a fee. That\'s a *tax*."', 'The new fee works like a tax.'),
+    "pos-isnt-noun": ('"This isn\'t just a fee. It\'s a *tax*."', 'The new fee works like a tax.'),
+    "pos-its-not-just": ('"It\'s not just one stall. It\'s *every* stall."', 'Every stall lost power at noon.'),
+    "pos-semi-noun": ("The rules were not just folklore; they were a contract.", "The rules worked as a contract."),
+    "pos-isnt-adj-noun": ('"So it isn\'t just a party. It\'s a *fundraiser*."', 'The party raises money for the roof.'),
+    "pos-not-anymore-its": ("It's not Tuesday anymore. It's Wednesday.", "The draw moved to Wednesday."),
+    "pos-aint-simple": ("That ain't the plan. It was never the plan.", "The plan never changed."),
+}
 
 
 # rules whose example lives in a fixture file instead (path relative to
