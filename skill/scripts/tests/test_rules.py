@@ -164,6 +164,11 @@ class FalsePositives(unittest.TestCase):
         self.assertEqual(fired('Avoid filler such as "we leverage a robust pipeline" in a design doc.'), set())
         self.assertIn("word:robust", fired("We built a robust pipeline."))
 
+    def test_plain_summary_heading_is_fine(self):
+        page = "# Van delivery\n\n## Summary\n\nWe want to rent a van for four weeks and deliver to the four cafes that already order by phone. The board decides on buying it after the trial.\n"
+        self.assertEqual(fired(page), set())
+        self.assertIn("template-heading", fired(page.replace("## Summary", "## TL;DR")))
+
     def test_html_page_reads_as_markdown(self):
         page = ("<!doctype html><html><head><title>x</title><style>p{}</style></head><body>"
                 "<h1>Proposal</h1><h2>Video is cheap; labels aren&#39;t</h2>"

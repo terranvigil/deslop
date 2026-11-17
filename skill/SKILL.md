@@ -76,7 +76,10 @@ something and the rhythm follows the thought.
    ticket or PR opens with the symptom, as the Pull requests section
    says. A postmortem runs in time order. A design doc can build from
    the problem to the choice. Don't put a summary paragraph on top of
-   every document by habit.
+   every document by habit. When a page does need one, because a reader
+   decides from it or a publishing check asks for it, use one plain
+   "Summary" heading followed by one prose paragraph. No fragments, no
+   bold lead-ins, and no TL;DR, Bottom line or At a glance box.
 10. **Join clauses where the relation is real.** These joins are fine:
    a comma plus "and" or "but" when both clauses are short and the second
    turns on the first ("The gate opens at eight, but the office opens at
