@@ -121,6 +121,51 @@ WORD_EXCLUDE_AFTER = {
 }
 
 
+# physical uses of the workhorse metaphors: an adjective or verb of handling
+# before ("the red lever", "pull the lever", "work surface"), or a physical
+# relation after ("the surface of the table"). the bare "the lever for
+# quality" still fires.
+_PHYS_BEFORE = re.compile(r"\b(work|road|table|flat|smooth|rough|hard|soft|wet|dry|cutting|water|metal|steel|glass|wooden|"
+                          r"painted|outer|inner|top|bottom|upper|lower|left|right|red|blue|green|black|yellow|small|big|large|long|"
+                          r"short|brake|gear|hand|release|locking|control|door|pull|pulls|pulled|push|pushes|pushed|press|flip|"
+                          r"lift|wipe|wiped|clean|sand|scratch|touch|same)\s+(the\s+|a\s+|an\s+)?$", re.I)
+_PHYS_AFTER = re.compile(r"^s?\s+(of\s+(the|a|an|this|that)|on\s+the|arm|lock|action|direction|normals?|texture|temperature|"
+                         r"and\s+(pedals|buttons|switches|knobs|dials|wheels))\b", re.I)
+
+
+def _physical(text: str, start: int, end: int) -> bool:
+    return bool(_PHYS_BEFORE.search(text[max(0, start - 30):start]) or _PHYS_AFTER.match(text[end:end + 20]))
+
+
+# a UI path ("Settings → Capture → Depth") and a scroll hint ("scroll →")
+# aren't arrows in prose
+_UI_PATH = re.compile(r"[A-Z][\w&-]*( [\w&-]+)? → (?=[A-Z])")
+
+
+def _arrow_in_prose(text: str, start: int, end: int) -> bool:
+    window = text[max(0, start - 30):end + 30]
+    i = start - max(0, start - 30)
+    for m in _UI_PATH.finditer(window):
+        if m.start() <= i < m.end():
+            return False
+    return not re.search(r"\bscroll\s*$", text[max(0, start - 10):start], re.I)
+
+
+# rule id (or bare banned word) -> keep(text, start, end); False drops the match
+CONTEXT_FILTERS = {
+    "lever": lambda t, a, z: not _physical(t, a, z),
+    "levers": lambda t, a, z: not _physical(t, a, z),
+    "surface": lambda t, a, z: not _physical(t, a, z),
+    "surfaces": lambda t, a, z: not _physical(t, a, z),
+    "arrow": _arrow_in_prose,
+}
+
+# double-quoted spans: a quoted example is exempt from flags. typography
+# and residue rules still apply inside quotes.
+QUOTED = re.compile(r'"[^"\n]{3,400}"|“[^”\n]{3,400}”')
+QUOTE_KEEP = {"curly-quote", "model-residue"}
+
+
 # --- banned phrases ---------------------------------------------------------
 PHRASES = [
     ("it's important to note", "cut it; say the thing"),
@@ -373,7 +418,7 @@ PATTERNS = [
     # throat-clearing and filler, both rare in human technical prose.
     ("throat-clearing", "structural", 2, "throat-clearing preamble", "cut it; say the thing", r"\b(it )?(should|must|might|may|could) (probably |perhaps )?be (noted|mentioned|pointed out) that\b|\b(might|may|could) be worth (mentioning|noting|considering|pointing out)\b|\bit is worth considering\b|\bI (just )?wanted to (take a moment|let (you|everyone|you all|the team|folks) know)\b|\btak(e|ing) a moment to\b", I, "block"),
     ("vague-quantity", "discourse", 1, "vague quantity filler", "name them, give the count, or cut the phrase", r"\bin a number of (ways|places|cases|areas|respects)\b|\bin (most|many|some) of the cases\b", I, "block"),
-    ("bare-and-clause", "grammatical", 2, 'second clause joined by a bare "and"', "two facts in one sentence: split at the and, or make one the reason for the other", r" and (you|we|they|it|he|she|there|that|this) (need|needs|have|has|is|are|was|were|will|would|can|could|do|does|did|get|gets|got|read|reads|run|runs|print|prints|pay|pays|take|takes|make|makes|say|says|see|sees|start|starts|stop|stops|come|comes|go|goes|keep|keeps|know|knows|want|wants|use|uses|move|moves|cost|costs|win|wins|lose|loses|hold|holds|stay|stays|end|ends|carry|carries|report|reports|score|scores|finish|finishes|show|shows|mean|means|look|looks|work|works|give|gives|fall|falls|sit|sits|land|lands|open|opens|close|closes|matter|matters|change|changes|explain|explains) ", I, "block"),
+    ("bare-and-clause", "grammatical", 2, 'second clause joined by a bare "and"', "two facts in one sentence: split at the and, or make one the reason for the other", r"(?<!,) and (you|we|they|it|he|she|there|that|this) (need|needs|have|has|is|are|was|were|will|would|can|could|do|does|did|get|gets|got|read|reads|run|runs|print|prints|pay|pays|take|takes|make|makes|say|says|see|sees|start|starts|stop|stops|come|comes|go|goes|keep|keeps|know|knows|want|wants|use|uses|move|moves|cost|costs|win|wins|lose|loses|hold|holds|stay|stays|end|ends|carry|carries|report|reports|score|scores|finish|finishes|show|shows|mean|means|look|looks|work|works|give|gives|fall|falls|sit|sits|land|lands|open|opens|close|closes|matter|matters|change|changes|explain|explains) ", I, "block"),
 ]
 
 # joins that are fine alone and a tell in bulk: a comma plus and/but/so,

@@ -249,10 +249,13 @@ headed Details is left out of the budget, the density and the code count. For th
    part take more room than the easy parts. Sentence polish on a section
    you should have cut is wasted.
 2. Draft or revise from the underlying meaning, following the recipe.
-2a. **Check what the reader sees, in the form the reader sees it.** For
-   an HTML page, PDF source, slide or any document with markup, convert it
-   to Markdown first (headings as `#`, bold as `**`, lists as `-`, the
-   subtitle as its own line). Stripping the tags blinds the structure
+2a. **Check what the reader sees, in the form the reader sees it.** The
+   script reads an HTML page directly: h1 to h6 become headings, and p,
+   li, td and figcaption become paragraphs, with bold kept and scripts,
+   styles and SVG dropped. Line numbers then refer to that extracted text.
+   For a PDF source, slide or other markup, convert it to Markdown first
+   (headings as `#`, bold as `**`, lists as `-`, the subtitle as its own
+   line). Stripping the tags blinds the structure
    rules: the bold-label list and the tagline under the title read as
    ordinary sentences. Include every visible string: title, subtitle or
    byline, headings, captions, chart and table labels, table cells, the
@@ -432,7 +435,8 @@ asks for it. The report stays one or two lines.
   performed candor ("Let's be honest"), or dramatic fragments ("Then it
   broke."). Each is a tell the rewrite created.
 - Quoted examples of bad writing are exempt. A document about writing
-  quotes the tells it discusses, so leave those quotes alone.
+  quotes the tells it discusses, so leave those quotes alone. The script
+  skips findings inside double quotes for the same reason.
 - Don't flag a passive just for being passive. It's the right choice when
   the actor is unknown or beside the point, or when it keeps the topic in
   subject position. The script has no passive rule on purpose.

@@ -71,14 +71,12 @@ line 53: false-suspense transition -> cut the tease; say the thing
 line 54: self-posed question -> state the answer as a sentence
 line 54: fake-candid opener -> cut it; performed candor is its own tell
 line 56: pedagogical hand-holding -> explain the mechanism instead of announcing that you will
-line 56: second clause joined by a bare "and" -> two facts in one sentence: split at the and, or make one the reason for the other
 line 56: pedagogical hand-holding -> explain the mechanism instead of announcing that you will
 line 59: invented persona -> use a real case from the source material, or cut the example
 line 59: banned word 'fights' -> fine for people; for tech say is a bad match for, works against
 line 59: scene-setting opener -> cut the opener; start with the point
 line 62: 'quietly' as a magic adverb -> say who did what, with evidence; cut the adverb
 line 63: unquantified intensifier -> give the number, or drop the adverb
-line 65: second clause joined by a bare "and" -> two facts in one sentence: split at the and, or make one the reason for the other
 line 65: banned word 'landed' -> fine only for things that physically land (aircraft, a plane, a probe); when work lands (a change, a migration, a PR, a fix) that is the tell: say shipped, is live, is in place, went out
 line 66: trailing participial clause -> end the sentence at the fact; say the consequence in its own sentence
 line 67: trailing participial clause -> end the sentence at the fact; say the consequence in its own sentence
@@ -151,5 +149,5 @@ line 158: throat-clearing preamble -> cut it; say the thing
 line 159: vague quantity filler -> name them, give the count, or cut the phrase
 line 160: throat-clearing preamble -> cut it; say the thing
 line 161: hedge stack (4 hedges in one sentence) -> keep the one hedge the uncertainty needs, or commit
-clusters: line 5 (5 findings), line 7 (3 findings), line 9 (43 findings), line 36 (5 findings), line 42 (4 findings), line 45 (3 findings), line 53 (3 findings), line 56 (3 findings), line 59 (3 findings), line 65 (5 findings), line 69 (12 findings), line 93 (4 findings), line 108 (7 findings), line 114 (4 findings), line 118 (7 findings), line 125 (3 findings), line 131 (9 findings), line 138 (4 findings), line 158 (5 findings)
-exit 153
+clusters: line 5 (5 findings), line 7 (3 findings), line 9 (43 findings), line 36 (5 findings), line 42 (4 findings), line 45 (3 findings), line 53 (3 findings), line 59 (3 findings), line 65 (4 findings), line 69 (12 findings), line 93 (4 findings), line 108 (7 findings), line 114 (4 findings), line 118 (7 findings), line 125 (3 findings), line 131 (9 findings), line 138 (4 findings), line 158 (5 findings)
+exit 151

@@ -7,6 +7,8 @@ counting newlines in the original up to that offset.
 
 import re
 from dataclasses import dataclass
+from html.parser import HTMLParser
+from typing import ClassVar
 
 FENCE = re.compile(r"^(```|~~~)")
 LINK_TARGET = re.compile(r"\]\([^)]*\)")
@@ -23,7 +25,9 @@ def _blank(s: str) -> str:
 
 
 def clean(src: str) -> str:
-    """blank fenced code blocks, inline code spans and link targets."""
+    """blank fenced code blocks, inline code spans and link targets. "TL;DR"
+    loses its semicolon so it doesn't count as one."""
+    src = src.replace("TL;DR", "TL DR")
     out = []
     infence = False
     for line in src.split("\n"):
@@ -38,6 +42,65 @@ def clean(src: str) -> str:
         line = INLINE_CODE.sub(lambda m: " " * len(m.group(0)), line)
         out.append(line)
     return "\n".join(out)
+
+
+class _HtmlText(HTMLParser):
+    """visible text of an HTML page as Markdown: h1-h6 as headings,
+    p/li/td/th/figcaption as their own paragraphs, bold and italic kept."""
+
+    SKIP = frozenset({"script", "style", "svg", "head", "template", "noscript", "title"})
+    BLOCK = frozenset({"p", "td", "th", "figcaption", "caption", "div", "section", "article", "header", "footer", "aside",
+             "blockquote", "dd", "dt", "tr", "table", "ul", "ol", "figure", "main", "nav", "summary", "details", "br", "hr"})
+    INLINE: ClassVar[dict[str, str]] = {"strong": "**", "b": "**", "em": "_", "i": "_", "code": "`"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.skip += 1
+        elif self.skip:
+            return
+        elif re.fullmatch(r"h[1-6]", tag):
+            self.out.append("\n\n" + "#" * int(tag[1]) + " ")
+        elif tag == "li":
+            self.out.append("\n\n- ")
+        elif tag in self.BLOCK:
+            self.out.append("\n\n")
+        elif tag in self.INLINE:
+            self.out.append(self.INLINE[tag])
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP:
+            self.skip = max(0, self.skip - 1)
+        elif self.skip:
+            return
+        elif re.fullmatch(r"h[1-6]", tag) or tag in self.BLOCK or tag == "li":
+            self.out.append("\n\n")
+        elif tag in self.INLINE:
+            self.out.append(self.INLINE[tag])
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(re.sub(r"\s+", " ", data))
+
+
+def is_html(src: str) -> bool:
+    """an HTML page or fragment: it opens with a tag and has no Markdown
+    heading. a README that opens with <p align="center"> stays Markdown."""
+    return bool(re.match(r"\s*<(!doctype|html|head|title|meta|link|style|body|main|article|section|div|h[1-6])\b", src, re.I)) \
+        and not re.search(r"^#{1,6} ", src, re.M)
+
+
+def html_to_markdown(src: str) -> str:
+    p = _HtmlText()
+    p.feed(src)
+    p.close()
+    lines = [l.strip() for l in "".join(p.out).split("\n")]
+    text = "\n".join(lines)
+    text = re.sub(r"\*\*\s*\*\*|_\s*_", "", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
 
 
 def is_table_row(line: str) -> bool:

@@ -8,14 +8,14 @@
     "blog": {
       "files": 38,
       "words": 77884,
-      "findings": 564,
-      "rate_per_1k": 7.24
+      "findings": 550,
+      "rate_per_1k": 7.06
     },
     "paper": {
       "files": 1,
       "words": 12996,
-      "findings": 107,
-      "rate_per_1k": 8.23
+      "findings": 104,
+      "rate_per_1k": 8.0
     }
   }
 }

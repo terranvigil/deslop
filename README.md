@@ -36,7 +36,8 @@ Check that the detector runs:
 ~/.claude/skills/humanize-writing/scripts/check_tells.sh skill/scripts/testdata/dirty.md
 ```
 
-It should print one finding per line. If it picks up the wrong Python, set
+It should print one finding per line. It reads Markdown, plain text and
+HTML pages. If it picks up the wrong Python, set
 `DESLOP_PYTHON` to a 3.10+ interpreter.
 
 ## Use

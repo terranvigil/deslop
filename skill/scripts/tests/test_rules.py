@@ -148,6 +148,35 @@ class OptionalTemplates(unittest.TestCase):
         self.assertIsNotNone(templates.rate(["The stall opens at nine on Saturday morning."] * 12))
 
 
+class FalsePositives(unittest.TestCase):
+    def test_physical_lever_and_surface(self):
+        self.assertEqual(fired("Pull the red lever on the left side of the press. Wipe the work surface before each run."), set())
+        self.assertIn("word:lever", fired("The lever for quality is the QP setting."))
+
+    def test_ui_path_and_scroll_hint(self):
+        self.assertEqual(fired("In the app, open File → Export and pick PNG.\n\nscroll →\n"), set())
+        self.assertIn("arrow", fired("Book a slot → get a confirmation text."))
+
+    def test_tldr_has_no_semicolon(self):
+        self.assertNotIn("dash-budget", fired("**TL;DR** The pool opens at six. Lanes are marked; the deep end is roped off."))
+
+    def test_quoted_example_is_exempt(self):
+        self.assertEqual(fired('Avoid filler such as "we leverage a robust pipeline" in a design doc.'), set())
+        self.assertIn("word:robust", fired("We built a robust pipeline."))
+
+    def test_html_page_reads_as_markdown(self):
+        page = ("<!doctype html><html><head><title>x</title><style>p{}</style></head><body>"
+                "<h1>Proposal</h1><h2>Video is cheap; labels aren&#39;t</h2>"
+                "<ul><li><strong>Speed:</strong> it is fast.</li></ul>"
+                "<p>The pool opens at six.</p><script>var a = 'delve';</script></body></html>")
+        det = Detector(page).run()
+        self.assertEqual(det.doc.src.split("\n")[0], "# Proposal")
+        self.assertEqual({f.rule for f in det.findings}, {"heading-contrast", "bold-label"})
+        fragment = "<title>x</title>\n<h2>Why it matters</h2>\n<p>The pool opens at six.</p>\n"
+        self.assertEqual(fired(fragment), {"template-heading"})
+        self.assertIn("<p", Detector('<p align="center">logo</p>\n\n# Pool\n\nIt opens at six.\n').doc.src)
+
+
 class RuleExamples(unittest.TestCase):
     def test_every_rule_has_an_example(self):
         have = {k.split(":caption")[0] for k in all_examples()}

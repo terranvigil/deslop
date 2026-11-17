@@ -43,7 +43,10 @@ class Finding:
 
 class Detector:
     def __init__(self, src: str, config: dict | None = None, pr: bool = False):
-        self.doc = Doc(src)
+        # an HTML page is checked as the Markdown a reader sees; line numbers
+        # then refer to that text
+        self.html = T.is_html(src)
+        self.doc = Doc(T.html_to_markdown(src) if self.html else src)
         self.config = config or {}
         self.pr = pr  # also run the PR-description checks in pr.py
         self.findings: list[Finding] = []
@@ -66,16 +69,24 @@ class Detector:
             return re.compile(r"\b" + re.escape(w) + r"\b" + tail, re.I)
 
         self._words = [(w, fix, word_pattern(w)) for w, fix in words.items()]
-        self._phrases = [(p, fix, re.compile(re.escape(p), re.I)) for p, fix in phrases.items()]
+        def phrase_pattern(p: str) -> re.Pattern:
+            # word boundaries where the phrase starts or ends on a letter, so
+            # "sit on" doesn't match "sit one"
+            return re.compile(("\\b" if p[:1].isalnum() else "") + re.escape(p) + ("\\b" if p[-1:].isalnum() else ""), re.I)
+
+        self._phrases = [(p, fix, phrase_pattern(p)) for p, fix in phrases.items()]
 
     # ----------------------------------------------------------------- helpers
     def add(self, rule, layer, sev, label, fix, start, end, text=""):
         self.findings.append(Finding(rule, layer, sev, label, fix, self.doc.line_of(start), start, end, text, R.fix_scope(rule), R.tier(rule)))
 
     def scan(self, blocks: list[Block], pat: re.Pattern, rule, layer, sev, label, fix, exclude: re.Pattern | None = None):
+        keep = R.CONTEXT_FILTERS.get(rule.removeprefix("word:").lower() if rule.startswith("word:") else rule)
         for b in blocks:
             for m in pat.finditer(b.text):
                 if exclude and exclude.match(b.text, m.start()):
+                    continue
+                if keep and not keep(b.text, m.start(), m.end()):
                     continue
                 self.add(rule, layer, sev, label, fix, b.start + m.start(), b.start + m.end(), m.group(0))
 
@@ -429,6 +440,17 @@ class Detector:
                     self.add("participial-instance", "grammatical", 1, f"participial clause after a comma ('{w}')",
                              "end the sentence at the fact", s0, e0, w)
 
+    def drop_quoted(self):
+        """a document about writing quotes the tells it discusses: drop
+        findings that sit wholly inside a double-quoted span."""
+        spans = []
+        for b in self.doc.blocks:
+            for m in R.QUOTED.finditer(b.text):
+                spans.append((b.start + m.start(), b.start + m.end()))
+        if spans:
+            self.findings = [f for f in self.findings if f.rule in R.QUOTE_KEEP or f.end <= f.start
+                             or not any(s < f.start and f.end <= e for s, e in spans)]
+
     def run_soft(self):
         """metric checks that only count alongside other findings."""
         m, t = self.metrics, R.THRESHOLDS
@@ -481,6 +503,7 @@ class Detector:
         if self.config:
             self.findings = [f for f in self.findings if not P.suppressed(f.rule, self.config)]
         self.findings.sort(key=lambda f: (f.line, f.start, f.rule))
+        self.drop_quoted()
         self.clusters()
         self.run_soft()
         if self.config:
@@ -504,7 +527,8 @@ class Detector:
         return self
 
     def as_json(self) -> str:
-        return json.dumps({"metrics": self.metrics, "findings": [asdict(f) for f in self.findings]}, indent=2)
+        return json.dumps({"metrics": dict(self.metrics, source="html" if self.html else "text"),
+                           "findings": [asdict(f) for f in self.findings]}, indent=2)
 
     def as_text(self) -> str:
         if not self.counted:
