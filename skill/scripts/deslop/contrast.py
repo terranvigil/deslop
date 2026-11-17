@@ -128,7 +128,7 @@ def _spacy_tagger():
         try:
             import spacy
             _NLP.append(spacy.load("en_core_web_sm", disable=["parser", "ner", "lemmatizer"]))
-        except Exception:
+        except Exception:  # noqa: BLE001  no model or a broken install: run untagged
             _NLP.append(None)
     nlp = _NLP[0]
     if nlp is None:

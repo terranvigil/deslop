@@ -186,7 +186,12 @@ def doc_examples():
     clipped = "\n\n".join(f"{t} is handled. When a stall changes hands mid-season, the office reassigns the {t.lower()} slot and posts the change by the door." for t in ("Parking", "Power", "Water", "Signage", "Seating", "Storage"))
     templated = "\n\n".join(f"## What the {t} covers\n\n{FILL[i % len(FILL)]}" for i, t in enumerate(("fee", "draw", "map", "rota")))
     lumpy = "\n\n".join(f"## {t}\n\n{FILL[i % len(FILL)]}" for i, t in enumerate(("The stall fee", "How the draw runs", "Map", "Who covers the rota")))
+    tells = "We leverage a robust, seamless kiosk. "
+    nominal = tells + " ".join(["The implementation of the reorganization required the coordination and documentation of the allocation decisions."] * 30)
+    even = tells + "\n\n".join(" ".join(f"Stall {i} opens at nine on the market day." for i in range(k, k + 4)) for k in range(0, 40, 4))
     return {
+        "nominalization-rate": (nominal, filler(320)),
+        "uniform-shape": (even, filler(320)),
         "heading-template": (templated, lumpy),
         "clipped-openers": (clipped, filler(400)),
         "authorless": (authorless, plain),
@@ -223,8 +228,10 @@ FILE_EXAMPLES = {
     "even-section-weight": ("even-sections-dirty.md", "even-sections-clean.md"),
 }
 
-# emitted only as a side effect of participial-rate firing; covered there
-DERIVED = {"participial-instance"}
+# emitted only as a side effect of participial-rate firing; covered there.
+# pos-templates needs the optional diversity package; test_rules covers it
+# when that's installed.
+DERIVED = {"participial-instance", "pos-templates"}
 
 
 # --pr rules (deslop/pr.py): examples run with Detector(text, pr=True). the

@@ -185,6 +185,16 @@ def nominalizations(toks: list[str]) -> int:
     return sum(1 for t in toks if len(t) >= 7 and NOM_SUFFIX.search(t) and t not in NOM_STOP)
 
 
+def sentence_shape(blocks: list[Block]) -> tuple[float | None, float | None]:
+    """(share of prose-paragraph sentences under 7 words, std of sentence
+    length in words), or Nones under 10 sentences."""
+    lens = [len(s.split()) for b in blocks if b.kind == "paragraph" for s in sentences(b.text)]
+    if len(lens) < 10:
+        return None, None
+    m = sum(lens) / len(lens)
+    return round(sum(x < 7 for x in lens) / len(lens), 3), round(math.sqrt(sum((x - m) ** 2 for x in lens) / len(lens)), 2)
+
+
 def compute(blocks: list[Block], prose_text: str) -> dict:
     toks = tokens(prose_text)
     n = max(1, len(toks))
@@ -197,6 +207,9 @@ def compute(blocks: list[Block], prose_text: str) -> dict:
     sections = section_weights(blocks)
     section_cv = _cv(sections) if len(sections) >= 3 else None
     nparas_all, nclipped = clipped_openers(blocks)
+    short_share, sentence_sd = sentence_shape(blocks)
+    from . import templates
+    pos_rate = templates.rate([s for b in blocks if b.kind == "paragraph" for s in sentences(b.text)])
     return {
         "tokens": len(toks),
         "mattr": mattr(toks),
@@ -212,6 +225,9 @@ def compute(blocks: list[Block], prose_text: str) -> dict:
         "section_weight_cv": section_cv,
         "clipped_opener_paragraphs": nparas_all,
         "clipped_opener_share": round(nclipped / nparas_all, 3) if nparas_all >= 6 else None,
+        "short_sentence_share": short_share,
+        "sentence_sd": sentence_sd,
+        "pos_templates_per_token": pos_rate,
         "_participial_spans": spans,
         "_bullet_lists": blists,
     }

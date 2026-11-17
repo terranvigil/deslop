@@ -96,6 +96,17 @@ It prints the median, p90 and p95 of each metric per label, over files of
 side, and write the numbers in the comment next to it, as the existing
 entries do.
 
+## Baselines for the shape metrics
+
+`scripts/baseline_rates.py` reads the author's own writing (everything
+under `voice/` except `human-baseline/` and `unverified/`) and the human
+corpus, and writes per-document percentiles of the shape metrics to
+`skill/scripts/deslop/data/baseline-rates.json`. The soft checks and the
+eval's sentence-length check read it. Rerun it when either corpus changes.
+The part-of-speech template metric stays null unless the optional
+`diversity` package and its NLTK data are installed; without them the
+check is skipped.
+
 ## Word lists
 
 `skill/scripts/deslop/data/` layers extra words and phrases over

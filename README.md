@@ -18,7 +18,9 @@ prose and rewrites them. It has three parts:
 ## Install
 
 You need Claude Code and Python 3.10 or newer. There are no Python
-packages to install.
+packages to install. Two optional ones add checks when present: spaCy with
+`en_core_web_sm` runs the contrast patterns that need verb tags, and
+`diversity` measures part-of-speech templates.
 
 ```bash
 git clone https://github.com/terranvigil/deslop.git

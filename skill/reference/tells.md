@@ -542,6 +542,18 @@ advice](https://pullum.ppls.ed.ac.uk/50years.pdf) shows how often the
 passive is the better choice, and how often the people who ban it can't
 recognize one.
 
+Some shape metrics separate weakly, so the checker counts them only
+alongside other findings: a nominalization rate past the human corpus,
+paragraphs and sentences of near-uniform length, and, with the optional
+`diversity` package, part-of-speech templates repeated more often than
+in the author's own writing. Trailing participial commentary (", ensuring
+...", ", highlighting ...") and copula stand-ins (serves as, stands as,
+plays a crucial role, a testament to) are scanned directly, since GPT-4o
+uses present participial clauses at 5.3 times the human rate ([Reinhart
+et al.](https://arxiv.org/html/2410.16107)). There's deliberately no rule
+that low vocabulary variety means a model: generated text often has
+higher type-token ratios than people's.
+
 One caution the sources agree on: no single instance convicts. Every item here
 has a legitimate use. Detectors flagged Paul Graham's 2013 essay at 90% AI
 because polished low-surprise prose looks generated. Look for three or four

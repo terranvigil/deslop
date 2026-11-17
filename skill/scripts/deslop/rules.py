@@ -144,6 +144,11 @@ PHRASES = [
     ("plays a crucial role", "say what it does"),
     ("plays a pivotal role", "say what it does"),
     ("plays a key role", "say what it does"),
+    ("plays an important role", "say what it does"),
+    ("plays a significant role", "say what it does"),
+    ("plays a central role", "say what it does"),
+    ("holds the key", "say what it enables"),
+    ("marks a turning point", "say what changed"),
     ("rich history", "cut, or be specific"),
     ("in the heart of", "in"),
     ("diverse array", "name the items or cut"),
@@ -323,7 +328,7 @@ PATTERNS = [
     # same tell, adverb after the verb instead of before ("dropped
     # significantly"), which the pattern above misses.
     ("unquantified-intensifier", "discourse", 2, "unquantified intensifier", "give the number, or drop the adverb", r"\b(improv\w*|reduc\w*|increas\w*|enhanc\w*|boost\w*|speed\w*|sped|slow\w*|lower\w*|dropp?\w*|ris(?:e|es|ing|en)|rose|grew|grow\w*|fell|fall\w*|climb\w*|surg\w*|jump\w*|plummet\w*|spik\w*|shrink\w*|shrank|shrunk) (significantly|dramatically|substantially|greatly|considerably)\b", I, "block"),
-    ("trailing-participial", "grammatical", 2, "trailing participial clause", "end the sentence at the fact; say the consequence in its own sentence", r", (ensuring|highlighting|underscoring|emphasizing|showcasing|reflecting|demonstrating|signaling|signalling|marking|paving|cementing|solidifying|positioning|reinforcing|illustrating|making it (clear|possible|easier)) ", I, "block"),
+    ("trailing-participial", "grammatical", 2, "trailing participial clause", "end the sentence at the fact; say the consequence in its own sentence", r", (ensuring|highlighting|underscoring|emphasizing|showcasing|reflecting|demonstrating|signaling|signalling|marking|paving|cementing|solidifying|positioning|reinforcing|illustrating|making it (clear|possible|easier)|fostering|contributing to|underlining|helping|driving|unlocking|providing) ", I, "block"),
     ("formulaic-transition-2", "structural", 2, "formulaic transition", "cut it, or use a plain link", SS + r"(Ultimately|Consequently|Overall|Importantly|Crucially|Remarkably|Interestingly|Notably),", 0, "block"),
     # arguing with no one: a correction aimed at a claim nobody made
     ("corrective-frame", "structural", 2, "corrective framing", "state what it shows; drop the correction unless a reader holds the wrong belief",
@@ -507,7 +512,7 @@ FIX_SCOPE = {
                   "fact-dense-paragraph",
                   "symmetric-bullets", "italic-subtitle", "tagline-subtitle", "pr-results-table", "pr-untracked-open-item"},
     "document": {"colon-splice", "semicolon-chain", "authorless", "no-hedges", "flat-rhythm", "dash-budget",
-                 "participial-rate", "even-section-weight", "clipped-openers", "heading-template", "thematic-breaks", "rule-of-three",
+                 "participial-rate", "even-section-weight", "clipped-openers", "heading-template", "nominalization-rate", "uniform-shape", "pos-templates", "thematic-breaks", "rule-of-three",
                  "contrast-habit", "name-drift", "overused", "llm-adverb", "pr-length", "pr-number-dense"},
 }
 
@@ -533,6 +538,17 @@ def tier(rule: str) -> str:
     return "standard"
 
 
+# per-document distributions of the shape metrics over the author's own
+# writing and the human corpus, from scripts/baseline_rates.py
+try:
+    import json as _json
+    import os as _os
+    with open(_os.path.join(_os.path.dirname(__file__), "data", "baseline-rates.json"), encoding="utf-8") as _fh:
+        BASELINE = _json.load(_fh)["author"]
+except (OSError, ValueError, KeyError):
+    BASELINE = {}
+
+
 def fix_scope(rule: str) -> str:
     for scope, ids in FIX_SCOPE.items():
         if rule in ids or rule.split(":")[0] in ids:
@@ -550,6 +566,17 @@ THRESHOLDS = {
     # than this (p10 around 0.55); 0.3 leaves margin below the most even
     # human document while still catching generated same-length sections.
     "section_weight_cv": 0.3,
+    # soft checks: each fires only when the document already has this many
+    # counted findings, since alone none of them separates human from
+    # generated text. nominalizations per 1k words: above twice the median
+    # of Terran's own writing (24; Reinhart et al. measured models at 1.5
+    # to 2x people) and above the human corpus p95 (55), since Netflix's
+    # engineering blog runs nominal-heavy. uniform shape: paragraph-length cv and sentence-length sd
+    # both below the 5th percentile of his writing (0.41 and 4.1).
+    "soft_min_findings": 3,
+    "nominalizations_soft_per_1k": 56.0,
+    "uniform_paragraph_cv": 0.4,
+    "uniform_sentence_sd": 4.0,
     # share of paragraphs (6 or more of 5+ words) that open with a sentence
     # of 7 words or fewer. the most clipped human document runs 0.42 and
     # the most clipped of Terran's own 0.44.

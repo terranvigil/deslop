@@ -429,6 +429,24 @@ class Detector:
                     self.add("participial-instance", "grammatical", 1, f"participial clause after a comma ('{w}')",
                              "end the sentence at the fact", s0, e0, w)
 
+    def run_soft(self):
+        """metric checks that only count alongside other findings."""
+        m, t = self.metrics, R.THRESHOLDS
+        if len(self.counted) < t["soft_min_findings"] or self.doc.words() < 300:
+            return
+        if m["nominalizations_per_1k"] > t["nominalizations_soft_per_1k"]:
+            self.add("nominalization-rate", "grammatical", 2,
+                     f"nominalizations ({m['nominalizations_per_1k']:.0f} per 1k words, above the human p95)",
+                     "give the actions back to verbs: 'we decided', not 'the decision was made'", 0, 0, "")
+        pcv, sd = m["paragraph_cv"], m["sentence_sd"]
+        if pcv is not None and sd is not None and pcv < t["uniform_paragraph_cv"] and sd < t["uniform_sentence_sd"]:
+            self.add("uniform-shape", "structural", 2, f"uniform shape (paragraph-length cv {pcv:.2f}, sentence-length sd {sd:.1f})",
+                     "let paragraphs and sentences differ in length with what they carry", 0, 0, "")
+        base = (R.BASELINE.get("pos_templates_per_token") or {}).get("p95")
+        if base and m["pos_templates_per_token"] and m["pos_templates_per_token"] > base:
+            self.add("pos-templates", "structural", 2, f"repeated syntactic templates ({m['pos_templates_per_token']:.3f} per token, author p95 {base})",
+                     "vary how sentences are built, not only which words fill them", 0, 0, "")
+
     def clusters(self) -> list[dict]:
         """paragraphs with several findings: the signal. weak findings in a
         cluster count; outside one they don't."""
@@ -460,6 +478,11 @@ class Detector:
         if self.pr:
             from . import pr as PR
             PR.run(self)
+        if self.config:
+            self.findings = [f for f in self.findings if not P.suppressed(f.rule, self.config)]
+        self.findings.sort(key=lambda f: (f.line, f.start, f.rule))
+        self.clusters()
+        self.run_soft()
         if self.config:
             self.findings = [f for f in self.findings if not P.suppressed(f.rule, self.config)]
         self.findings.sort(key=lambda f: (f.line, f.start, f.rule))

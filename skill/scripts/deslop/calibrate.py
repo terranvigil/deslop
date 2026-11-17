@@ -12,7 +12,7 @@ from . import metrics as M
 
 KEYS = ["mattr", "paragraph_cv", "participial_initial_per_1k", "participial_post_comma_per_1k",
         "participial_per_1k", "nominalizations_per_1k", "bullet_min_cv", "section_weight_cv",
-        "clipped_opener_share"]
+        "clipped_opener_share", "short_sentence_share", "sentence_sd", "pos_templates_per_token"]
 
 
 def pct(xs, p):

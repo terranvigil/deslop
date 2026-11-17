@@ -85,7 +85,7 @@ class Stage2VerbStream(unittest.TestCase):
     """stage 2 contrast frames that need verb tags, run with a stub tagger
     so the test doesn't need spaCy."""
 
-    VERBS = {"listen", "act", "react", "warns"}
+    VERBS = frozenset({"listen", "act", "react", "warns"})
 
     def tag(self, text):
         return [(m.start(), m.end(), m.group(0).lower() in self.VERBS) for m in re.finditer(r"[\w']+", text)]
@@ -134,6 +134,18 @@ class Tiers(unittest.TestCase):
         det = Detector("Not a bake sale. A fundraiser.").run()
         self.assertTrue(all(f.counted and f.tier == "p0" for f in det.findings))
         self.assertEqual(det.metrics["p0"], len(det.findings))
+
+
+class OptionalTemplates(unittest.TestCase):
+    def test_skips_cleanly_without_diversity(self):
+        from deslop import templates
+        try:
+            import diversity  # noqa: F401
+        except ImportError:
+            self.assertIsNone(templates.rate(["The stall opens at nine."] * 12))
+            self.assertIsNone(Detector(doc_examples()["flat-rhythm"][0]).run().metrics["pos_templates_per_token"])
+            return
+        self.assertIsNotNone(templates.rate(["The stall opens at nine on Saturday morning."] * 12))
 
 
 class RuleExamples(unittest.TestCase):
