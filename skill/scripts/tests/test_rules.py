@@ -48,7 +48,9 @@ def all_examples() -> dict:
 
 
 def fired(text: str) -> set[str]:
-    return {f.rule for f in Detector(text).run().findings}
+    """every rule that fired, plain-word suggestions aside: those are a
+    style list, not tells, and ordinary clean text trips some."""
+    return {f.rule for f in Detector(text).run().findings if not f.rule.startswith("plain-word:")}
 
 
 class PrRuleExamples(unittest.TestCase):
@@ -180,6 +182,13 @@ class FalsePositives(unittest.TestCase):
         fragment = "<title>x</title>\n<h2>Why it matters</h2>\n<p>The pool opens at six.</p>\n"
         self.assertEqual(fired(fragment), {"template-heading"})
         self.assertIn("<p", Detector('<p align="center">logo</p>\n\n# Pool\n\nIt opens at six.\n').doc.src)
+
+
+class PlainWords(unittest.TestCase):
+    def test_suggestion_is_advisory(self):
+        det = Detector("The draw will commence at nine.").run()
+        self.assertEqual([(f.rule, f.counted) for f in det.findings], [("plain-word:commence", False)])
+        self.assertIn("plainer-word suggestion", det.as_text())
 
 
 class RuleExamples(unittest.TestCase):

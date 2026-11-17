@@ -150,4 +150,5 @@ line 159: vague quantity filler -> name them, give the count, or cut the phrase
 line 160: throat-clearing preamble -> cut it; say the thing
 line 161: hedge stack (4 hedges in one sentence) -> keep the one hedge the uncertainty needs, or commit
 clusters: line 5 (5 findings), line 7 (3 findings), line 9 (43 findings), line 36 (5 findings), line 42 (4 findings), line 45 (3 findings), line 53 (3 findings), line 59 (3 findings), line 65 (4 findings), line 69 (12 findings), line 93 (4 findings), line 108 (7 findings), line 114 (4 findings), line 118 (7 findings), line 125 (3 findings), line 131 (9 findings), line 138 (4 findings), line 158 (5 findings)
+advisory: 5 plainer-word suggestion(s) (--json lists them)
 exit 151

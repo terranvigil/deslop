@@ -114,6 +114,19 @@ check is skipped.
 `fingerprint.json` in the same format, if present, is merged too; it's
 meant for a list measured from current model output.
 
+To measure that list, collect 20 or more of our recent drafts in one
+directory and run `make fingerprint DRAFTS=<dir>`. It ranks the words,
+bigrams and trigrams the drafts use far more often than the human corpus,
+the method from Sam Paech's slop-forensics. Read the list before you keep
+any of it, since topic words and names from the drafts rank high too, then
+save what's left with `scripts/fingerprint.py <dir> voice/human-baseline
+--write`.
+
+`plain-words.json` is GSA's plain-language table of simpler words
+(utilize to use, commence to begin). The detector lists each match as an
+advisory suggestion that never counts. `make plain-words GSA=<checkout>`
+re-imports it from a checkout of the plainlanguage.gov repository.
+
 ## Improving the fixer
 
 Change the Workflow text the way you'd change code:

@@ -1,4 +1,6 @@
 """scripts/eval_output.py and scripts/pairwise.py, the eval helpers."""
+import contextlib
+import io
 import json
 import os
 import sys
@@ -9,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.r
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import eval_output  # noqa: E402
+import fingerprint  # noqa: E402
 import pairwise  # noqa: E402
 
 AUTHOR = {"short_sentence_share": {"mean": 0.27, "std": 0.21}, "sentence_sd": {"p5": 4.1}}
@@ -40,7 +43,25 @@ class Pairwise(unittest.TestCase):
             for picks, want in (("AAAAABBBBB", 0), ("AAAAAAAABB", 1)):
                 with open(ans, "w") as fh:
                     fh.write("\n".join(f"{i}: {c}" for i, c in enumerate(picks, 1)))
-                self.assertEqual(pairwise.score(key, ans), want)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(pairwise.score(key, ans), want)
+
+
+class Fingerprint(unittest.TestCase):
+    def test_ranks_what_drafts_overuse(self):
+        with tempfile.TemporaryDirectory() as d:
+            paths = {}
+            for name, text in (("d1", "We leverage robust tooling. Robust tooling wins."),
+                               ("d2", "Robust tooling again, robust tooling everywhere."),
+                               ("h1", "The tooling works. We tested the tooling twice.")):
+                paths[name] = os.path.join(d, name + ".md")
+                with open(paths[name], "w") as fh:
+                    fh.write(text)
+            out = fingerprint.rank([paths["d1"], paths["d2"]], [paths["h1"]], top=5)
+            self.assertIn("robust", out["words"])
+            self.assertIn("robust tooling", out["phrases"])
+            words = list(out["words"])
+            self.assertLess(words.index("robust"), words.index("tooling"))
 
 
 if __name__ == "__main__":

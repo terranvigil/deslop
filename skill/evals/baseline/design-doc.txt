@@ -37,4 +37,5 @@ line 18: banned phrase 'a testament to' -> cut, or say plainly why it matters
 line 18: banned word 'testament' -> rewrite without it
 line 18: banned word 'enduring' -> rewrite without it
 clusters: line 5 (9 findings), line 11 (3 findings), line 12 (5 findings), line 18 (12 findings)
+advisory: 1 plainer-word suggestion(s) (--json lists them)
 exit 38

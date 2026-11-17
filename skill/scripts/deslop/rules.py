@@ -572,7 +572,7 @@ TIERS = {
            "false-suspense", "self-posed-question", "colon-reveal", "corrective-frame", "heading-contrast",
            "phrase:that changes everything", "phrase:simple as that", "pseudo-cleft"},
     "weak": {"em-dash", "en-dash", "spaced-hyphen", "double-hyphen", "curly-quote", "hedge-stack"},
-    "advisory": {"authorless", "no-hedges"},
+    "advisory": {"authorless", "no-hedges", "plain-word"},
 }
 
 

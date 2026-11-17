@@ -75,6 +75,13 @@ class Detector:
             return re.compile(("\\b" if p[:1].isalnum() else "") + re.escape(p) + ("\\b" if p[-1:].isalnum() else ""), re.I)
 
         self._phrases = [(p, fix, phrase_pattern(p)) for p, fix in phrases.items()]
+        # plain-language suggestions (GSA's simple-words table): advisory only
+        plain = {}
+        path = os.path.join(os.path.dirname(__file__), "data", "plain-words.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                plain = json.load(fh).get("words", {})
+        self._plain = [(p, fix, phrase_pattern(p)) for p, fix in plain.items() if p not in words and p not in phrases]
 
     # ----------------------------------------------------------------- helpers
     def add(self, rule, layer, sev, label, fix, start, end, text=""):
@@ -98,6 +105,8 @@ class Detector:
             self.scan(d.blocks, pat, "word:" + w, "lexical", 2 if w.lower() in R.VERB_WORDS else 1, f"banned word '{w}'", fix)
         for p, fix, pat in self._phrases:
             self.scan(d.blocks, pat, "phrase:" + p, "lexical", 1, f"banned phrase '{p}'", fix)
+        for p, fix, pat in self._plain:
+            self.scan(d.prose_blocks, pat, "plain-word:" + p, "lexical", 1, f"plainer word for '{p}'", fix)
         for rid, layer, sev, label, fix, pat, scope in self._compiled:
             blocks = headings if scope == "heading" else (d.prose_blocks if scope == "prose" else d.blocks)
             self.scan(blocks, pat, rid, layer, sev, label, fix)
@@ -531,14 +540,18 @@ class Detector:
                            "findings": [asdict(f) for f in self.findings]}, indent=2)
 
     def as_text(self) -> str:
+        # plain-word suggestions are many and mild: --json lists them, text
+        # gives a count
+        plain = sum(f.rule.startswith("plain-word:") for f in self.findings)
+        tail = f"advisory: {plain} plainer-word suggestion(s) (--json lists them)\n" if plain else ""
+        shown = [f for f in self.findings if f.counted or (f.tier == "advisory" and not f.rule.startswith("plain-word:"))]
         if not self.counted:
-            out = "clean: no mechanical tells found\n"
-            return out + "".join(f.as_text() + "\n" for f in self.findings if f.tier == "advisory")
-        out = "".join(f.as_text() + "\n" for f in self.findings if f.counted or f.tier == "advisory")
+            return "clean: no mechanical tells found\n" + "".join(f.as_text() + "\n" for f in shown) + tail
+        out = "".join(f.as_text() + "\n" for f in shown)
         cl = self.metrics.get("clusters") or []
         if cl:
             out += "clusters: " + ", ".join(f"line {c['line']} ({c['findings']} findings)" for c in cl) + "\n"
-        return out
+        return out + tail
 
 
 def main(argv=None):
