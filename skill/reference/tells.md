@@ -72,11 +72,11 @@ natural. Slack is the register the tell hides in, so it gets no exception.
    of its own and wants its own sentence. Chained, they read generated even
    when every clause is true.
    - Before: "Couriers open a locker by scanning its code with their phone, which means a flat battery stops the whole drop."
-   - After: "Couriers open a locker by scanning its code with their phone. A flat battery stops the whole drop."
+   - After: "Because couriers open each locker by scanning its code with their phone, a flat battery stops the whole drop."
    - Keep the long/short variation the recipe asks for. When a sentence holds two facts, split that sentence and leave the others alone.
    - The same habit shows up as ", which has/is/includes", ", with the X and Y", ", while ..." and a past participle such as ", checked against". Each tacks a second fact onto the first. The detector catches the common forms as hitched-which, hitched-with, hitched-while and hitched-participle.
    - Before: "The three numbers the ticket asks for, checked against current code and data on 22 October, with the poster text and figure for Godeffroy."
-   - After: "The ticket asks for three numbers. All three are current as of 22 October. The poster text and figure follow."
+   - After: "The three numbers the ticket asks for were checked against current code and data on 22 October. The poster text and figure for Godeffroy follow them."
    - A test for your own drafts: if a sentence has three or more clauses, it's carrying more than one fact. Split the one that doesn't depend on the others.
 8h. **A join on every sentence.** [grammatical] A comma plus "and", "but"
 or "so", or a bare "and" between two clauses, is ordinary English when
@@ -89,12 +89,12 @@ one where the relation matters, name it with "because" or "until" if
 that's the relation, and let the other facts stand alone. ", so" is the
 loosest of the three, since it hitches a consequence on without saying
 why.
-   - Before: "Returns go through the front desk, and the drop box is emptied only on Mondays."
-   - After: "Returns go through the front desk. The drop box is emptied only on Mondays."
+   - Before: "Returns go through the front desk, and the drop box is emptied only on Mondays. Late fees are waived in August, but the branch still sends reminders, and most people renew online anyway."
+   - After: "Returns go through the front desk, and the drop box is emptied only on Mondays. Late fees are waived in August. The branch still sends reminders, though most people renew online anyway."
    - Before: "Each allotment plot has its own water meter and we read them on the last Sunday of the month."
-   - After: "Each allotment plot has its own water meter. We read them on the last Sunday of the month."
+   - After: "We read each allotment plot's water meter on the last Sunday of the month."
    - Before: "A hard-compressed frame has lost detail, so a rising average warns that quality is slipping."
-   - After: "A hard-compressed frame has lost detail. A rising average means quality is slipping."
+   - After: "Because a hard-compressed frame has lost detail, a rising average means quality is slipping."
    - An imperative hitched on with ", and" is the same habit: a thank-you or statement, then a request in the same sentence (comma-and-imperative).
    - Before: "Shout-out to the whole crew, and ping me with any questions!"
    - After: "Shout-out to the whole crew! Ping me with any questions."
@@ -332,7 +332,9 @@ returns hurt the branch in three ways") and later sentences walk it with
 ordinals ("The third cost is..."). It's slide-deck scaffolding in a
 paragraph. Name the items and let the reader count. No regex catches it
 cleanly: "ran it three times. The third run" and "the fourth quarter" are
-ordinary prose with the same shape. It stays a judgment call.
+ordinary prose with the same shape. It stays a judgment call. Paragraphs
+that open "The first is...", "The second is..." in a piece built on a
+short list of problems are a deliberate structure and get no flag.
    - Before: "Late returns hurt the branch in three ways. They block holds. They tie up the desk. The third cost is the fines nobody pays."
    - After: "Late returns block holds and tie up the desk. Nobody pays the fines on them."
 
@@ -391,7 +393,7 @@ adds no fact the paragraph didn't already give. The checker's
 `closing-kicker` catches the stock shapes ("simple and free", "That's the
 whole point", "is the part they can bake"). The rest need a reader.
    - Before: "We tried same-day delivery for a month. Half the orders came in after the van had left, and drivers spent the afternoon on single drops. Speed isn't the same as service."
-   - After: "We tried same-day delivery for a month. Half the orders came in after the van had left. Drivers spent the afternoon on single drops."
+   - After: "We tried same-day delivery for a month. Half the orders came in after the van had left, so drivers spent the afternoon on single drops."
 
 27r. **Literary similes in technical prose.** [lexical] "The rota is a
 contract the way a handshake is one", "the queue fills like a bath with
@@ -448,7 +450,7 @@ and `--diff` reports one that a revision created. Wikipedia's Signs of AI
 writing and the avoid-ai-writing skill now list this over-correction,
 sometimes called humanizer voice, as a tell of its own.
    - Before: "The menu changed. Orders fell. Panic followed."
-   - After: "When the menu changed, weekday orders dropped by a third. The panic was predictable."
+   - After: "Weekday orders dropped by a third when the menu changed, and the staff panicked."
 
 28b. **Broetry.** [structural] One sentence per line, blank line between, building to a
 lesson. Reads as generated now regardless of who wrote it.
