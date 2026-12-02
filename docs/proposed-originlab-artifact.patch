@@ -1,0 +1,161 @@
+diff --git a/.claude-plugin/plugin.json b/.claude-plugin/plugin.json
+index 19e0e9c..51770ef 100644
+--- a/.claude-plugin/plugin.json
++++ b/.claude-plugin/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "originlab",
+   "description": "OriginLab team skills, hooks and architecture rules: Linear-gated work, PR template, orchestrator discipline",
+-  "version": "0.1.29",
++  "version": "0.1.30",
+   "author": {
+     "name": "OriginLab"
+   }
+diff --git a/README.md b/README.md
+index a7ad95d..e1c615f 100644
+--- a/README.md
++++ b/README.md
+@@ -92,7 +92,7 @@ Maintainers: the plugin has its own `version` in `plugins/originlab-ops/.claude-
+ 5. **Implement.** The main session plans and delegates (`orchestrate` skill): Haiku for lookups, Sonnet for execution, Opus for hard work only, Fable for the plan. `orchestrator-guard.sh` denies whole-file reads of big files and subagents with no `model`. `prompt-router.sh` nudges the right skill from your prompt. The native advisor (Opus, set by the installer) reviews decision points in every session; if session start says it is not set, run `ol advisor on`. Heavy tests (GPU, Windows, UE, A/B, >10 min) go to a lane via `fleet`, never the laptop.
+ 6. **`arch-review` skill** before you ask for review: checklist against `architecture/principles.md` and the repo file. Use `cleanup-current-changes` and `fix-pr-checks` around it if needed.
+ 7. **`pr` skill.** Body needs Performance, Speed / Scalability / Cost, Tests, a Linear key, and Media for rendering/capture paths. `pr-gate.sh` denies `gh pr create` without them. `no-ai-ref.sh` blocks AI attribution in commits and PR text.
+-7b. **Any report, page or artifact: `artifact` skill.** TL;DR first; `artifact-gate.sh` denies publishing without it.
++7b. **Any report, page or artifact: `artifact` skill.** A plain Summary paragraph first; `artifact-gate.sh` denies publishing without a summary.
+ 7c. **Research repo:** compute launches wait for a preflight comment; result comments carry a Recheck line.
+ 8. **Merge is yours.** Claude never merges: `no-merge.sh` blocks `gh pr merge`, `git merge` and pushes to main.
+ 9. **Weekly.** `skill-audit` runs on nucbox every Friday and opens a PR if skills drift.
+@@ -112,7 +112,7 @@ Invoke manually as `/originlab:<name>`. "Prompt router" means `prompt-router.sh`
+ | `orchestrate` | Model policy and context hygiene for planning and delegating. | Everyone | auto via prompt router (plan/architecture/design); policy also injected by SessionStart |
+ | `arch-review` | Review a diff against principles and the repo file; ship / fix-first verdict. | Developer, Eng lead | auto via prompt router (review/critique/audit) |
+ | `pr` | Open a PR with the OriginLab body (performance, cost, media, tests). | Developer | auto via prompt router (open a PR); on deny |
+-| `artifact` | Reports, pages and artifacts: one question, TL;DR first, human + AI readable. | Everyone | auto via prompt router (artifact/report/write-up/dashboard/publish); on deny |
++| `artifact` | Reports, pages and artifacts: one question, a plain Summary paragraph first, human + AI readable. | Everyone | auto via prompt router (artifact/report/write-up/dashboard/publish); on deny |
+ | `readable-artifacts` | Guidance (not a gate) for making a page or report easy to read, plus how to write its summary. | Everyone | from the `artifact` skill; "too long", "hard to follow" |
+ | `pm-plan` | Plan initiatives, projects and issues in Linear with the PM. | PM | auto via prompt router (ticket/issue/linear); manual |
+ | `pm-bug` | File a bug in Linear with the standard template. | PM, Developer | auto via prompt router (bug report); manual |
+@@ -148,7 +148,7 @@ Hooks are bash + jq only, fail open (exit 0) on missing fields, and use `${CLAUD
+ | PreToolUse Write/Edit/MultiEdit/NotebookEdit | `linear-gate.sh` | denies without issue + tech context |
+ | PreToolUse Bash | `bash-gate.sh` | one dispatcher: a no-fork prefilter on the command runs only the gates below that can apply (`pr-gate`, `research-gate launch/detached`, `no-merge`, `no-ai-ref`), unchanged messages; `ls` costs one bash instead of five (about 66 ms -> 10 ms per call, serial CPU, measured) |
+ | PreToolUse Bash (`gh pr create`) | `pr-gate.sh` | denies incomplete PR body |
+-| PreToolUse Artifact, Write | `artifact-gate.sh` | denies an artifact or report with no TL;DR / summary at the top |
++| PreToolUse Artifact, Write | `artifact-gate.sh` | denies an artifact or report with no summary at the top |
+ | PreToolUse Bash (research repo) | `research-gate.sh launch` | denies a compute launch until the preflight is posted (`ol preflight-done`) |
+ | PreToolUse `mcp__linear__save_comment` (research repo) | `research-gate.sh comment` | denies a result comment with numbers and no `Recheck:` line |
+ | PreToolUse Bash (research repo) | `research-gate.sh detached` | hints a job watcher on detached launches, never blocks |
+@@ -186,8 +186,8 @@ Watches `gh pr create` (inline body or `--body-file`). The Linear key is not req
+ Satisfy: use the `pr` skill template. No escape hatch besides fixing the body.
+ 
+ ### artifact-gate.sh
+-Watches the Artifact tool (also `mcp__*Artifact` variants) when `action` is empty or `publish`, and Write to `reports/`, `docs/reports/`, `artifacts/` (`.md`/`.html`) or `*-report.md`. For Artifact it reads the `.md`/`.html` file at `file_path`; for Write it checks the content. Needs a summary heading within the first 40 lines: markdown heading level 1-3 or HTML `<h1-3>` starting with TL;DR, Summary, Executive summary, Abstract, Key findings, Key results, Bottom line, At a glance, In short or In brief; or an element `id="tldr"`, `id="summary"` or `id="abstract"`. The word in running text does not count. Other file types (`.png`, `.csv`, `.json`), other actions and other paths pass. Message: "Artifact has no summary at the top (goal + results, first 40 lines). Run /originlab:artifact and add a `## TL;DR` (or Summary, Abstract, Key findings, Bottom line) heading, or an element id="tldr" (HTML), first."
+-Satisfy: use the `artifact` skill template (Question, Answer with numbers, next step, audience, date/source). No escape hatch besides adding the summary.
++Watches the Artifact tool (also `mcp__*Artifact` variants) when `action` is empty or `publish`, and Write to `reports/`, `docs/reports/`, `artifacts/` (`.md`/`.html`) or `*-report.md`. For Artifact it reads the `.md`/`.html` file at `file_path`; for Write it checks the content. Needs a summary heading within the first 40 lines: markdown heading level 1-3 or HTML `<h1-3>` starting with TL;DR, Summary, Executive summary, Abstract, Key findings, Key results, Bottom line, At a glance, In short or In brief; or an element `id="tldr"`, `id="summary"` or `id="abstract"`. The word in running text does not count. Other file types (`.png`, `.csv`, `.json`), other actions and other paths pass. Message: "Artifact has no summary at the top (goal + results, first 40 lines). Run /originlab:artifact and add a `## Summary` heading followed by one prose paragraph, or an element id="summary" (HTML), first. TL;DR, Abstract and Key findings headings also pass."
++Satisfy: use the `artifact` skill template (a Summary heading and one paragraph with the question, the answer and its number, next step, audience, date and source). No escape hatch besides adding the summary.
+ 
+ ### research-gate.sh
+ Scoped to repos whose entry in `policy/repos.json` carries the research keys (today: `research`); every other repo exits 0 at once. The repo comes from cwd or a leading `cd <dir> &&`. Mode is the first argument:
+diff --git a/hooks/artifact-gate.sh b/hooks/artifact-gate.sh
+index b9182f0..ba34feb 100644
+--- a/hooks/artifact-gate.sh
++++ b/hooks/artifact-gate.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# PreToolUse Artifact|mcp__*Artifact|Write: a published artifact or a report file must START with a TL;DR.
++# PreToolUse Artifact|mcp__*Artifact|Write: a published artifact or a report file must START with a summary.
+ # (a) Artifact publish (action empty or "publish"): checks the .md/.html file at tool_input.file_path.
+ # (b) Write to reports/, docs/reports/, artifacts/ (.md/.html) or *-report.md: checks tool_input.content.
+ # Summary = a markdown heading `# .. ###` or html <h1-3> starting with TL;DR, Summary, Executive summary, Abstract,
+@@ -32,4 +32,4 @@ esac
+ 
+ TERMS='TL;?DR|(executive[[:space:]]+)?summary|abstract|key[[:space:]]+(findings|results)|bottom[[:space:]]+line|at[[:space:]]+a[[:space:]]+glance|in[[:space:]]+(short|brief)'
+ printf '%s' "$text" | grep -Eiq "^#{1,3}[[:space:]]*($TERMS)|id=\"(tldr|summary|abstract)\"|<h[1-3][^>]*>[[:space:]]*($TERMS)" && exit 0
+-deny 'Artifact has no summary at the top (goal + results, first 40 lines). Run /originlab:artifact and add a `## TL;DR` (or Summary, Abstract, Key findings, Bottom line) heading, or an element id="tldr" (HTML), first.'
++deny 'Artifact has no summary at the top (goal + results, first 40 lines). Run /originlab:artifact and add a `## Summary` heading followed by one prose paragraph, or an element id="summary" (HTML), first. TL;DR, Abstract and Key findings headings also pass.'
+diff --git a/hooks/prompt-router.sh b/hooks/prompt-router.sh
+index 685bb9e..9e34ba8 100755
+--- a/hooks/prompt-router.sh
++++ b/hooks/prompt-router.sh
+@@ -34,7 +34,7 @@ elif hasw 'review|critique|critic|audit'; then
+ fi
+ has 'open a pr|create a pr|create pr|make a pr|pull request|pr description' && add "Invoke Skill originlab:pr before anything else (PR body template, perf + media rules)."
+ has 'artifacts?|write-?ups?|(write|publish|produce|create|make|build) (a |an |the |this |some )?(report|dashboard|page|summary doc)|present (the )?results' \
+-  && add "Invoke Skill originlab:artifact before producing any artifact or report (one question, TL;DR first, human + AI readable)."
++  && add "Invoke Skill originlab:artifact before producing any artifact or report (one question, a plain Summary paragraph first, human + AI readable)."
+ has 'fleet|run (it |this |that )?on (the )?(box|nucbox)|benchmark|a/b test|e2e suite|nightly|large test|heavy test|gpu test|windows test|ue test|encoder benchmark' \
+   && add "Invoke Skill originlab:fleet before running heavy tests (pick the lane: nucbox fleet, UE box, SDK box, export queue; laptop runs unit tests only)."
+ has 'weekly demo|demo video of my (week|work)|what did i ship this week|shipped this week' \
+diff --git a/skills/artifact/SKILL.md b/skills/artifact/SKILL.md
+index 39e2058..58ea0b3 100644
+--- a/skills/artifact/SKILL.md
++++ b/skills/artifact/SKILL.md
+@@ -1,11 +1,11 @@
+ ---
+ name: artifact
+-description: Write a shareable artifact, report or page that humans and AI can both ingest — one question, TL;DR first. Use when the user says "artifact", "write a report", "write-up", "dashboard", "share a page", "publish", "present the results", "summary doc". Blocks publishing or writing a report with no TL;DR in the first 40 lines.
++description: Write a shareable artifact, report or page that humans and AI can both ingest — one question, a plain Summary first. Use when the user says "artifact", "write a report", "write-up", "dashboard", "share a page", "publish", "present the results", "summary doc". Blocks publishing or writing a report with no summary in the first 40 lines.
+ ---
+ 
+-# Artifact: one question, TL;DR first
++# Artifact: one question, summary first
+ 
+-Every artifact is meant to be shared and ingested by humans and AI. It answers one problem or question, or presents results, and it STARTS with a TL;DR stating the goal and the results. `artifact-gate.sh` denies without it.
++Every artifact is meant to be shared and ingested by humans and AI. It answers one problem or question, or presents results, and it STARTS with a summary stating the goal and the results. `artifact-gate.sh` denies without it.
+ 
+ For how to make the rest easy to read, and how to write the summary, follow `originlab:readable-artifacts`.
+ 
+@@ -19,38 +19,35 @@ For how to make the rest easy to read, and how to write the summary, follow `ori
+ ## Contract
+ 
+ 1. One artifact = one question, problem or result. Two questions = two artifacts.
+-2. First section is `## TL;DR` (markdown) or an element with `id="tldr"` (HTML), within the first 40 lines. `Summary`, `Executive summary`, `Abstract`, `Key findings`, `Key results`, `Bottom line`, `At a glance` or `In short` also pass the gate (`id="summary"` / `id="abstract"` in HTML). It holds:
+-   - **Question / Goal**: one line
+-   - **Answer / Result**: 2-5 bullets, with the numbers
+-   - **Decision or next step**
+-   - **Audience**
+-   - **Date and source of data**
+-3. After the TL;DR: evidence sections, tables for numbers, no walls of text, headings a machine can navigate, links to raw data.
++2. First section is `## Summary` (markdown) or `<section id="summary"><h2>Summary</h2>` (HTML), within the first 40 lines, followed by one prose paragraph. The paragraph says:
++   - the question or goal
++   - the answer or result, with the number it rests on
++   - the decision or next step
++   - who it's for
++   - the date and the source of the data
++
++   Write it as sentences, not bullets, fragments or bold lead-ins: a stack of slogans or a "TL;DR" box reads as generated, and the `humanize-writing` skill flags it. `TL;DR`, `Abstract`, `Key findings`, `Bottom line`, `At a glance` and `In short` still pass the gate, but `Summary` is the form to use.
++3. After the summary: evidence sections, tables for numbers, no walls of text, headings a machine can navigate, links to raw data.
+ 4. AI-ingestible: plain markdown or semantic HTML (`<h1-3>`, `<table>`, `<section>`); no meaning carried only by color or images; alt text on every image; on HTML a `<meta name="description">` that repeats the one-line answer.
+ 5. HTML artifacts: load the `artifact-design` skill first if available.
+ 
+-## TL;DR template
++## Summary template
+ 
+ ```markdown
+-## TL;DR
+-**Question:** <one line: what are we trying to learn or decide?>
++## Summary
+ 
+-**Answer:**
+-- <result 1, with the number>
+-- <result 2, with the number>
+-- <result 3, optional>
+-
+-**Decision / next step:** <who does what by when, or "none needed">
+-**Audience:** <who reads this and what they do with it>
+-**Date / data:** <YYYY-MM-DD>; <source: query, repo@sha, run id, link>
++<One paragraph. What we set out to learn or decide, and the answer with the
++number it rests on. What happens next, or that nothing needs to. Who this
++is for. The data comes from <query, repo@sha, run id or link>, as of
++<YYYY-MM-DD>.>
+ ```
+ 
+-HTML: the same content inside `<section id="tldr"><h2>TL;DR</h2>...</section>`.
++HTML: the same paragraph inside `<section id="summary"><h2>Summary</h2><p>...</p></section>`.
+ 
+ ## Before publishing
+ 
+-- [ ] TL;DR is the first section, goal and results both present
+-- [ ] Every number is in a table or the TL;DR, with unit and source
++- [ ] Summary is the first section: one prose paragraph with the goal and the result
++- [ ] Every number is in a table or the summary, with unit and source
+ - [ ] Next step or decision is named
+ - [ ] File named after the question (`capture-latency-before-after-report.md`, not `report2.md`)
+ - [ ] Images have alt text; nothing relies on color alone

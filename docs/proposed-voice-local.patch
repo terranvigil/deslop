@@ -1,0 +1,25 @@
+--- a/skill/voice.local.md
++++ b/skill/voice.local.md
+@@ -3,8 +3,8 @@
+ Distilled from technical documents Terran wrote by hand, before AI
+ assistance. Edit freely; the skill matches this when writing as you.
+ 
+-- Sentence rhythm: short declaratives, one idea per sentence. Longer
+-  sentences show up only when a concrete example needs the room.
++- Sentence rhythm: mostly short, with a long sentence when an example or
++  a reason needs room. Not a row of one-fact sentences.
+ - Openers: leads with the thing itself ("The following is a draft of a
+   method for...", "Data for these reports was created by..."). No
+   scene-setting, no context paragraphs before the point.
+@@ -36,6 +36,8 @@
+ - Likes enumerated paragraph openers ("The first is...", "The second is...",
+   "The third is...") when a piece is built on a short list of problems.
+   Keep that cadence; don't flag or vary it away.
+-- Splits a claim and its reason into two sentences. Flags "X, because Y"
+-  justification tails as an AI tell ("Labels skip video. One wrong pixel
+-  is a different object.").
++- Joins two short clauses with ", and" or ", but" when the second turns
++  on the first, and uses "because" when the reason matters. A chain of
++  three clauses, or a join on every sentence, isn't his. More than one
++  "X, because Y" justification tail in a paragraph reads as an AI tell
++  ("Labels skip video. One wrong pixel is a different object.").
