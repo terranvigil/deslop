@@ -6,8 +6,10 @@
 # on PATH: take $DESLOP_PYTHON if set, else the first candidate that's new
 # enough. on failure, print why and return 1; the caller decides the exit.
 PY=""
+# python and py cover Windows, where the python.org installer adds those
+# and python3 is often only the Microsoft Store stub.
 for c in ${DESLOP_PYTHON:+"$DESLOP_PYTHON"} python3 python3.14 python3.13 python3.12 python3.11 python3.10 \
-         /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+         /opt/homebrew/bin/python3 /usr/local/bin/python3 python py; do
   if command -v "$c" >/dev/null 2>&1 &&
      "$c" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
     PY="$c"
