@@ -12,7 +12,10 @@ what you cut in the report line.
   was tested, and what a reviewer has to know. No bisect story, no review
   rounds, no "initially we tried". The commits hold the history.
 - **Story first, details last.** Same shape as a ticket. Open with the
-  symptom a user or operator sees. Then, in plain terms, say how the
+  symptom a user or operator sees. A feature PR, one whose ticket is a
+  Feature, opens instead with the ticket's user story, copied word for word
+  as the first line under the Summary heading. The need it answers follows.
+  Then, in plain terms, say how the
   system works, what went wrong and what the change does, naming things
   by what they do. Short Testing and Depends on or Not in this PR
   sections follow when they apply. File and function names, config keys,
