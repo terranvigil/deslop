@@ -1,6 +1,6 @@
 ---
 name: humanize-writing
-description: Use when writing or revising any prose document (docs, design docs, emails, Slack posts, READMEs, reports, PR descriptions, proposals), or when asked to humanize, deslop, de-AI, fix the tone or style of text, or make it sound less like AI wrote it.
+description: Use when writing or revising any prose document (docs, READMEs, reports, emails, Slack posts, PR descriptions), or when asked to humanize, deslop or de-AI text or fix its tone.
 ---
 
 # Humanize Writing
@@ -35,7 +35,9 @@ When writing as the user, read the voice profile and match it. It's
 install may keep it at `<skill>/voice.local.md`. With neither, read
 `<skill>/voice.md`. If it's still the unfilled template,
 use the recipe alone and offer to calibrate once. When revising,
-consult `<skill>/reference/tells.md` for the full catalog with examples. For PR
+consult `<skill>/reference/tells.md` for the full catalog with examples. It's long,
+so read only the section you need: Content, Language, or Structure and
+formatting. For PR
 descriptions, also read `<skill>/reference/pull-requests.md`. For
 checking only the prose a branch changed, allowing a repo's jargon
 (`.deslop.json`) or setting up a hook, see `<skill>/reference/other-projects.md`.
