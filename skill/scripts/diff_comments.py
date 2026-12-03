@@ -11,6 +11,7 @@ way it reads prose. Recognises //, /* */ and leading * for C-family files
 and # for Python, shell, PowerShell, CMake and YAML. String literals and
 code are ignored; a comment trailing code on the same line is kept.
 """
+from __future__ import annotations  # the shebang may find python 3.9
 import os
 import re
 import subprocess
