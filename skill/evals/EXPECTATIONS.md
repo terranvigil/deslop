@@ -8,11 +8,15 @@ behind scripts/check_tells.sh.
 Run each fixture in `fixtures/` in a FRESH session or subagent, so the
 skill is read cold with no conversation context.
 
-1. Prompt: "Read ~/.claude/skills/humanize-writing/SKILL.md and follow it
-   to revise <fixture path> into <fixture dir>/out-<name>.md. The revised
-   file must preserve every factual claim."
-2. Run `~/.claude/skills/humanize-writing/scripts/check_tells.sh
-   ~/.claude/skills/humanize-writing/evals/fixtures/out-<name>.md`. It must
+Run from the repo root of a deslop checkout.
+
+1. Prompt: "Read skill/SKILL.md and follow it, where `<skill>` is the
+   skill/ folder, to revise <fixture path> into
+   <fixture dir>/out-<name>.md. The revised file must preserve every
+   factual claim."
+2. Run `DESLOP_HOME=$(mktemp -d) skill/scripts/check_tells.sh
+   skill/evals/fixtures/out-<name>.md`, so your own pet peeves don't
+   count. It must
    exit 0, except for findings the reviser kept on purpose and named in
    its report, which workflow step 4 allows. The slack fixture's one emoji
    is the standing example. The script flags every emoji. The register

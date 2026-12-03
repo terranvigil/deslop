@@ -2,8 +2,8 @@
 
 Read this when revising a document or when a script finding needs context.
 Each entry names the tell, then gives a before/after pair. Mechanical tells
-such as banned words, phrases, punctuation and formatting live in
-`scripts/check_tells.sh`. The before-examples below may still contain them
+such as banned words, phrases, punctuation and formatting live in the
+detector, `<skill>/scripts/deslop/rules.py`. The before-examples below may still contain them
 as demonstration text.
 
 Every entry has one of four layer tags in brackets. `[lexical]` covers word

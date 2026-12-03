@@ -27,15 +27,18 @@ Two modes:
   doesn't hold. When the document needs a position it never takes, ask the
   author for one.
 
+Paths below start at `<skill>`, this skill's base directory. Claude Code
+shows it when the skill loads. Write the full path in every command.
+
 When writing as the user, read the voice profile and match it. It's
-`~/.claude/deslop/voice.md` (or `$DESLOP_HOME/voice.md`). An older install
-may keep it at `voice.local.md` in this folder. With neither, read
-`voice.md`. If it's still the unfilled template,
+`~/.claude/deslop/voice.md` (or `$DESLOP_HOME/voice.md`). An older
+install may keep it at `<skill>/voice.local.md`. With neither, read
+`<skill>/voice.md`. If it's still the unfilled template,
 use the recipe alone and offer to calibrate once. When revising,
-consult `reference/tells.md` for the full catalog with examples. For PR
-descriptions, also read `reference/pull-requests.md`. For
+consult `<skill>/reference/tells.md` for the full catalog with examples. For PR
+descriptions, also read `<skill>/reference/pull-requests.md`. For
 checking only the prose a branch changed, allowing a repo's jargon
-(`.deslop.json`) or setting up a hook, see `reference/other-projects.md`.
+(`.deslop.json`) or setting up a hook, see `<skill>/reference/other-projects.md`.
 
 ## Voice recipe
 
@@ -71,7 +74,7 @@ checking only the prose a branch changed, allowing a repo's jargon
    - After: "Unclaimed parcels go back to the depot after 5 days. That frees 14% of the lockers on a typical Monday."
 9. **No throat-clearing, no recap.** Stop when the point is made. Where the
    point goes depends on the genre. A status update leads with it. A
-   ticket or PR opens with the symptom, as `reference/pull-requests.md`
+   ticket or PR opens with the symptom, as `<skill>/reference/pull-requests.md`
    says. A postmortem runs in time order. A design doc can build from
    the problem to the choice. Don't put a summary paragraph on top of
    every document by habit.
@@ -98,7 +101,7 @@ checking only the prose a branch changed, allowing a repo's jargon
 ## Numbers
 
 Generated prose inlines far more figures than authored prose does. When
-the text has numbers, read `reference/numbers.md` and follow it: which
+the text has numbers, read `<skill>/reference/numbers.md` and follow it: which
 figures go in a table, how many fit in a sentence, and when to round.
 
 ## Examples and identifiers in prose
@@ -198,7 +201,7 @@ finding usually means a paragraph needs this split (tells 23f).
 3. Save the prose to a file (a scratch file if it's headed for chat or
    Slack) and run the script on it directly. It's an executable shell
    script, so don't prefix it with `python3`:
-   `~/.claude/skills/humanize-writing/scripts/check_tells.sh --json <file>`
+   `<skill>/scripts/check_tells.sh --json <file>`
 4. If it reports findings, fix in this order, for up to 3 passes total,
    re-running the script after each pass:
    1. **Clusters first.** `metrics.clusters` names paragraphs with 3 or
@@ -213,7 +216,7 @@ finding usually means a paragraph needs this split (tells 23f).
       - `sentence`: rewrite the sentence the span is in.
       - `paragraph`: restructure the paragraph or list by varying the
         rhythm, dropping the bold labels or, in a genre that takes a
-        table, moving figures to one (see `reference/numbers.md`). A
+        table, moving figures to one (see `<skill>/reference/numbers.md`). A
         sentence rewrite won't clear it.
       - `document`: a count or rate across the file. No single edit
         clears it, so fix what you can in passing and name it in the
@@ -243,10 +246,10 @@ finding usually means a paragraph needs this split (tells 23f).
       wince at, not a 0.
    Findings kept on purpose are fine. Name them in the report line instead
    of arguing with the script. They include literal uses, quoted material
-   and the user's own voice per the voice profile. Per `reference/numbers.md`, a sanctioned `table-restated` is one too. An `over-precise-pct` finding stays
+   and the user's own voice per the voice profile. Per `<skill>/reference/numbers.md`, a sanctioned `table-restated` is one too. An `over-precise-pct` finding stays
    on a measured value in a spec, results doc or postmortem.
 5. Check what the revision added: run
-   `~/.claude/skills/humanize-writing/scripts/check_tells.sh --diff <original> <revised>`
+   `<skill>/scripts/check_tells.sh --diff <original> <revised>`
    against the pre-edit and post-edit versions. It reports only what your
    edits changed. That means findings they introduced (padding in place of
    a banned word, a sentence split that created a new ", and" clause), any
@@ -255,10 +258,10 @@ finding usually means a paragraph needs this split (tells 23f).
    before you report done. Put a dropped fact back. If it was invented in
    the first place and never came from the source, the invention is the
    bug and the check is right.
-   `fact_lock.py` still runs the fact half on its own.
+   `<skill>/scripts/fact_lock.py` still runs the fact half on its own.
 6. If `DESLOP_LOG_TRIPLES=1` is set, log the rewrites you kept, as
-   `reference/maintaining.md` describes. Skip this step otherwise.
-7. Walk the self-audit checklist in `reference/checklist.md`.
+   `<skill>/reference/maintaining.md` describes. Skip this step otherwise.
+7. Walk the self-audit checklist in `<skill>/reference/checklist.md`.
 8. Report what changed in one or two lines. Show the document and skip
    the lecture about it.
 
@@ -273,7 +276,7 @@ finding usually means a paragraph needs this split (tells 23f).
   anything, so don't gut legitimate prose. Look for three or four tells
   converging before you rewrite a passage. Detectors flag careful human
   prose all the time for the same reason.
-- The overcorrection catalog is in `reference/tells.md` under
+- The overcorrection catalog is in `<skill>/reference/tells.md` under
   Overcorrection. Read it if a revision pass is running long. Word salad,
   broetry and performed candor are worse than the tells they replaced.
 - Revising someone else's text: check for a non-AI explanation before
@@ -299,4 +302,7 @@ finding usually means a paragraph needs this split (tells 23f).
 
 ## Changing this skill
 
-To add a rule or change the recipe, read `reference/maintaining.md`.
+To add a rule or change the recipe, read `<skill>/reference/maintaining.md`.
+Make the change in a checkout of
+[terranvigil/deslop](https://github.com/terranvigil/deslop), never in an
+installed copy: a plugin update overwrites the installed files.

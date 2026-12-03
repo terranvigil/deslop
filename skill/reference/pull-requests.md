@@ -1,4 +1,4 @@
-<!-- Part of the humanize-writing skill. -->
+<!-- Part of the humanize-writing skill. `<skill>` is the skill's base directory. -->
 
 # Pull requests
 
@@ -39,11 +39,13 @@ what you cut in the report line.
   no history or dates in code), so trim a comment to what the code does and
   why.
 
-Run the description through `check_tells.sh --pr <file>`, which adds a word
+Run the description through `<skill>/scripts/check_tells.sh --pr <file>`, which adds a word
 budget, history phrases, number density, results tables, untracked open
 items and code-dense story paragraphs to the usual checks. A section
 headed Details is left out of the budget, the density and the code count. For the rest of the PR:
 
-- `scripts/diff_comments.py <base> > comments.md`, then
-  `check_tells.sh comments.md`, checks the comments the branch adds.
-- `check_tells.sh --changed <base>` checks the Markdown files it changes.
+- `c=$(mktemp) && <skill>/scripts/diff_comments.py <base> > "$c"`, then
+  `<skill>/scripts/check_tells.sh "$c"`, checks the comments the branch
+  adds. The temp file keeps the output out of the repo, where `--changed`
+  would count it as a changed doc.
+- `<skill>/scripts/check_tells.sh --changed <base>` checks the Markdown files it changes.
