@@ -151,7 +151,7 @@ def run_changed(cwd: str, base: str | None, as_json: bool, strict: bool) -> int:
     if as_json:
         from dataclasses import asdict
         print(json.dumps({"base": mb, "files_checked": checked,
-                          "new_findings": [{"file": rel, **asdict(f)} for rel, f in report]}, indent=2))
+                          "new_findings": [{"file": rel, **asdict(f)} for rel, f in report]}, separators=(",", ":")))
     elif report:
         for rel, f in report:
             print(f"{rel}:{f.line}: {f.label} -> {f.fix}")

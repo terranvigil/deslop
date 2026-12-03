@@ -7,6 +7,9 @@
 #   scripts/baseline.sh --check  # verify the checker still matches the baseline
 set -u
 cd "$(dirname "$0")/.."
+# an empty settings folder, so the user's own pet peeves can't change results
+DESLOP_HOME="$(mktemp -d)"
+export DESLOP_HOME
 
 CHECKER=skill/scripts/check_tells.sh
 OUT=skill/evals/baseline
@@ -18,7 +21,7 @@ skill/scripts/testdata/clean.md"
 
 mode="${1:-write}"
 tmpdir="$(mktemp -d)"
-trap 'rm -rf "$tmpdir"' EXIT
+trap 'rm -rf "$tmpdir" "$DESLOP_HOME"' EXIT
 drift=0
 
 for f in $INPUTS; do

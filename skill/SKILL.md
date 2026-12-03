@@ -1,6 +1,6 @@
 ---
 name: humanize-writing
-description: Use when writing or revising any prose document (docs, design docs, emails, Slack posts, READMEs, reports, PR descriptions, proposals), or when asked to humanize, deslop, de-AI, fix the tone or style of text, or make it sound less like AI wrote it.
+description: Use when writing or revising any prose document (docs, READMEs, reports, emails, Slack posts, PR descriptions), or when asked to humanize, deslop or de-AI text or fix its tone.
 ---
 
 # Humanize Writing
@@ -27,12 +27,20 @@ Two modes:
   doesn't hold. When the document needs a position it never takes, ask the
   author for one.
 
-When writing as the user, read `voice.local.md` first (or `voice.md` if
-there's no local copy) and match it. If it's still the unfilled template,
+Paths below start at `<skill>`, this skill's base directory. Claude Code
+shows it when the skill loads. Write the full path in every command.
+
+When writing as the user, read the voice profile and match it. It's
+`~/.claude/deslop/voice.md` (or `$DESLOP_HOME/voice.md`). An older
+install may keep it at `<skill>/voice.local.md`. With neither, read
+`<skill>/voice.md`. If it's still the unfilled template,
 use the recipe alone and offer to calibrate once. When revising,
-consult `reference/tells.md` for the full catalog with examples. For
+consult `<skill>/reference/tells.md` for the full catalog with examples. It's long,
+so read only the section you need: Content, Language, or Structure and
+formatting. For PR
+descriptions, also read `<skill>/reference/pull-requests.md`. For
 checking only the prose a branch changed, allowing a repo's jargon
-(`.deslop.json`) or setting up a hook, see `reference/other-projects.md`.
+(`.deslop.json`) or setting up a hook, see `<skill>/reference/other-projects.md`.
 
 ## Voice recipe
 
@@ -68,7 +76,7 @@ checking only the prose a branch changed, allowing a repo's jargon
    - After: "Unclaimed parcels go back to the depot after 5 days. That frees 14% of the lockers on a typical Monday."
 9. **No throat-clearing, no recap.** Stop when the point is made. Where the
    point goes depends on the genre. A status update leads with it. A
-   ticket or PR opens with the symptom, as the Pull requests section
+   ticket or PR opens with the symptom, as `<skill>/reference/pull-requests.md`
    says. A postmortem runs in time order. A design doc can build from
    the problem to the choice. Don't put a summary paragraph on top of
    every document by habit.
@@ -94,55 +102,9 @@ checking only the prose a branch changed, allowing a repo's jargon
 
 ## Numbers
 
-Generated technical prose inlines figures far more often than authored prose
-does. The discipline is selection, not deletion.
-
-- A table is for values a reader compares across or down. In a report,
-  spec or results doc, that usually means four to twenty values go in a
-  table. More than twenty want a chart. A memo, letter or postmortem keeps
-  its figures in prose. It spreads them across sentences and uses a table
-  only for a real comparison. In Slack, a PR description or an
-  email, the prose caps below are the whole rule.
-- At most three figures in a sentence, and only when they form one
-  comparison. Two unrelated measurements don't share a sentence. A prose
-  paragraph gets twelve digits, dates included. Digits inside names such as
-  A4, B12, p99 and IPv6 don't count. The caps are on running prose, so
-  lists and tables are exempt. Spelled-out numerals count too: "a fifth of
-  them" and "twice a week" load a reader the same way 0.2 and 2 do.
-- **Never derive in prose.** State the result and stop. A sentence that walks
-  the arithmetic ("2,016 free lunches a day: 36 schools, 280 pupils each, a
-  fifth of them on the free plan") spends all of a reader's working memory
-  before it reaches its point. Working memory holds about four chunks. If
-  the derivation matters, give it a table, a figure, or a footnote the
-  reader can choose. Readers stop tracking after the third figure in a
-  paragraph, so put the one the claim rests on first.
-- Rounding depends on the genre. A status note or a Slack post can round
-  to two significant figures when the exact value survives somewhere else,
-  such as a table, an appendix or a linked source. With nowhere to put
-  the precise figure, keep it in the sentence. Rounding a number out of
-  the document entirely loses data. A spec, a results doc or a postmortem
-  keeps the measured value and puts no "about" on it. There an
-  `over-precise-pct` finding on a measured value stays open.
-- A derived number gets no more significant figures than its least precise
-  input. "About 3,482" is a contradiction. Pick the hedge or the precision.
-- Let the table hold the values while the prose names the takeaway. Don't
-  walk the cells.
-- Keep the exact number inline when the claim rests on it (the SLO, the
-  limit that was hit, the headline result), when someone will act on or
-  reproduce it (config, thresholds, versions, timestamps, money, the inputs
-  behind an estimate), or when the margin is the point. The detector's
-  `table-restated` finding fires on these every time because it has no
-  exception for them built in. That's the tool being mechanical, and the
-  rule still stands. Keep the figure inline per this rule and keep the
-  `table-restated` finding open. Don't chase it to zero by deleting the one
-  number a reader needs without opening the table.
-- One headline number per claim of change, where a before/after pair counts
-  as one. "median checkout went from 90 seconds to 35" is a single figure in
-  this sense. Its delta belongs in the next sentence. Stripping specificity
-  is the worse failure.
-- A claim of change with no number at all is usually a defect, but not when
-  you're revising and the source never had one. Leave it unquantified and
-  say so, or ask. Never supply the figure yourself.
+Generated prose inlines far more figures than authored prose does. When
+the text has numbers, read `<skill>/reference/numbers.md` and follow it: which
+figures go in a table, how many fit in a sentence, and when to round.
 
 ## Examples and identifiers in prose
 
@@ -204,54 +166,6 @@ only its id, with the URL in the link target: `[TIK-1234](url)`, never the
 bare URL (`ticket-url`). The `fact-dense-paragraph`
 finding usually means a paragraph needs this split (tells 23f).
 
-## Pull requests
-
-A PR description is for a reviewer deciding what to look at, and anyone on
-the team should be able to follow it. It says where the change stands, not
-how it got there. These rules override "never drop a fact" for PR
-descriptions: cutting history and surplus figures is the point, so name
-what you cut in the report line.
-
-- **Current state only.** What the change does, why it's needed, how it
-  was tested, and what a reviewer has to know. No bisect story, no review
-  rounds, no "initially we tried". The commits hold the history.
-- **Story first, details last.** Same shape as a ticket. Open with the
-  symptom a user or operator sees. Then, in plain terms, say how the
-  system works, what went wrong and what the change does, naming things
-  by what they do. Short Testing and Depends on or Not in this PR
-  sections follow when they apply. File and function names, config keys,
-  counts and commands go in a Details list at the end. A story paragraph
-  or a bullet full of `code` references reads as a changelog, so move the
-  identifiers down.
-- **Short.** The story and its sections fit on one screen, under about
-  250 words. The Details list doesn't count toward that.
-- **Plain words.** Spell out or skip jargon a teammate from another area
-  wouldn't know.
-- **Few figures.** Keep the one or two a reviewer acts on, like tests
-  passing or the headline result, in the story. The rest go in Details.
-  Per-run tables and logs go in a linked doc or nowhere.
-- **Audit every open item.** For each "open", "todo", "known gap" or
-  "follow-up" item, fix it in this PR if you can. Drop it if it's a process
-  step such as a deploy or moving a card. If it's real follow-up work, it
-  needs a ticket: link the id, or ask the author before filing one. A
-  limitation that describes how the code behaves stays, in one line, with
-  its ticket if there's follow-up. Never leave an untracked TODO.
-- **Keep** the dependency or stacking note, any risk to other callers, and
-  what wasn't tested.
-- **Deslop what the PR adds too**: the code comments and the Markdown
-  docs, not only the description. Comments follow the repo's rules (often
-  no history or dates in code), so trim a comment to what the code does and
-  why.
-
-Run the description through `check_tells.sh --pr <file>`, which adds a word
-budget, history phrases, number density, results tables, untracked open
-items and code-dense story paragraphs to the usual checks. A section
-headed Details is left out of the budget, the density and the code count. For the rest of the PR:
-
-- `scripts/diff_comments.py <base> > comments.md`, then
-  `check_tells.sh comments.md`, checks the comments the branch adds.
-- `check_tells.sh --changed <base>` checks the Markdown files it changes.
-
 ## Workflow
 
 1. Fix the structure before any sentence-level work. Read the headings
@@ -269,10 +183,27 @@ headed Details is left out of the budget, the density and the code count. For th
    more than one thing. A sentence fails this sweep when a reader can draw two
    plausible diagrams of what modifies, links to, or produced what. This is a
    readability check, not a new list of forbidden constructions.
+2a. **Check what the reader sees, in the form the reader sees it.** For
+   an HTML page, PDF source, slide or any document with markup, convert it
+   to Markdown first (headings as `#`, bold as `**`, lists as `-`, the
+   subtitle as its own line). Stripping the tags blinds the structure
+   rules: the bold-label list and the tagline under the title read as
+   ordinary sentences. Include every visible string: title, subtitle or
+   byline, headings, captions, chart and table labels, table cells, the
+   glossary. A title and a subtitle are the first thing read, so they get
+   the most scrutiny, not the least.
+2b. **Read it once as a skeptical editor before the script.** Read the
+   title, the subtitle and the headings alone, then the first paragraph.
+   Ask of each: could this sit on any other document, does it sell, does it
+   join two claims with "and", does it open with a result the reader has no
+   context for? Then look for lists of bold lead-ins, three short labels in
+   a row, balanced "some places, others" filler, and any sentence about the
+   world that the source doesn't back. Fix those by hand. The script runs
+   after, to catch what you missed.
 3. Save the prose to a file (a scratch file if it's headed for chat or
    Slack) and run the script on it directly. It's an executable shell
    script, so don't prefix it with `python3`:
-   `~/.claude/skills/humanize-writing/scripts/check_tells.sh --json <file>`
+   `<skill>/scripts/check_tells.sh --json <file>`
 4. If it reports findings, fix in this order, for up to 3 passes total,
    re-running the script after each pass:
    1. **Clusters first.** `metrics.clusters` names paragraphs with 3 or
@@ -287,7 +218,7 @@ headed Details is left out of the budget, the density and the code count. For th
       - `sentence`: rewrite the sentence the span is in.
       - `paragraph`: restructure the paragraph or list by varying the
         rhythm, dropping the bold labels or, in a genre that takes a
-        table, moving figures to one (see the Numbers section). A
+        table, moving figures to one (see `<skill>/reference/numbers.md`). A
         sentence rewrite won't clear it.
       - `document`: a count or rate across the file. No single edit
         clears it, so fix what you can in passing and name it in the
@@ -317,11 +248,10 @@ headed Details is left out of the budget, the density and the code count. For th
       wince at, not a 0.
    Findings kept on purpose are fine. Name them in the report line instead
    of arguing with the script. They include literal uses, quoted material
-   and the user's own voice per the voice profile. Per the Numbers section
-   above, a sanctioned `table-restated` is one too. An `over-precise-pct` finding stays
+   and the user's own voice per the voice profile. Per `<skill>/reference/numbers.md`, a sanctioned `table-restated` is one too. An `over-precise-pct` finding stays
    on a measured value in a spec, results doc or postmortem.
 5. Check what the revision added: run
-   `~/.claude/skills/humanize-writing/scripts/check_tells.sh --diff <original> <revised>`
+   `<skill>/scripts/check_tells.sh --diff <original> <revised>`
    against the pre-edit and post-edit versions. It reports only what your
    edits changed. That means findings they introduced (padding in place of
    a banned word, a sentence split that created a new ", and" clause), any
@@ -330,63 +260,12 @@ headed Details is left out of the budget, the density and the code count. For th
    before you report done. Put a dropped fact back. If it was invented in
    the first place and never came from the source, the invention is the
    bug and the check is right.
-   `fact_lock.py` still runs the fact half on its own.
-6. Log what you accepted, only if the environment has
-   `DESLOP_LOG_TRIPLES=1`. Check with `echo $DESLOP_LOG_TRIPLES` and skip
-   this step otherwise. For each rewrite you kept (leaving out ones you
-   reverted or the user rejected), run:
-   `~/.claude/skills/humanize-writing/scripts/log_triple.py --rule <id> --layer <layer> --original "<span>" --rewrite "<new text>" --score-before <N> --score-after <N>`
-   using the finding's `rule` and `layer` from the JSON and the
-   document's `metrics.score` before and after your edits. On a dense
-   document, log one representative triple per distinct rule id instead
-   of one per instance. The log goes to `logs/triples.jsonl` in the
-   skill's repo (gitignored). It's local training data for a rewrite
-   judge.
-7. Walk the self-audit checklist.
+   `<skill>/scripts/fact_lock.py` still runs the fact half on its own.
+6. If `DESLOP_LOG_TRIPLES=1` is set, log the rewrites you kept, as
+   `<skill>/reference/maintaining.md` describes. Skip this step otherwise.
+7. Walk the self-audit checklist in `<skill>/reference/checklist.md`.
 8. Report what changed in one or two lines. Show the document and skip
    the lecture about it.
-
-## Self-audit checklist
-
-Walk each item. Don't paste the list into your response unless the user
-asks for it. The report stays one or two lines.
-
-- [ ] PR descriptions and tickets: symptom first, then a plain-terms story; identifiers and figures in Details at the end
-- [ ] PR descriptions: current state only, story under about 250 words, readable by a newcomer, one or two figures, every open item fixed, dropped or ticketed
-- [ ] Table cells got the same pass as the prose, with their facts kept
-- [ ] Sentence lengths vary with no run of same-shape sentences. Consecutive sentences don't all open with fresh bare subjects
-- [ ] Bullets only where content has parts, with lumpy items instead of symmetric ones
-- [ ] The document commits to something. No balanced both-sidesing
-- [ ] No padded intro or recap outro
-- [ ] No template sections ("Challenges and Future Outlook" and kin)
-- [ ] Each thing keeps one name throughout
-- [ ] No more than two "X, Y, and Z" triples in the document
-- [ ] Attribution is specific or absent
-- [ ] No significance inflation
-- [ ] Headers are specific, or there's no header
-- [ ] No appositive labels. Every heading, figure title and caption names its subject with words that could be spoken aloud, never two noun phrases joined by a comma ("One timetable, three campuses")
-- [ ] Nothing is defined by what it isn't ("it's X, not Y", "isn't X, it's Y", negated headings), and there's no manufactured foil in the affirmative forms either ("X rather than Y", "as opposed to Y"). A foil stays only when Y was a real option, a rejected decision, or a live misconception. When the source's own claim is a contrast, keep it once and state it plainly
-- [ ] No correction residue: after a revision, nothing denies a claim that only an earlier draft or the conversation made ("X doesn't use Y" left over from a draft that said it did). State the current fact
-- [ ] No sentence paraphrases itself, and no stubby echo sentence ("That takes preferences.") restates the claim before it
-- [ ] A newcomer reads each sentence once: no sentence juggles several of the page's own terms or explains a distinction nobody asked about
-- [ ] No mirror pairs: a sentence followed by its inverse on the same frame ("...less on a likely outcome. An unlikely one costs more."). Keep one side, or both in one sentence when the contrast is the point
-- [ ] No stacked trailing modifiers ("from the tags on the frames ffmpeg hands it"): one short phrase for where a thing comes from, or two sentences
-- [ ] No trailing pointer sentences ("[Page](x.md) lists them.", "The guide explains why."): link the words the page explains, or say "See [page]"
-- [ ] Nothing the reader won't act on: no provenance, build or per-machine detail in an answer that links to a page holding it, and no link sentence listing everything behind the link
-- [ ] "Every" only where completeness matters to the reader, not on claim after claim to sound thorough
-- [ ] No afterthought tail: no short sentence after the point ("It never texts twice.") that adds a side effect, a disclaimer or an obvious inverse the reader won't act on, no defensive clause tacked on the end (", whichever way it points"), and none describing the page's own format ("Each answer links to the data.")
-- [ ] No sentence has a second fact hitched on by a comma (an appositive, ", which", ", with", ", while", ", so", a participle like ", checked against"). No sentence has two non-list commas. Clauses joined by a subordinating word (because, until, although) are fine. Some sentences run long
-- [ ] At most one semicolon in the document
-- [ ] One example per point at most. No code strings or ids a reader doesn't need to type. Every link shows a name, never a path or URL
-- [ ] Figures obey the number rules: three per sentence, a dozen digits per paragraph, rounded only where the genre allows it, not restated from a table
-- [ ] First person states judgments. It doesn't log the steps you took. Not every fact comes with its reason, every anomaly with its explanation, or every story with its lesson. Loose ends and admissions come from the source, never added for texture
-- [ ] Paragraphs end on their last fact or on what was decided. No crafted similes in technical prose. Numbers that don't reconcile in the source stay unreconciled. A template section with nothing to say is marked TBD or cut
-- [ ] Every claim of change has exactly one number. The figures a claim rests on are still exact
-- [ ] No trailing participial clause (", ensuring X", ", highlighting Y")
-- [ ] Sections are lumpy. The hard part got the most room
-- [ ] Something is left open, if the source has one. Never manufacture an open question
-- [ ] Nothing claims more certainty than the source has. Real uncertainty is hedged, but don't manufacture doubt
-- [ ] No overcorrection: no staccato stack, no fake-candid opener, no synonym swaps
 
 ## Guardrails
 
@@ -399,7 +278,7 @@ asks for it. The report stays one or two lines.
   anything, so don't gut legitimate prose. Look for three or four tells
   converging before you rewrite a passage. Detectors flag careful human
   prose all the time for the same reason.
-- The overcorrection catalog is in `reference/tells.md` under
+- The overcorrection catalog is in `<skill>/reference/tells.md` under
   Overcorrection. Read it if a revision pass is running long. Word salad,
   broetry and performed candor are worse than the tells they replaced.
 - Revising someone else's text: check for a non-AI explanation before
@@ -414,22 +293,18 @@ asks for it. The report stays one or two lines.
   so, which) or reshape the paragraph. A row of disconnected declaratives
   is the same tell with different punctuation.
 - Replacements come from the source or from asking, never from invention.
+  That includes the replacement for a sentence you cut for being
+  unsupported. Don't swap one unverified claim for another.
+- The checker is a floor, not the verdict. Never report a document as
+  clean or "plain otherwise" while findings are still open and unread, and
+  never skip the read-through in workflow step 2b because the script went quiet. It
+  misses slogans, taglines and pitch-style lists that a person spots in a
+  second.
 - Break any of these rules sooner than write something barbarous.
 
-## Improving this skill
+## Changing this skill
 
-This skill is meant to grow. When the user corrects the same thing twice,
-that's a rule. Route it:
-
-- **Mechanically scannable** (a word, phrase, punctuation mark, or
-  formatting pattern a regex can catch): add it to
-  `scripts/check_tells.sh`, not to this file.
-- **Judgment call** (structure, tone, rhythm): add a short entry with a
-  before/after pair to `reference/tells.md`, or a line to the checklist
-  here if it's universal.
-
-Don't leave a rule you keep overriding. Fix it or delete it. After changing
-this file, the script, or the catalog, run the eval in
-`evals/EXPECTATIONS.md`. Tell the user in one line what changed. Ask before
-loosening or removing a rule, though small additive tweaks don't need
-permission.
+To add a rule or change the recipe, read `<skill>/reference/maintaining.md`.
+Make the change in a checkout of
+[terranvigil/deslop](https://github.com/terranvigil/deslop), never in an
+installed copy: a plugin update overwrites the installed files.

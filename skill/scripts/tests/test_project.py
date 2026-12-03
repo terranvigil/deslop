@@ -8,6 +8,9 @@ import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import hermetic  # noqa: E402,F401  sets an empty DESLOP_HOME
+
 SCRIPTS = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path.insert(0, SCRIPTS)
 from deslop import project as P  # noqa: E402
@@ -76,6 +79,7 @@ class Changed(unittest.TestCase):
 
     def changed(self, *args, cwd=None):
         r = run("--json", *args, "--changed", cwd=cwd or self.repo)
+        self.assertNotIn("\n ", r.stdout)  # --json prints compactly
         return r, sorted((f["file"], f["rule"]) for f in json.loads(r.stdout)["new_findings"])
 
     def test_reports_only_what_changed_files_added(self):

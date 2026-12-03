@@ -54,7 +54,7 @@ def report(r: dict, as_json: bool = False) -> str:
     growth = (r["words_after"] - r["words_before"]) / r["words_before"] if r["words_before"] else 0.0
     if as_json:
         out = dict(r, added=[vars(f) for f in r["added"]], growth=round(growth, 3))
-        return json.dumps(out, indent=2) + "\n"
+        return json.dumps(out, separators=(",", ":")) + "\n"
     lines = []
     for f in r["added"]:
         lines.append(f"added line {f.line}: {f.label} -> {f.fix}")
