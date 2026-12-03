@@ -76,6 +76,7 @@ class Changed(unittest.TestCase):
 
     def changed(self, *args, cwd=None):
         r = run("--json", *args, "--changed", cwd=cwd or self.repo)
+        self.assertNotIn("\n ", r.stdout)  # --json prints compactly
         return r, sorted((f["file"], f["rule"]) for f in json.loads(r.stdout)["new_findings"])
 
     def test_reports_only_what_changed_files_added(self):

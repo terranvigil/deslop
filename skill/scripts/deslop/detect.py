@@ -460,7 +460,7 @@ class Detector:
         return self
 
     def as_json(self) -> str:
-        return json.dumps({"metrics": self.metrics, "findings": [asdict(f) for f in self.findings]}, indent=2)
+        return json.dumps({"metrics": self.metrics, "findings": [asdict(f) for f in self.findings]}, separators=(",", ":"))
 
     def as_text(self) -> str:
         if not self.findings:
