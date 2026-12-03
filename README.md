@@ -71,9 +71,13 @@ rest, including a pre-commit hook and a GitHub Actions template.
 
 ## Configure
 
-- **Your voice.** Copy `skill/voice.md` to `skill/voice.local.md` and fill
-  it in from things you wrote by hand. The fixer matches it when it writes
-  as you. `voice.local.md` is gitignored.
+Your own settings live in `~/.claude/deslop/` (set `DESLOP_HOME` to move
+it), outside the skill folder, so an update never overwrites them.
+
+- **Your voice.** Copy `skill/voice.md` to `~/.claude/deslop/voice.md` and
+  fill it in from things you wrote by hand. The fixer matches it when it
+  writes as you. A `skill/voice.local.md` is read too, when the settings
+  folder has no voice profile.
 - **Project jargon.** A `.deslop.json` at a repo's root allows terms the
   detector would otherwise flag and turns off rules that don't fit the
   project:
@@ -88,13 +92,13 @@ rest, including a pre-commit hook and a GitHub Actions template.
 
   A `.deslop.json` in a subdirectory overrides it for the files below.
   `skill/reference/other-projects.md` lists every key.
-- **Pet peeves.** `skill/scripts/deslop/data/personal.json` maps words and
-  phrases you never want to see to a fix hint. The detector flags them
-  like its own.
+- **Pet peeves.** `~/.claude/deslop/personal.json` maps words and phrases
+  you never want to see to a fix hint, in the same shape as
+  `skill/scripts/deslop/data/personal.json`. The detector flags them like
+  its own.
 - **Rewrite log.** Set `DESLOP_LOG_TRIPLES=1` and the fixer appends each
   accepted rewrite (original span, new text, score change) to
-  `logs/triples.jsonl` in this repo. It's off by default. The log is
-  gitignored.
+  `~/.claude/deslop/logs/triples.jsonl`. It's off by default.
 
 ## Develop
 

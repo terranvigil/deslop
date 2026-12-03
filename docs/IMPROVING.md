@@ -103,9 +103,11 @@ entries do.
 ## Word lists
 
 `skill/scripts/deslop/data/` layers extra words and phrases over
-`rules.py`. `personal.json` holds one writer's pet peeves. A
-`fingerprint.json` in the same format, if present, is merged too; it's
-meant for a list measured from current model output.
+`rules.py`. Its `personal.json` is an empty template that ships with the
+skill. A `fingerprint.json` in the same format, if present, is merged too;
+it's meant for a list measured from current model output. A writer's own
+pet peeves go in `~/.claude/deslop/personal.json` (or `$DESLOP_HOME`),
+which is merged last.
 
 ## Improving the fixer
 

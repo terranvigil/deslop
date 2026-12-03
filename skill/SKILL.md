@@ -27,8 +27,10 @@ Two modes:
   doesn't hold. When the document needs a position it never takes, ask the
   author for one.
 
-When writing as the user, read `voice.local.md` first (or `voice.md` if
-there's no local copy) and match it. If it's still the unfilled template,
+When writing as the user, read the voice profile and match it. It's
+`~/.claude/deslop/voice.md` (or `$DESLOP_HOME/voice.md`). An older install
+may keep it at `voice.local.md` in this folder. With neither, read
+`voice.md`. If it's still the unfilled template,
 use the recipe alone and offer to calibrate once. When revising,
 consult `reference/tells.md` for the full catalog with examples. For
 checking only the prose a branch changed, allowing a repo's jargon
@@ -356,8 +358,8 @@ headed Details is left out of the budget, the density and the code count. For th
    using the finding's `rule` and `layer` from the JSON and the
    document's `metrics.score` before and after your edits. On a dense
    document, log one representative triple per distinct rule id instead
-   of one per instance. The log goes to `logs/triples.jsonl` in the
-   skill's repo (gitignored). It's local training data for a rewrite
+   of one per instance. The log goes to `~/.claude/deslop/logs/triples.jsonl`
+   (or `$DESLOP_HOME/logs/`). It's local training data for a rewrite
    judge.
 7. Walk the self-audit checklist.
 8. Report what changed in one or two lines. Show the document and skip

@@ -14,6 +14,7 @@ from dataclasses import dataclass, asdict
 import os
 
 from . import rules as R
+from . import home_dir
 from . import contrast as C
 from . import metrics as M
 from . import project as P
@@ -38,6 +39,36 @@ class Finding:
         return f"line {self.line}: {self.label} -> {self.fix}"
 
 
+_HOME_LAYER: dict | None = None
+
+
+def _home_layer() -> dict:
+    """The user's own pet peeves, from personal.json in home_dir().
+
+    The file is hand-edited, so one that doesn't parse, or isn't a map of
+    words and phrases to fix hints, is skipped whole with one warning
+    instead of failing every check in every repo."""
+    global _HOME_LAYER
+    if _HOME_LAYER is None:
+        _HOME_LAYER = {"words": {}, "phrases": {}}
+        path = os.path.join(home_dir(), "personal.json")
+        if os.path.exists(path):
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    extra = json.load(fh)
+                layer = {}
+                for part in ("words", "phrases"):
+                    items = extra.get(part, {})
+                    if not isinstance(items, dict) or not all(
+                            isinstance(k, str) and k.strip() and isinstance(v, str) for k, v in items.items()):
+                        raise ValueError(f'"{part}" must map non-empty strings to fix hints')
+                    layer[part] = {k.lower(): v for k, v in items.items()}
+                _HOME_LAYER = layer
+            except (OSError, ValueError, AttributeError) as e:
+                print(f"deslop: skipping {path}: {e}", file=sys.stderr)
+    return _HOME_LAYER
+
+
 class Detector:
     def __init__(self, src: str, config: dict | None = None, pr: bool = False):
         self.doc = Doc(src)
@@ -49,14 +80,20 @@ class Detector:
         words = {w: R.word_fix(w) for w in R.WORDS}
         phrases = dict(R.PHRASES)
         # config layers, merged in order: curated (rules.py), fingerprint
-        # (measured), personal (pet peeves). later layers win.
+        # (measured), personal (pet peeves), then the user's own pet peeves
+        # in DESLOP_HOME, which an update of the skill can't overwrite.
+        # later layers win.
+        data = os.path.join(os.path.dirname(__file__), "data")
         for name in ("fingerprint.json", "personal.json"):
-            path = os.path.join(os.path.dirname(__file__), "data", name)
+            path = os.path.join(data, name)
             if os.path.exists(path):
                 with open(path, encoding="utf-8") as fh:
                     extra = json.load(fh)
                 words.update({k.lower(): v for k, v in extra.get("words", {}).items()})
                 phrases.update({k.lower(): v for k, v in extra.get("phrases", {}).items()})
+        extra = _home_layer()
+        words.update(extra["words"])
+        phrases.update(extra["phrases"])
         def word_pattern(w: str) -> re.Pattern:
             exclude = R.WORD_EXCLUDE_AFTER.get(w.lower())
             tail = r"(?!\s+" + exclude + r")" if exclude else ""

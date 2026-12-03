@@ -11,6 +11,9 @@ import os
 import sys
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import hermetic  # noqa: E402,F401  sets an empty DESLOP_HOME
+
 SCRIPTS = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path.insert(0, SCRIPTS)
 

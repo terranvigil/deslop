@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Append one (flagged span, accepted rewrite, score delta) triple to
-logs/triples.jsonl. This is the training set if a rewriter model is ever
+~/.claude/deslop/logs/triples.jsonl (or $DESLOP_HOME/logs/).
+This is the training set if a rewriter model is ever
 worth building; logging it now costs nothing and can't be reconstructed
 later.
 
@@ -18,11 +19,10 @@ import json
 import os
 import sys
 
-# repo root, three levels up from skill/scripts/log_triple.py. realpath, not
-# abspath: when invoked through the ~/.claude/skills/humanize-writing symlink,
-# abspath would stay inside the symlinked path and land one level too shallow.
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
-LOG_PATH = os.path.join(ROOT, "logs", "triples.jsonl")
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from deslop import home_dir  # noqa: E402
+
+LOG_PATH = os.path.join(home_dir(), "logs", "triples.jsonl")
 
 
 def main(argv=None):
@@ -53,7 +53,7 @@ def main(argv=None):
     os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
     with open(LOG_PATH, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry) + "\n")
-    print(f"logged to {os.path.relpath(LOG_PATH, ROOT)}")
+    print(f"logged to {LOG_PATH}")
     return 0
 
 

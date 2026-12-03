@@ -1,8 +1,10 @@
 # Voice profile
 
-The fixer matches this when it writes as you. Copy it to `voice.local.md`
-(gitignored) and fill that in; the skill reads `voice.local.md` when it
-exists and falls back to this file.
+The fixer matches this when it writes as you. Copy it to
+`~/.claude/deslop/voice.md` (or `$DESLOP_HOME/voice.md`) and fill that in.
+The skill reads that file when it exists, then a `voice.local.md` next to
+this file. Without either, the skill uses this template.
+Keeping it outside the skill folder means an update can't overwrite it.
 
 Build it from things you wrote by hand before AI tools, a few thousand
 words if you have them. Describe habits, with a short quote for each where

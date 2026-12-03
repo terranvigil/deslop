@@ -21,6 +21,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "skill", "scripts"))
+# an empty settings folder, so the user's own pet peeves can't change results.
+# set before the first Detector; the scripts the gate runs inherit it.
+import atexit, shutil, tempfile  # noqa: E401,E402
+os.environ["DESLOP_HOME"] = tempfile.mkdtemp(prefix="deslop-gate-")
+atexit.register(shutil.rmtree, os.environ["DESLOP_HOME"], ignore_errors=True)
 
 from deslop.detect import Detector  # noqa: E402
 

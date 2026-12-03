@@ -1,5 +1,5 @@
 {
-  "_comment": "personal pet-peeve layer, merged last. words and phrases map to a fix hint. keys are matched whole-word, case-insensitive.",
+  "_comment": "shipped pet-peeve layer, merged after fingerprint.json and before the user's own personal.json in ~/.claude/deslop. words and phrases map to a fix hint. keys are matched whole-word, case-insensitive.",
   "words": {},
   "phrases": {}
 }
