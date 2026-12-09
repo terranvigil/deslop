@@ -46,6 +46,11 @@ natural. Slack is the register the tell hides in, so it gets no exception.
 7a. **Possessive "carry".** [lexical] A system, field, doc, or config "carries" an attribute where has/holds/stores/records is the plain verb. "Pantry carries the allergenCodes field", "the export carries the full menu", "each order carries empty notes". Literal transport ("the van does not carry chilled goods", "the page number is carried in the query string") is fine.
    - Before: "Every hold record carries a pickup-by date, and the branch desk prints it on the slip."
    - After: "Every hold record has a pickup-by date, which the branch desk prints on the slip."
+7c. **In-house shorthand.** [discourse] A term the team coined or picked up while doing the work reaches the page undefined: a nickname for a data format, a lab verb, a label copied from a dashboard. Insiders read past it and a newcomer stops. Say what the thing is, or define the term once where it first appears, with a short parenthetical if it fits, and keep that one name after. A back-reference to something the text never named ("that pass", "the second run") is the same gap.
+   - Before: "Late returns go through the sweep before the cart run."
+   - After: "Late returns are checked against the hold list before the morning shift reshelves them."
+   - Before: "Orders are batched into slots."
+   - After: "Orders are batched into slots (15-minute pickup windows)."
 8. **Negative parallelism.** [structural] "Not just X, but Y", "not X, but Y", reflexive "X rather than Y".
    - Before: "This release is not only fixing the double bookings but also giving each dentist a calendar of their own."
    - After: "Each dentist now gets a calendar of their own, which ends the double bookings."
@@ -162,7 +167,7 @@ a comma and a conjunction. It's the written form of the "X, Y" habit. Split them
 20d. **Generic contrast filler.** [discourse] "It is smooth in some places and sharp in others." A balanced pair that fits any image, any dataset, any process. Replace it with the measured fact it stands in for, or cut it.
 21. **Repeated table column headers.** [structural] Re-explaining sourcing in every table ("Oven hours (March actual)"). Establish sourcing once in prose and use plain headers after.
 22. **Backticks on non-code.** [structural] Table names, Slack channels, config keys styled as code. Backticks are for code, paths, and commands.
-23. **Parenthetical data dumps.** [structural] "(3 vans, 11 routes, 90-minute delivery windows)". Weave it in or give it its own sentence.
+23. **Parenthetical data dumps.** [structural] "(3 vans, 11 routes, 90-minute delivery windows)". Weave it in or give it its own sentence. A comparison in parentheses ("(0.19 vs 0.21)") goes into the sentence too: "0.19 against 0.21".
 23a. **Parenthetical asides in bulk.** [structural] Beyond data dumps: if an aside is worth saying, make it part of the sentence. If not, delete it. More than a couple of parentheticals per page is a tell.
 23b. **Number-stuffed prose.** [discourse] Beyond parentheses: figures sprayed through
     a paragraph until it reads like a bill of materials. Editorial practice
@@ -453,6 +458,10 @@ subject, give the script's output a name, and say what the link opens.
    - The group form: after two or more parallel statements, a short sentence sums them up. "Tiles cut the picture into independent rectangles. Wavefront processing gives each row of CTUs its own start point. Both cost some bitrate." Fold the shared fact into the sentences it covers, or cut it.
    - The checker flags both forms: `mirror-pair` (adjacent short sentences with a swapped word pair, no "but"/"while") and `group-tail` (a sentence of eight words or fewer opening on Both, Each, Either or All three). Measured: 0.01 per 1000 words of human prose for each, against 0.14 and 0.3 on a generated docs site.
    - It differs from 27u's obvious-inverse tail by length: both halves are full sentences built on the same frame, often with a word pair (likely/unlikely, small/large, less/more) swapped.
+
+27aa. **Same fact in several sections.** [discourse] In a long document, the overview, the method, the results and the limitations each restate one fact, often with the same number. Each repeat reads as padding, and it spends space a page limit can't spare. State the fact where the reader needs it and cut the other copies, or point back to it. An abstract, introduction and conclusion summarize on purpose, but body sections shouldn't restate each other. When a document has to shrink, cut repeats before anything that's said only once.
+   - Before: the staffing section says "The second oven runs from 6 to 10 a.m.", and the schedule and risks sections say it again.
+   - After: the schedule section says it once, and the risks section says "if the second oven is down during its morning run".
 
 ## Overcorrection
 
