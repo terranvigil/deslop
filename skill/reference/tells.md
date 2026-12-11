@@ -94,6 +94,10 @@ a comma and a conjunction. It's the written form of the "X, Y" habit. Split them
    - Before: "One form books the hall, the chairs and the urn."
    - After: "Members book the hall on the booking form. The chairs and the urn come with it."
 
+8z. **"A X that Ys ..." opener.** [structural] A sentence whose subject is a generic thing defined by a relative clause: "A step that finds a bad cut stops the run before anyone sees it." The reader holds the clause while waiting for the verb, and the sentence reads like a rule stated by a model. Name the actor and give it the verb.
+   - Before: "A stall that runs out of bags closes early."
+   - After: "Stalls close early when they run out of bags."
+
 8y. **Trailing descriptor fragment.** [grammatical] A clause or list item that ends with a comma and a short verbless phrase describing it: "Scripts run by hand, one step at a time", "A workflow in the repo, versioned and reviewed". The tail is a second fact without its own verb. Give it a verb and a sentence, or cut it.
    - Before: "Volunteers sorted the donations by hand, one box at a time."
    - After: "Volunteers sorted each donation box by hand."
