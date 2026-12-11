@@ -90,6 +90,14 @@ a comma and a conjunction. It's the written form of the "X, Y" habit. Split them
    - Before: "Shout-out to the whole crew, and ping me with any questions!"
    - After: "Shout-out to the whole crew! Ping me with any questions."
 
+8x. **"One X verbs Y" opener.** [structural] A sentence that opens with "One" and a noun, then a verb: "One command takes a capture to signed links", "One workflow handles every title". It's a pitch line. It sells how simple the thing is before saying what it does. Say who does what instead.
+   - Before: "One form books the hall, the chairs and the urn."
+   - After: "Members book the hall on the booking form. The chairs and the urn come with it."
+
+8y. **Trailing descriptor fragment.** [grammatical] A clause or list item that ends with a comma and a short verbless phrase describing it: "Scripts run by hand, one step at a time", "A workflow in the repo, versioned and reviewed". The tail is a second fact without its own verb. Give it a verb and a sentence, or cut it.
+   - Before: "Volunteers sorted the donations by hand, one box at a time."
+   - After: "Volunteers sorted each donation box by hand."
+
 8g. **Sing-song verb triple.** [structural] Three parallel verb phrases in one sentence,
    often with a rhythm to them: "weigh the next parcels, price the route,
    and reload before the van leaves". The reader hears the cadence before

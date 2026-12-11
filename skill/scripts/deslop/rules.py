@@ -271,6 +271,8 @@ PATTERNS = [
     ("reflexive-comparison", "structural", 2, "manufactured foil (reflexive comparison)", "describe the thing itself", r"\b(reads|feels|looks|sounds|comes across|behaves) (as|like) [^.;]{1,50} (instead of|not as)\b", I, "block"),
     ("self-restatement", "discourse", 2, "self-restatement marker", "say it once, in the better version", r"\b(in other words|put another way|to put it another way|that is to say|which is to say|or rather,)\b", I, "block"),
     ("aphoristic-echo", "structural", 2, "aphoristic echo sentence", "cut it, or merge the point into the previous sentence", r"\. That (takes|is|was|does|means) [a-z']+\.", 0, "block"),
+    ("one-x-verbs", "structural", 2, "'One X verbs Y' pitch opener", "say who does what; drop the 'One X' framing", SS + r"One (?!of\b|or\b|more\b)[a-z]+ [a-z]+s\b", 0, "block"),
+    ("trailing-descriptor", "grammatical", 2, "trailing descriptor fragment after a comma", "give the tail its own verb and sentence, or cut it", r", (one [a-z]+ at a time|[a-z]+ by [a-z]+|[a-z]+ed and [a-z]+ed)(?=[.;]?\s*$|[.;] )", 0, "block"),
     ("formulaic-transition", "structural", 2, "formulaic transition", "cut it, or use a plain link", SS + r"(Additionally|Moreover|Furthermore),", 0, "block"),
     # british spellings read as model output in US-English prose. listed
     # stems, not a generic -ise ending, which would hit "promise" and "wise".

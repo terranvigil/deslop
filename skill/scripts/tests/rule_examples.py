@@ -62,6 +62,8 @@ EXAMPLES = {
     "reflexive-comparison": ("The form feels like a quiz instead of a signup.", "The form asks eleven questions."),
     "self-restatement": ("Returns close at five. Put another way, use the drop box after that.", "Use the drop box after five."),
     "aphoristic-echo": ("Every tray gets weighed twice. That was new.", "Weighing every tray twice started this month."),
+    "one-x-verbs": ("One form books the hall for the whole evening.", "Members book the hall on the form at the front desk."),
+    "trailing-descriptor": ("Volunteers sorted the donations by hand, one box at a time.", "Volunteers sorted each donation box by hand."),
     "formulaic-transition": ("Furthermore, the pool closes at eight.", "The pool also closes at eight."),
     "british-spelling": ("The colour labels are organised by stall.", "The color labels are organized by stall."),
     "tilde": ("The walk takes ~15 minutes.", "The walk takes about 15 minutes."),
