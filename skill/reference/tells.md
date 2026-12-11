@@ -46,7 +46,7 @@ natural. Slack is the register the tell hides in, so it gets no exception.
 7a. **Possessive "carry".** [lexical] A system, field, doc, or config "carries" an attribute where has/holds/stores/records is the plain verb. "Pantry carries the allergenCodes field", "the export carries the full menu", "each order carries empty notes". Literal transport ("the van does not carry chilled goods", "the page number is carried in the query string") is fine.
    - Before: "Every hold record carries a pickup-by date, and the branch desk prints it on the slip."
    - After: "Every hold record has a pickup-by date, which the branch desk prints on the slip."
-7c. **In-house shorthand.** [discourse] A term the team coined or picked up while doing the work reaches the page undefined: a nickname for a data format, a lab verb, a label copied from a dashboard. Insiders read past it and a newcomer stops. Say what the thing is, or define the term once where it first appears, with a short parenthetical if it fits, and keep that one name after. A back-reference to something the text never named ("that pass", "the second run") is the same gap.
+7c. **In-house shorthand.** [discourse] In a paper, public docs, a README or anything else for readers outside the team, a term the team coined or picked up while doing the work reaches the page undefined: a nickname for a data format, a lab verb, a label copied from a dashboard. Insiders read past it and a newcomer stops. Say what the thing is, or define the term once where it first appears, with a short parenthetical if it fits, and keep that one name after. A back-reference to something the text never named ("that pass", "the second run") is the same gap. A note to teammates is different: there an undefined internal name or a nod to shared context is one of the human artifacts in 27k, and it stays.
    - Before: "Late returns go through the sweep before the cart run."
    - After: "Late returns are checked against the hold list before the morning shift reshelves them."
    - Before: "Orders are batched into slots."
@@ -289,6 +289,8 @@ a TODO left in place, an internal name used without introduction, a
 reference to shared context ("since the incident last month"), a dependency
 quirk noted in passing, an estimate that is round because nobody measured
 it. Don't manufacture these, but don't sand them out of a draft either.
+An undefined internal name is fine in a note to teammates. In text for
+anyone else it gets defined, as 7c says.
 
 27l. **Counted structure.** [structural] A sentence announces a tally ("Late
 returns hurt the branch in three ways") and later sentences walk it with
