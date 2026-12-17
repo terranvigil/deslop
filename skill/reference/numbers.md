@@ -32,14 +32,17 @@ does. The discipline is selection, not deletion.
   keeps the measured value and puts no "about" on it. There an
   `over-precise-pct` finding on a measured value stays open.
 - Outside a spec, a results doc or a postmortem, implementation counts
-  such as tokens per step or cache entries, and narrow ranges a reader
+  such as tokens used per request or rows scanned, and narrow ranges a reader
   won't act on, make a paragraph look precise without telling anything.
   Say what the count means when the source tells you. If the source says
-  its 4,096 cache entries cover a day of lookups, write "the cache holds a
-  day of lookups". Don't work out a meaning the source doesn't give. A
-  narrow range can become one rounded figure: "about 55 ms" for 54 to
-  57 ms. The exact value still goes in a table, an appendix or a linked
-  source. With none of those, keep it in the sentence next to its meaning.
+  a request used 3,100 tokens, about five pages of text, write that the
+  request used about five pages of text. Don't work out a meaning the source
+  doesn't give. A narrow range can become one rounded figure:
+  "about 55 ms" for 54 to 57 ms. The exact value still goes in a table,
+  an appendix or a linked source. With none of those, keep it in the
+  sentence next to its meaning.
+  A count a reader will set or reproduce, such as a config value, stays
+  inline, as the bullet on exact numbers below says.
 - A derived number gets no more significant figures than its least precise
   input. "About 3,482" is a contradiction. Pick the hedge or the precision.
 - Let the table hold the values while the prose names the takeaway. Don't
