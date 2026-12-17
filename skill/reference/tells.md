@@ -489,7 +489,7 @@ subject, give the script's output a name, and say what the link opens.
   - Before: "Per-layer codecs store the data far smaller than general-purpose coders, at a cost a game can afford."
   - After: "Per-layer codecs store the data far smaller than general-purpose coders. On one CPU thread they encode about as fast as zstd."
 
-27ad. **Same fact in several sections.** [discourse] In a long document, the overview, the method, the results and the limitations each restate one fact, often with the same number. Each repeat reads as padding, and it spends space a page limit can't spare. State the fact where the reader needs it and cut the other copies, or point back to it. An abstract, introduction and conclusion summarize on purpose, but body sections shouldn't restate each other. When a document has to shrink, cut repeats before anything that's said only once.
+27ad. **Same fact in several sections.** [discourse] In a long document, the overview, the method, the results and the limitations each restate one fact, often with the same number. A repeat reads as padding. It also spends space a page limit can't spare. State the fact where the reader needs it and cut the other copies, or point back to it. An abstract, introduction and conclusion summarize on purpose, but body sections shouldn't restate each other. When a document has to shrink, cut repeats before anything that's said only once.
    - Before: the staffing section says "The second oven runs from 6 to 10 a.m.", and the schedule and risks sections say it again.
    - After: the schedule section says it once. The risks section says "if the second oven is down during its morning run".
 
