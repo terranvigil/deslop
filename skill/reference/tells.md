@@ -46,6 +46,11 @@ natural. Slack is the register the tell hides in, so it gets no exception.
 7a. **Possessive "carry".** [lexical] A system, field, doc, or config "carries" an attribute where has/holds/stores/records is the plain verb. "Pantry carries the allergenCodes field", "the export carries the full menu", "each order carries empty notes". Literal transport ("the van does not carry chilled goods", "the page number is carried in the query string") is fine.
    - Before: "Every hold record carries a pickup-by date, and the branch desk prints it on the slip."
    - After: "Every hold record has a pickup-by date, which the branch desk prints on the slip."
+7c. **In-house shorthand.** [discourse] In a paper, public docs, a README or anything else for readers who don't share the team's context, a term the team coined or picked up while doing the work reaches the page undefined: a nickname for a data format, a lab verb, a label copied from a dashboard. Insiders read past it and a newcomer stops. Say what the thing is, or define the term once where it first appears and keep that one name after. A back-reference to something the text never named ("that pass", "the second run") is the same gap. 27ab is the closing-list case. A PR description or a ticket follows this rule too, since a teammate from another area has to be able to read it. A short note to people who share the context, like a thread reply, is different: there an undefined internal name or a nod to shared context is one of the human artifacts in 27k, and it stays.
+   - Before: "Late returns go through the sweep before the cart run."
+   - After: "Late returns are checked against the hold list before the morning shift reshelves them."
+   - Before: "Orders are batched into slots."
+   - After: "Orders are batched into 15-minute pickup windows, called slots."
 8. **Negative parallelism.** [structural] "Not just X, but Y", "not X, but Y", reflexive "X rather than Y".
    - Before: "This release is not only fixing the double bookings but also giving each dentist a calendar of their own."
    - After: "Each dentist now gets a calendar of their own, which ends the double bookings."
@@ -174,7 +179,7 @@ a comma and a conjunction. It's the written form of the "X, Y" habit. Split them
 20d. **Generic contrast filler.** [discourse] "It is smooth in some places and sharp in others." A balanced pair that fits any image, any dataset, any process. Replace it with the measured fact it stands in for, or cut it.
 21. **Repeated table column headers.** [structural] Re-explaining sourcing in every table ("Oven hours (March actual)"). Establish sourcing once in prose and use plain headers after.
 22. **Backticks on non-code.** [structural] Table names, Slack channels, config keys styled as code. Backticks are for code, paths, and commands.
-23. **Parenthetical data dumps.** [structural] "(3 vans, 11 routes, 90-minute delivery windows)". Weave it in or give it its own sentence.
+23. **Parenthetical data dumps.** [structural] "(3 vans, 11 routes, 90-minute delivery windows)". Weave it in or give it its own sentence. A comparison in parentheses ("(0.19 vs 0.21)") goes into the sentence too: "0.19, down from 0.21".
 23a. **Parenthetical asides in bulk.** [structural] Beyond data dumps: if an aside is worth saying, make it part of the sentence. If not, delete it. More than a couple of parentheticals per page is a tell.
 23b. **Number-stuffed prose.** [discourse] Beyond parentheses: figures sprayed through
     a paragraph until it reads like a bill of materials. Editorial practice
@@ -296,6 +301,9 @@ a TODO left in place, an internal name used without introduction, a
 reference to shared context ("since the incident last month"), a dependency
 quirk noted in passing, an estimate that is round because nobody measured
 it. Don't manufacture these, but don't sand them out of a draft either.
+An undefined internal name is fine in a short note to people who share the
+context, like a thread reply. Anywhere else, a PR description or a ticket
+included, it gets defined, as 7c says.
 
 27l. **Counted structure.** [structural] A sentence announces a tally ("Late
 returns hurt the branch in three ways") and later sentences walk it with
@@ -478,6 +486,10 @@ subject, give the script's output a name, and say what the link opens.
 27ac. **Trailing tradeoff clause.** [grammatical] A sentence makes its claim, then tacks on a comma and a reassurance about cost: "at a cost a game can afford", "at a fraction of the price", "without sacrificing quality", "with negligible overhead". The tail sounds like a pitch and carries no number. The checker flags it (`tradeoff-tail`). State the cost as its own sentence with the measured figure, or cut it.
   - Before: "Per-layer codecs store the data far smaller than general-purpose coders, at a cost a game can afford."
   - After: "Per-layer codecs store the data far smaller than general-purpose coders. On one CPU thread they encode about as fast as zstd."
+
+27ad. **Same fact in several sections.** [discourse] In a long document, the overview, the method, the results and the limitations each restate one fact, often with the same number. Each repeat reads as padding, and it spends space a page limit can't spare. State the fact where the reader needs it and cut the other copies, or point back to it. An abstract, introduction and conclusion summarize on purpose, but body sections shouldn't restate each other. When a document has to shrink, cut repeats before anything that's said only once.
+   - Before: the staffing section says "The second oven runs from 6 to 10 a.m.", and the schedule and risks sections say it again.
+   - After: the schedule section says it once. The risks section says "if the second oven is down during its morning run".
 
 ## Overcorrection
 
