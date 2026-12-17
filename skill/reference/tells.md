@@ -179,7 +179,7 @@ a comma and a conjunction. It's the written form of the "X, Y" habit. Split them
 20d. **Generic contrast filler.** [discourse] "It is smooth in some places and sharp in others." A balanced pair that fits any image, any dataset, any process. Replace it with the measured fact it stands in for, or cut it.
 21. **Repeated table column headers.** [structural] Re-explaining sourcing in every table ("Oven hours (March actual)"). Establish sourcing once in prose and use plain headers after.
 22. **Backticks on non-code.** [structural] Table names, Slack channels, config keys styled as code. Backticks are for code, paths, and commands.
-23. **Parenthetical data dumps.** [structural] "(3 vans, 11 routes, 90-minute delivery windows)". Weave it in or give it its own sentence. A comparison in parentheses ("(0.19 vs 0.21)") goes into the sentence too: "0.19, down from 0.21".
+23. **Parenthetical data dumps.** [structural] "(3 vans, 11 routes, 90-minute delivery windows)". Weave it in or give it its own sentence. A comparison in parentheses ("(0.19 vs 0.21)") goes into the sentence too, worded for what the pair is: "0.19, down from 0.21" for a before and after, "0.19 against 0.21" for two arms.
 23a. **Parenthetical asides in bulk.** [structural] Beyond data dumps: if an aside is worth saying, make it part of the sentence. If not, delete it. More than a couple of parentheticals per page is a tell.
 23b. **Number-stuffed prose.** [discourse] Beyond parentheses: figures sprayed through
     a paragraph until it reads like a bill of materials. Editorial practice
