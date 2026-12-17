@@ -46,10 +46,10 @@ natural. Slack is the register the tell hides in, so it gets no exception.
 7a. **Possessive "carry".** [lexical] A system, field, doc, or config "carries" an attribute where has/holds/stores/records is the plain verb. "Pantry carries the allergenCodes field", "the export carries the full menu", "each order carries empty notes". Literal transport ("the van does not carry chilled goods", "the page number is carried in the query string") is fine.
    - Before: "Every hold record carries a pickup-by date, and the branch desk prints it on the slip."
    - After: "Every hold record has a pickup-by date, which the branch desk prints on the slip."
-7c. **In-house shorthand.** [discourse] In a paper, public docs, a README, a design doc or anything else beyond a short note to people who share the context, a term the team coined or picked up while doing the work reaches the page undefined: a nickname for a data format, a lab verb, a label copied from a dashboard. Insiders read past it and a newcomer stops. Say what the thing is, or define the term once where it first appears and keep that one name after. A back-reference to something the text never named ("that pass", "the second run") is the same gap. 27ab is the closing-list case. A PR description or a ticket follows this rule too, since a teammate from another area has to be able to read it. A short note to people who share the context, like a thread reply, is different: there an undefined internal name or a nod to shared context is one of the human artifacts in 27k, and it stays.
-   - Before: "Late returns go through the sweep before the cart run."
+7c. **In-house shorthand.** [discourse] In a paper, public docs, a README, a design doc or anything else beyond a short note to people who share the context, a term the team coined or picked up while doing the work reaches the page undefined: a nickname for a data format, a lab verb, a label copied from a dashboard. Insiders read past it and a newcomer stops. Say what the thing is, or define the term once where it first appears and keep that one name after. Take the meaning from the source or the author. When neither gives it, leave the term or reference as written and name it in the report line. A back-reference to something the text never named ("that pass", "the second run") is the same gap. 27ab is the closing-list case. A PR description or a ticket follows this rule too, since a teammate from another area has to be able to read it. A short note to people who share the context, like a thread reply, is different: there an undefined internal name or a nod to shared context is one of the human artifacts in 27k, and it stays.
+   - Before, in a doc whose runbook explains both terms: "Late returns go through the sweep before the cart run."
    - After: "Late returns are checked against the hold list before the morning shift reshelves them."
-   - Before: "Orders are batched into slots."
+   - Before, in a doc whose schedule page defines a slot: "Orders are batched into slots."
    - After: "Orders are batched into 15-minute pickup windows, called slots."
 8. **Negative parallelism.** [structural] "Not just X, but Y", "not X, but Y", reflexive "X rather than Y".
    - Before: "This release is not only fixing the double bookings but also giving each dentist a calendar of their own."
@@ -304,7 +304,8 @@ it. Don't manufacture these, but don't sand them out of a draft either.
 An undefined internal name or a reference to shared context is fine in a
 short note to people who share the context, like a thread reply. Anywhere
 else, a PR description or a ticket included, the name gets defined and the
-reference gets spelled out, as 7c says.
+reference gets spelled out from the source, or named in the report line
+when nothing gives its meaning, as 7c says.
 
 27l. **Counted structure.** [structural] A sentence announces a tally ("Late
 returns hurt the branch in three ways") and later sentences walk it with
